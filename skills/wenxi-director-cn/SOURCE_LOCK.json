@@ -46,6 +46,11 @@
       "path": "scripts/verify_wenxi_package.cjs",
       "git_blob_sha": "16e25f3f21d5bbadc6b4bf23e056e176edee67b2",
       "characters": 2744
+    },
+    {
+      "path": "tests/文戏五类场景A-B提示词矩阵-V1.md",
+      "git_blob_sha": "742831364bdbdec226f95081031c4a17e17e1b43",
+      "characters": 4606
     }
   ],
   "dependencies": [
@@ -66,7 +71,7 @@
     "negative_fixtures": 4,
     "local_execution": "NOT_RUN (local AIGC path is not registered in workstation project registry)",
     "github_actions": "SUCCESS",
-    "real_image_generation": "NOT_RUN",
+    "real_image_generation": "VISUAL_SMOKE_TEST_ONLY",
     "real_video_generation": "NOT_RUN",
     "blind_review": "NOT_RUN",
     "client_installation": "NOT_RUN",
@@ -74,7 +79,8 @@
     "github_actions_url": "https://github.com/a2315758011/AIGC/actions/runs/49453943931",
     "test_cases_expected_outcomes": "11/11",
     "real_scene_classes": 5,
-    "package_source_lock_verifier": "PASS"
+    "package_source_lock_verifier": "PASS",
+    "formal_image_ab": "NOT_RUN"
   },
   "design_boundary": "文戏戏剧动作与表演编排层；不改剧本、不写正式镜头、不建立平行空间/SCG/事件时间账本。",
   "evidence_refs": [
