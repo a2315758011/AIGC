@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "git_blob_sha": "c10b2d83ac36737191375250ff0cc504911b0032",
-      "characters": 340
+      "git_blob_sha": "184cb52129802fb0a9391e15fac3cd14bd9d80e7",
+      "characters": 427
     },
     {
       "path": "references/文戏导演专项指令-V1.md",
@@ -70,7 +70,7 @@
     "positive_fixtures": 7,
     "negative_fixtures": 4,
     "local_execution": "NOT_RUN (local AIGC path is not registered in workstation project registry)",
-    "github_actions": "SUCCESS",
+    "github_actions": "PENDING",
     "real_image_generation": "VISUAL_SMOKE_TEST_ONLY",
     "real_video_generation": "NOT_RUN",
     "blind_review": "NOT_RUN",
@@ -79,7 +79,7 @@
     "github_actions_url": "https://github.com/a2315758011/AIGC/actions/runs/49453943931",
     "test_cases_expected_outcomes": "11/11",
     "real_scene_classes": 5,
-    "package_source_lock_verifier": "PASS",
+    "package_source_lock_verifier": "PENDING_AFTER_README_PIN",
     "formal_image_ab": "NOT_RUN"
   },
   "design_boundary": "文戏戏剧动作与表演编排层；不改剧本、不写正式镜头、不建立平行空间/SCG/事件时间账本。",
