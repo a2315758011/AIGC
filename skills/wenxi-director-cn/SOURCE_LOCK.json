@@ -54,12 +54,15 @@
     "source_snapshot_matches_reference": true,
     "positive_fixtures": 2,
     "negative_fixtures": 4,
-    "local_execution": "NOT_RUN",
-    "github_actions": "PENDING",
+    "local_execution": "NOT_RUN (local AIGC path is not registered in workstation project registry)",
+    "github_actions": "SUCCESS",
     "real_image_generation": "NOT_RUN",
     "real_video_generation": "NOT_RUN",
     "blind_review": "NOT_RUN",
-    "client_installation": "NOT_RUN"
+    "client_installation": "NOT_RUN",
+    "github_actions_run_id": 49453433293,
+    "github_actions_url": "https://github.com/a2315758011/AIGC/actions/runs/49453433293",
+    "test_cases_expected_outcomes": "6/6"
   },
   "design_boundary": "文戏戏剧动作与表演编排层；不改剧本、不写正式镜头、不建立平行空间/SCG/事件时间账本。",
   "evidence_refs": [
