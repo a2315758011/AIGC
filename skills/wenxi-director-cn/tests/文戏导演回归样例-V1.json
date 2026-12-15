@@ -1,0 +1,256 @@
+{
+  "schema_version": "wenxi-plan-test-v1",
+  "test_cases": [
+    {
+      "id": "restrained-grief-valid",
+      "expected": "PASS",
+      "plan": {
+        "scene_id": "WENXI-001",
+        "scene_type": "restrained_grief",
+        "dialogue_source": [
+          "你不用解释。",
+          "我知道。"
+        ],
+        "dialogue_output": [
+          "你不用解释。",
+          "我知道。"
+        ],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "A",
+            "goal": "维持体面",
+            "obstacle": "听到对方道歉",
+            "strategy": "克制回应",
+            "strategy_changes": [
+              {
+                "from": "维持镇定",
+                "to": "接受事实",
+                "trigger": "听到道歉"
+              }
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "对方说出道歉",
+            "trigger_index": 1,
+            "reaction_index": 2,
+            "intent": "不让对方看出自己受伤",
+            "visible_cues": [
+              "视线短暂落到桌面"
+            ],
+            "shot_readability": true,
+            "landing": "恢复看向对方"
+          }
+        ],
+        "silences": [
+          {
+            "trigger": "道歉结束",
+            "function": "权衡是否回应",
+            "end_condition": "角色抬眼并说出下一句",
+            "unresolved": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "warmth-no-forced-conflict-valid",
+      "expected": "PASS",
+      "plan": {
+        "scene_id": "WENXI-002",
+        "scene_type": "warmth",
+        "dialogue_source": [
+          "饭还热着。"
+        ],
+        "dialogue_output": [
+          "饭还热着。"
+        ],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "B",
+            "goal": "照顾对方",
+            "obstacle": "对方疲惫不想说话",
+            "strategy": "轻声提供陪伴",
+            "strategy_changes": []
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "对方回家",
+            "trigger_index": 1,
+            "reaction_index": 1,
+            "intent": "让对方知道有人等候",
+            "visible_cues": [
+              "继续把碗放在桌边"
+            ],
+            "shot_readability": true,
+            "landing": "保持安静陪伴"
+          }
+        ],
+        "silences": []
+      }
+    },
+    {
+      "id": "reaction-before-trigger",
+      "expected": "FAIL",
+      "plan": {
+        "scene_id": "BAD-001",
+        "scene_type": "dialogue",
+        "dialogue_source": [
+          "我有件事告诉你。"
+        ],
+        "dialogue_output": [
+          "我有件事告诉你。"
+        ],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "A",
+            "goal": "听取消息",
+            "obstacle": "未知",
+            "strategy": "等待",
+            "strategy_changes": []
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "听到消息",
+            "trigger_index": 3,
+            "reaction_index": 1,
+            "intent": "震惊",
+            "visible_cues": [
+              "眼睛睁大"
+            ],
+            "shot_readability": true,
+            "landing": "看向说话者"
+          }
+        ],
+        "silences": []
+      }
+    },
+    {
+      "id": "dialogue-rewritten",
+      "expected": "FAIL",
+      "plan": {
+        "scene_id": "BAD-002",
+        "scene_type": "dialogue",
+        "dialogue_source": [
+          "我没事。"
+        ],
+        "dialogue_output": [
+          "我真的没事。"
+        ],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "A",
+            "goal": "隐瞒",
+            "obstacle": "被追问",
+            "strategy": "否认",
+            "strategy_changes": []
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "被追问",
+            "trigger_index": 1,
+            "reaction_index": 1,
+            "intent": "维持平静",
+            "visible_cues": [
+              "嘴唇抿紧"
+            ],
+            "shot_readability": true,
+            "landing": "继续否认"
+          }
+        ],
+        "silences": []
+      }
+    },
+    {
+      "id": "silence-without-function-or-exit",
+      "expected": "FAIL",
+      "plan": {
+        "scene_id": "BAD-003",
+        "scene_type": "dialogue",
+        "dialogue_source": [],
+        "dialogue_output": [],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "A",
+            "goal": "等待",
+            "obstacle": "不确定",
+            "strategy": "沉默",
+            "strategy_changes": []
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "问题提出",
+            "trigger_index": 1,
+            "reaction_index": 1,
+            "intent": "等待",
+            "visible_cues": [
+              "保持不动"
+            ],
+            "shot_readability": true,
+            "landing": "继续等待"
+          }
+        ],
+        "silences": [
+          {
+            "trigger": "问题提出",
+            "function": "",
+            "end_condition": "",
+            "unresolved": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "cue-overload",
+      "expected": "FAIL",
+      "plan": {
+        "scene_id": "BAD-004",
+        "scene_type": "dialogue",
+        "dialogue_source": [],
+        "dialogue_output": [],
+        "added_facts": [],
+        "characters": [
+          {
+            "id": "A",
+            "goal": "控制情绪",
+            "obstacle": "被质问",
+            "strategy": "压抑",
+            "strategy_changes": []
+          }
+        ],
+        "beats": [
+          {
+            "id": "B1",
+            "trigger": "被质问",
+            "trigger_index": 1,
+            "reaction_index": 1,
+            "intent": "压住愤怒",
+            "visible_cues": [
+              "皱眉",
+              "咬唇",
+              "眨眼",
+              "握拳"
+            ],
+            "shot_readability": true,
+            "landing": "继续压抑"
+          }
+        ],
+        "silences": []
+      }
+    }
+  ]
+}
