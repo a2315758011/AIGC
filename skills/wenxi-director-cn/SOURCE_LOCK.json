@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "SKILL.md",
-      "git_blob_sha": "5e8dc9c0d29441e85cc641ae717d3eb47effa9dc",
-      "characters": 1538
+      "git_blob_sha": "bf51a5d75a08227be626d8e05f05ce2c03a788b6",
+      "characters": 1577
     },
     {
       "path": "README.md",
-      "git_blob_sha": "fc6568db40d372561c2084cfb04e23aa3ae5673b",
-      "characters": 251
+      "git_blob_sha": "c10b2d83ac36737191375250ff0cc504911b0032",
+      "characters": 340
     },
     {
       "path": "references/文戏导演专项指令-V1.md",
@@ -34,8 +34,13 @@
     },
     {
       "path": "tests/文戏导演回归样例-V1.json",
-      "git_blob_sha": "7c1e6186348b30b94428eb5ddaecd5ef78b6929b",
-      "characters": 5833
+      "git_blob_sha": "5a47f51cd75d970af3d589cc9b35ff8dd4e2c9be",
+      "characters": 12732
+    },
+    {
+      "path": "tests/文戏五类场景压力测试-V1.md",
+      "git_blob_sha": "c809464c40601d0afe77e85db638233e3c1a078d",
+      "characters": 1435
     }
   ],
   "dependencies": [
@@ -52,17 +57,18 @@
   ],
   "verification": {
     "source_snapshot_matches_reference": true,
-    "positive_fixtures": 2,
+    "positive_fixtures": 7,
     "negative_fixtures": 4,
     "local_execution": "NOT_RUN (local AIGC path is not registered in workstation project registry)",
-    "github_actions": "SUCCESS",
+    "github_actions": "PENDING",
     "real_image_generation": "NOT_RUN",
     "real_video_generation": "NOT_RUN",
     "blind_review": "NOT_RUN",
     "client_installation": "NOT_RUN",
-    "github_actions_run_id": 49453479701,
-    "github_actions_url": "https://github.com/a2315758011/AIGC/actions/runs/49453479701",
-    "test_cases_expected_outcomes": "6/6"
+    "github_actions_run_id": null,
+    "github_actions_url": null,
+    "test_cases_expected_outcomes": "11/11",
+    "real_scene_classes": 5
   },
   "design_boundary": "文戏戏剧动作与表演编排层；不改剧本、不写正式镜头、不建立平行空间/SCG/事件时间账本。",
   "evidence_refs": [
