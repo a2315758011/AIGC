@@ -20,8 +20,12 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check skills/wenxi-director-cn/scripts/validate_wenxi_plan.cjs
+        run: |
+          node --check skills/wenxi-director-cn/scripts/validate_wenxi_plan.cjs
+          node --check skills/wenxi-director-cn/scripts/verify_wenxi_package.cjs
       - name: Run positive and negative fixtures
         run: node skills/wenxi-director-cn/scripts/validate_wenxi_plan.cjs
+      - name: Verify source locks and package routes
+        run: node skills/wenxi-director-cn/scripts/verify_wenxi_package.cjs
       - name: Check source snapshot equality
         run: cmp docs/文戏导演专项指令-V1.md skills/wenxi-director-cn/references/文戏导演专项指令-V1.md
