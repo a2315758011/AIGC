@@ -69,7 +69,7 @@ metadata:
 node skills/wenxi-director-cn/scripts/validate_wenxi_plan.cjs
 ```
 
-程序只验证结构合同与夹具，不判断文学质量、演员自然度或目标模型服从。真实生图、图生视频、盲评和学员端安装状态默认 NOT_RUN。
+程序只验证结构合同与夹具，不判断文学质量、演员自然度或目标模型服从。五类真实场景压力测试规程见 `tests/文戏五类场景压力测试-V1.md`；真实生图、图生视频、盲评和学员端安装状态默认 NOT_RUN。
 
 ## 版本与状态
 
