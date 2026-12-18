@@ -81,7 +81,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 
 当用户要求导演整体方案，或任务跨越场景真实性、正式分镜、摄影机运镜、打斗特效中的两个及以上领域时，读取 [导演统筹与场面预演 Skill](./skills/director-previs-cn/SKILL.md)。
 
-- 单独场景图真实性、建筑拓扑、功能布局、透视/物理/光材质、俯视/全景：直接调用 `scene-realism-director-cn`。
+- 单独场景图真实性、建筑拓扑、功能布局、透视/物理/光材质、俯视/全景，以及 AI 视频镜头的光影层次、人物背景分离、前中后景纵深或跨帧光照稳定：直接调用 `scene-realism-director-cn`；涉及正式分镜时与 `storyboard-director-cn` 共享同一镜头事实，不另建人物/场景状态账本。
 - 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`。
 - 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度和运镜审片：直接调用 `camera-motion-director-cn`。
 - 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：直接调用 `fight-impact-vfx-cn`。
