@@ -37,6 +37,8 @@ jobs:
         run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/63_review_apply_reference.py" --self-test
       - name: Narrative auditor self-test
         run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/48_narrative_auditor_reference.py" --self-test
+      - name: Narrative batch auditor self-test
+        run: python "tools/manju-project-kit/剧本状态审计.py" --self-test
 
   project-initialization-smoke-test:
     runs-on: windows-latest

@@ -47,7 +47,7 @@ description: AI 漫剧从创意立项、题材研究、故事 Bible、全季架�
 - 编译候选 Delta：按 `57_剧本到状态到审计_端到端使用流程_V1.0.md` 和 `54_剧本文本自动解析与Canon写入规则_V1.0.md` 执行。
 - Semantic Reviewer：将候选、当前状态切片与场景上下文进行语义分类。明确事实、人物信念、误解、情绪、承诺和真实状态变化；复杂上下文、讽刺、撒谎或意图不清时必须升级人工/LLM审查，不要强制自动裁决。
 - Review Apply：仅对完整审核 bundle 编译 Approved Delta。
-- Narrative Auditor：`python docs/剧本研发/内容文学-大众共鸣叙事底层模型/48_narrative_auditor_reference.py state.json approved_delta.json [scene_contracts.json]`
+- Narrative Auditor：Review Apply 输出的场景契约是数组，使用批量入口 `python tools/manju-project-kit/剧本状态审计.py state.json approved_episode_delta.json approved_scene_contracts.json [audit_report.json]`，逐场检查全部 Scene Contract。只审单场对象时才直接调用 `48_narrative_auditor_reference.py`。
 - 审核 PASS 后，由项目工作流显式提交 Canon 新版本与 Snapshot。候选不得直接覆盖世界状态。
 
 以上代码为研究原型/参考实现。使用前先阅读各自协议和当前完成度文件；执行环境、依赖、Schema 校验、真实剧本语义效果均需分别验证。任何脚本未运行必须标记 `NOT_RUN`。

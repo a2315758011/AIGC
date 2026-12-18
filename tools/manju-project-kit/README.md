@@ -24,6 +24,15 @@ node tools/manju-project-kit/项目连续性校验.js --project "projects/漫剧
 node tools/manju-project-kit/项目连续性校验.js --project "projects/漫剧项目/项目目录名" --strict
 ```
 
+## 剧本状态批量审计
+
+Review Apply 会输出场景契约数组，必须使用批量审计器逐场检查；不能把 JSON 数组直接传给只接收单场对象的底层 Auditor：
+
+```powershell
+python tools/manju-project-kit/剧本状态审计.py "项目路径/当前状态.json" "项目路径/approved_episode_delta.json" "项目路径/approved_scene_contracts.json" "项目路径/audit_report.json"
+python tools/manju-project-kit/剧本状态审计.py --self-test
+```
+
 回归测试：
 
 ```powershell
