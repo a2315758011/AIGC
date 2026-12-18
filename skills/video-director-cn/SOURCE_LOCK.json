@@ -84,7 +84,7 @@
   },
   "routing": {
     "path": "AGENTS.md",
-    "git_blob_sha": "06564a85a3df9e7a5ca760254b4c85c1cda77fd7"
+    "git_blob_sha": "72dae0b2ed17f857fe7bd1bdb448bf620af0311c"
   },
   "update_protocol": {
     "path": "skills/SKILL_UPDATE_PROTOCOL.md",
