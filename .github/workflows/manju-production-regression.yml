@@ -1,0 +1,59 @@
+name: Manju Production Regression
+
+on:
+  push:
+    branches:
+      - main
+      - feat/manju-production-end-to-end-2026-12-18
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  continuity-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run project continuity regression tests
+        run: node --test tools/manju-project-kit/工具测试/项目连续性校验.test.js tools/manju-project-kit/工具测试/连续性校验V12.test.js
+
+  screenplay-state-engine-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parser self-test
+        run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/53_script_to_state_parser.py" --self-test
+      - name: Semantic reviewer self-test
+        run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/60_semantic_reviewer_reference.py" --self-test
+      - name: Review apply self-test
+        run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/63_review_apply_reference.py" --self-test
+      - name: Narrative auditor self-test
+        run: python "docs/剧本研发/内容文学-大众共鸣叙事底层模型/48_narrative_auditor_reference.py" --self-test
+
+  project-initialization-smoke-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Initialize a temporary project and verify its structure
+        shell: pwsh
+        run: |
+          & .\tools\manju-project-kit\新建漫剧项目.ps1 -ProjectName "CI验收项目"
+          if ($LASTEXITCODE -ne 0) { throw "Project initializer failed with exit code $LASTEXITCODE" }
+          $project = Get-ChildItem .\projects\漫剧项目 -Directory | Where-Object { $_.Name -like "CI验收项目_MANJU-*" } | Select-Object -First 1
+          if (-not $project) { throw "Initialized project directory was not found." }
+          node .\tools\manju-project-kit\项目连续性校验.js --project $project.FullName
+          if ($LASTEXITCODE -ne 0) { throw "Project continuity validation failed." }
+          $archive = Get-Content (Join-Path $project.FullName "00_项目档案\项目档案.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($archive.项目名称 -ne "CI验收项目") { throw "Project archive name did not persist." }
+          Remove-Item -LiteralPath $project.FullName -Recurse -Force

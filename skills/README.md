@@ -1,5 +1,10 @@
 # 技能目录
 
+## 从剧本开始的总控入口
+
+- [screenplay-development-cn](./screenplay-development-cn/SKILL.md)：从创意立项、Story Bible、全季架构、分集剧本、P0–P3 审核、状态 Canon 到批准剧本交接的唯一上游编剧入口。默认先读取 `docs/剧本研发/` 中的流程和质量标准，再按题材调用一个模板。
+- 完整总流程见 [漫剧从创意到成片生产总流程](../docs/剧本研发/漫剧从创意到成片生产总流程-V1.md)；新建项目与校验见 [漫剧项目工具包](../tools/manju-project-kit/README.md)。
+
 本仓库的 Skills 统一遵循 [SKILL_UPDATE_PROTOCOL.md](./SKILL_UPDATE_PROTOCOL.md)。
 
 **版本维护顺序：先修订和验收权威指令 → 冻结源文件 SHA → 更新对应 Skill 与 references → 检查一致性 → 验收后发布。**

@@ -1,6 +1,23 @@
-# AI 漫剧与剧本转分镜统一入口
+# AI 漫剧制作唯一入口｜AIGC
 
-这里是影视、短剧、漫剧的剧本转分镜**权威指令仓库**，从 `a2315758011/a` 迁入。小游戏和通用工程指令仍由原仓库维护，不混合加载。
+这里是 AI 漫剧制作从剧本研发到成片验收的**唯一流程与执行仓库**。AI 执行用户的漫剧/剧集任务时，只允许读取本仓库的 docs、skills、tools、projects 和本仓库内批准的项目文件。旧仓库仅作为来源追溯，不作为执行依赖；不得为完成任务再切换到其他用户仓库读取流程或模板。
+
+新项目与后续项目版本统一存放在 `projects/漫剧项目/`。既有外部项目不会被自动删除或移动；用户明确要求续作时，先将获准的项目文件导入本仓库并生成校验报告，再以 AIGC 内的副本为工作基线。若某项能力尚未纳入本仓库，必须标记 `NOT_AVAILABLE` 或 `NOT_RUN`，不得暗中从其他仓库补载或宣称已完成。
+
+## 漫剧制作默认调用入口（剧本优先）
+
+用户提出“从剧本开始”“开发/创作/续写一部漫剧”“审核剧本”时，第一主 Skill 固定为 `skills/screenplay-development-cn/SKILL.md`，并读取：
+- `docs/剧本研发/漫剧从创意到成片生产总流程-V1.md`
+- `docs/剧本研发/剧本质量审查标准-V1.md`
+- `docs/剧本研发/内容文学-大众共鸣叙事底层模型/00_总览与使用说明.md`
+
+任务链路按需执行：立项与题材 → 故事 Bible → 全季架构 → 分集剧本 → P0–P3 剧本审核/修复 → 状态化审核与批准 Canon → 资产需求/空间基线 → 人物与道具母版 → 正式分镜 → 生成 → 特效/后期 → 成片 QA。只执行用户本次要求的阶段，不自动越权推进下一阶段。
+
+- 用户指定题材时，从 `skills/ai-manju-genre-templates/README.md` 只选一个匹配模板；不要全量加载。
+- 剧本通过审核后才允许形成批准 Canon；Parser 只产生候选，不得直接写入 Canon；语义未决必须 Fail Closed。
+- 完整漫剧资产+分镜遵循现有空间先行 SOP；未取得 `SPACE_BASELINE_LOCKED` 不得输出正式逐镜稿。
+- 新建项目使用 `tools/manju-project-kit/新建漫剧项目.ps1`；项目只建在 `projects/漫剧项目/`。
+- 所有流程和模板只维护在 AIGC；跨项目可复用规则不要复制到单剧目录里。
 
 ## 知识结构总索引
 
@@ -34,7 +51,7 @@
 - [漫剧系统 UI 与程序化特效制作规范](./docs/漫剧系统UI与程序化特效制作规范-V1.md)
 - [系统 UI/VFX 专项研究档案](./docs/Deepresearch/2026-11-02_漫剧粒子特效与系统UI可控制作Skill专项研究.md)
 - [系统 UI/VFX 专业 Skill](./skills/system-ui-vfx-cn/SKILL.md)（建立后作为专业执行入口）
-- 用户私人仓库现有 [ChatCut Motion Graphics Skill](https://github.com/a2315758011/ai-skills/blob/main/skills/chatcut-motion-graphics/SKILL.md)，如需调用 ChatCut 直接 JSX 工作流。
+- ChatCut 等外部执行工具不是本仓库的流程源。只有当所需工具说明已纳入 AIGC 或由当前会话中已授权的工具提供时才可调用；否则标记 `NOT_AVAILABLE/NOT_RUN`，不得转读其他用户仓库。
 
 职责路由：
 - UI 组件、文字/数值、动画、2D 粒子和透明叠加：使用 system-ui-vfx-cn。
