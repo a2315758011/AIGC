@@ -707,12 +707,213 @@
           "target_blob_sha": "2eeceb2aa880192530830f1eef71995c2fe62aeb"
         }
       ]
+    },
+    {
+      "repository": "a2315758011/ai-skills",
+      "commit": "ea39e5ea1de5b345d57b19d9e8cdced2ba3488d9",
+      "path_prefix": "skills/ai-manju-production/",
+      "target_prefix": "skills/ai-manju-genre-templates/",
+      "files": [
+        {
+          "source_path": "skills/ai-manju-production/LICENSE",
+          "target_path": "skills/ai-manju-genre-templates/LICENSE",
+          "source_blob_sha": "26ac2a4a02be06093cf001dc52c914a4152f2362",
+          "target_blob_sha": "26ac2a4a02be06093cf001dc52c914a4152f2362",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/README.md",
+          "target_path": "skills/ai-manju-genre-templates/README.md",
+          "source_blob_sha": "b8d927231b831202a0b12e5afd3eb8de202889d9",
+          "target_blob_sha": "4694be51ab5abed2375166c16fe268abd47219be",
+          "sha_identical": false,
+          "status": "consolidated_or_source_lock_replaced"
+        },
+        {
+          "source_path": "skills/ai-manju-production/SOURCE_LOCK.json",
+          "target_path": "skills/ai-manju-genre-templates/SOURCE_LOCK.json",
+          "source_blob_sha": "91b899a67974f730e6b3f8057ccee27b282f676b",
+          "target_blob_sha": "3058b1a752351deec6be426bffc1ade781eb5a13",
+          "sha_identical": false,
+          "status": "consolidated_or_source_lock_replaced"
+        },
+        {
+          "source_path": "skills/ai-manju-production/chongsheng-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/chongsheng-manju/SKILL.md",
+          "source_blob_sha": "d4b7cb6e914d10d8ba098e33f8ef7ac058e1dbbe",
+          "target_blob_sha": "d4b7cb6e914d10d8ba098e33f8ef7ac058e1dbbe",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/chuanyue-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/chuanyue-manju/SKILL.md",
+          "source_blob_sha": "fff6f2c47fe6208434807b5559442737a419a1b6",
+          "target_blob_sha": "fff6f2c47fe6208434807b5559442737a419a1b6",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/dushi-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/dushi-manju/SKILL.md",
+          "source_blob_sha": "d45d7886c76499da58172d1584d16283d482f200",
+          "target_blob_sha": "d45d7886c76499da58172d1584d16283d482f200",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/gongdou-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/gongdou-manju/SKILL.md",
+          "source_blob_sha": "2957a22cd4196a701b5b711fe8dd0b7643e8a7c3",
+          "target_blob_sha": "2957a22cd4196a701b5b711fe8dd0b7643e8a7c3",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/jiating-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/jiating-manju/SKILL.md",
+          "source_blob_sha": "faa0fa35fbc058013d824345cc933aae6e59c884",
+          "target_blob_sha": "faa0fa35fbc058013d824345cc933aae6e59c884",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/minsu-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/minsu-manju/SKILL.md",
+          "source_blob_sha": "f3e49f448db7eb14943cf85629d7d80524d5d385",
+          "target_blob_sha": "f3e49f448db7eb14943cf85629d7d80524d5d385",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/moshi-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/moshi-manju/SKILL.md",
+          "source_blob_sha": "0dac520aabbde9d737d08e04dff8248cec9312a1",
+          "target_blob_sha": "0dac520aabbde9d737d08e04dff8248cec9312a1",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/niandai-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/niandai-manju/SKILL.md",
+          "source_blob_sha": "78b36f066ab8fdb257c037adcadf04da26dc3366",
+          "target_blob_sha": "78b36f066ab8fdb257c037adcadf04da26dc3366",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/quanmou-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/quanmou-manju/SKILL.md",
+          "source_blob_sha": "f23c00ae63992e2867cf2d7ff8c6b3df80d01ff8",
+          "target_blob_sha": "f23c00ae63992e2867cf2d7ff8c6b3df80d01ff8",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/shangzhan-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/shangzhan-manju/SKILL.md",
+          "source_blob_sha": "296b4c552a3c2b5f599ca38ee5757681d1d8f958",
+          "target_blob_sha": "296b4c552a3c2b5f599ca38ee5757681d1d8f958",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/tianchong-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/tianchong-manju/SKILL.md",
+          "source_blob_sha": "3e5cc775978311c8c9a28433aec9c880fd54cdc0",
+          "target_blob_sha": "3e5cc775978311c8c9a28433aec9c880fd54cdc0",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/wuxia-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/wuxia-manju/SKILL.md",
+          "source_blob_sha": "b14e073a8833a2e1fc9b68aa616a12cf9db45fb0",
+          "target_blob_sha": "b14e073a8833a2e1fc9b68aa616a12cf9db45fb0",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xiaoyuan-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xiaoyuan-manju/SKILL.md",
+          "source_blob_sha": "148f962e065be246019e2fbfd08373f890b82391",
+          "target_blob_sha": "148f962e065be246019e2fbfd08373f890b82391",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xihuan-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xihuan-manju/SKILL.md",
+          "source_blob_sha": "add3a1d6063cc249bb855227fa77a4155b6656c0",
+          "target_blob_sha": "add3a1d6063cc249bb855227fa77a4155b6656c0",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xingji-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xingji-manju/SKILL.md",
+          "source_blob_sha": "63cc066ead91150a702a4e745a2b44a80d157bef",
+          "target_blob_sha": "63cc066ead91150a702a4e745a2b44a80d157bef",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xitong-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xitong-manju/SKILL.md",
+          "source_blob_sha": "2c138f064b6c991c703668b358150459d91f62dc",
+          "target_blob_sha": "2c138f064b6c991c703668b358150459d91f62dc",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xuanhuan-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xuanhuan-manju/SKILL.md",
+          "source_blob_sha": "c8b3b2c8d178b49909f113ddce1df66ca4c32dcd",
+          "target_blob_sha": "c8b3b2c8d178b49909f113ddce1df66ca4c32dcd",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/xuanyi-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/xuanyi-manju/SKILL.md",
+          "source_blob_sha": "703e31c8d0b6023d1be7449a7cbd7e9ebc2bf3e8",
+          "target_blob_sha": "703e31c8d0b6023d1be7449a7cbd7e9ebc2bf3e8",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/yule-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/yule-manju/SKILL.md",
+          "source_blob_sha": "a76f0427748572115dfb0651d634883d4df53bc4",
+          "target_blob_sha": "a76f0427748572115dfb0651d634883d4df53bc4",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/zhaidou-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/zhaidou-manju/SKILL.md",
+          "source_blob_sha": "0d93dd05a0853901fe1c71d32e673335ac4f4d24",
+          "target_blob_sha": "0d93dd05a0853901fe1c71d32e673335ac4f4d24",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        },
+        {
+          "source_path": "skills/ai-manju-production/zhongtian-manju/SKILL.md",
+          "target_path": "skills/ai-manju-genre-templates/zhongtian-manju/SKILL.md",
+          "source_blob_sha": "a77de2c3a87ce66a5ee930ef01139682389ce7c9",
+          "target_blob_sha": "a77de2c3a87ce66a5ee930ef01139682389ce7c9",
+          "sha_identical": true,
+          "status": "reused_identical_existing_file"
+        }
+      ]
     }
   ],
   "notes": [
     "逐文件对照源提交树与目标提交树：67份剧本研究文件SHA完全一致；19份项目模板/工具文件中18份SHA完全一致，模板README为适配AIGC目录结构而做路径说明调整。",
     "漫剧题材模板、专业分镜规则和现有 Skills 已在 AIGC，不重复复制。",
     "仅迁移通用项目模板、校验器与测试；原项目素材、用户生成内容、密钥、私人上传脚本未复制或删除。",
-    "研究报告的迁移不代表其所有假设已成为高等级或行业验证规则；依 AIGC 知识评级与调用规范按需审查。"
+    "研究报告的迁移不代表其所有假设已成为高等级或行业验证规则；依 AIGC 知识评级与调用规范按需审查。",
+    "ai-skills中的21个题材SKILL.md与MIT LICENSE已在AIGC题材目录存在，SHA完全一致，未复制第二份；原README的阶段说明已由AIGC总流程与题材目录README合并表达；保留AIGC现有SOURCE_LOCK作为权威锁定文件。"
   ]
 }
