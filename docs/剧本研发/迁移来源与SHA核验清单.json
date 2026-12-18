@@ -13,471 +13,538 @@
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/00_总览与使用说明.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/00_总览与使用说明.md",
-          "blob_sha": "b2db5d235546d57c4adee1cdb46f77fe59485831",
           "size": 10359,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "b2db5d235546d57c4adee1cdb46f77fe59485831",
+          "target_blob_sha": "b2db5d235546d57c4adee1cdb46f77fe59485831"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/01_理论证据地图.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/01_理论证据地图.md",
-          "blob_sha": "dfc5673b69ccffa6dcbe4de229153cad4edb20e6",
           "size": 7925,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "dfc5673b69ccffa6dcbe4de229153cad4edb20e6",
+          "target_blob_sha": "dfc5673b69ccffa6dcbe4de229153cad4edb20e6"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/02_大众共鸣底层模型V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/02_大众共鸣底层模型V1.0.md",
-          "blob_sha": "33a14f7eb3edb3baab2360301c708f315dae4a4b",
           "size": 4875,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "33a14f7eb3edb3baab2360301c708f315dae4a4b",
+          "target_blob_sha": "33a14f7eb3edb3baab2360301c708f315dae4a4b"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/03_人生经验母题库V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/03_人生经验母题库V1.0.md",
-          "blob_sha": "bcfecb13031504b1f380f14b4fc43a8383de95f0",
           "size": 5491,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "bcfecb13031504b1f380f14b4fc43a8383de95f0",
+          "target_blob_sha": "bcfecb13031504b1f380f14b4fc43a8383de95f0"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/04_跨媒介转换与内容生产.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/04_跨媒介转换与内容生产.md",
-          "blob_sha": "917a0c3b84f1cfbed33d591151f7ebb3c550b1b2",
           "size": 6000,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "917a0c3b84f1cfbed33d591151f7ebb3c550b1b2",
+          "target_blob_sha": "917a0c3b84f1cfbed33d591151f7ebb3c550b1b2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/05_验证实验与评分表.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/05_验证实验与评分表.md",
-          "blob_sha": "fe9aa28bca0f30c8193c3e621c3fd1c476a1a404",
           "size": 5443,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "fe9aa28bca0f30c8193c3e621c3fd1c476a1a404",
+          "target_blob_sha": "fe9aa28bca0f30c8193c3e621c3fd1c476a1a404"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/06_研究日志_2026-10-26.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/06_研究日志_2026-10-26.md",
-          "blob_sha": "e91d3fe23a30712f6146a5d6bc24efda40dbbee2",
           "size": 5721,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e91d3fe23a30712f6146a5d6bc24efda40dbbee2",
+          "target_blob_sha": "e91d3fe23a30712f6146a5d6bc24efda40dbbee2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/07_深度研究执行指令.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/07_深度研究执行指令.md",
-          "blob_sha": "e48c3fcf467688fd915d75b0ae50db6c14a3b493",
           "size": 2184,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e48c3fcf467688fd915d75b0ae50db6c14a3b493",
+          "target_blob_sha": "e48c3fcf467688fd915d75b0ae50db6c14a3b493"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/08_价值洼地探测模型V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/08_价值洼地探测模型V1.0.md",
-          "blob_sha": "6be148179ba5842b3b374e486b46752a91cab837",
           "size": 9962,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "6be148179ba5842b3b374e486b46752a91cab837",
+          "target_blob_sha": "6be148179ba5842b3b374e486b46752a91cab837"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/09_价值洼地深度研究题目V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/09_价值洼地深度研究题目V1.0.md",
-          "blob_sha": "b61b304260aec0e933570cf438076e238c0ca9cf",
           "size": 2738,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "b61b304260aec0e933570cf438076e238c0ca9cf",
+          "target_blob_sha": "b61b304260aec0e933570cf438076e238c0ca9cf"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/10_未被充分表达的人生经验地图_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/10_未被充分表达的人生经验地图_V0.1.md",
-          "blob_sha": "7695c574f9dd5e89f4942a26ab9cf672422ffef4",
           "size": 12951,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "7695c574f9dd5e89f4942a26ab9cf672422ffef4",
+          "target_blob_sha": "7695c574f9dd5e89f4942a26ab9cf672422ffef4"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/11_需求语料与反例索引_第一轮.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/11_需求语料与反例索引_第一轮.md",
-          "blob_sha": "f8dbcf2db1a2299aa1c73a915055ee275f68de73",
           "size": 7585,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "f8dbcf2db1a2299aa1c73a915055ee275f68de73",
+          "target_blob_sha": "f8dbcf2db1a2299aa1c73a915055ee275f68de73"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/12_供给侧反证与候选收窄_第二轮.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/12_供给侧反证与候选收窄_第二轮.md",
-          "blob_sha": "e61175be1ca87a6eb5eff0ff9a20730f5ca36c04",
           "size": 9704,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e61175be1ca87a6eb5eff0ff9a20730f5ca36c04",
+          "target_blob_sha": "e61175be1ca87a6eb5eff0ff9a20730f5ca36c04"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/13_三大候选_AB测试包_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/13_三大候选_AB测试包_V0.1.md",
-          "blob_sha": "b14ffc9d0889ddc83c4ddcf11fbf05fd5c8a3137",
           "size": 5187,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "b14ffc9d0889ddc83c4ddcf11fbf05fd5c8a3137",
+          "target_blob_sha": "b14ffc9d0889ddc83c4ddcf11fbf05fd5c8a3137"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/14_翻译差探测器V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/14_翻译差探测器V1.0.md",
-          "blob_sha": "525234eef4af0e081d3bf7019f0596e6c8fbb960",
           "size": 5931,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "525234eef4af0e081d3bf7019f0596e6c8fbb960",
+          "target_blob_sha": "525234eef4af0e081d3bf7019f0596e6c8fbb960"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/15_第三轮翻译洼地候选地图_V0.2.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/15_第三轮翻译洼地候选地图_V0.2.md",
-          "blob_sha": "a9ff3a59fd3bc2556a0a11dcb0c352579c727f72",
           "size": 11447,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "a9ff3a59fd3bc2556a0a11dcb0c352579c727f72",
+          "target_blob_sha": "a9ff3a59fd3bc2556a0a11dcb0c352579c727f72"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/16_T1供需差矩阵_V0.3.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/16_T1供需差矩阵_V0.3.md",
-          "blob_sha": "c90d552ed66a6bdcf2f8afbcde681164117153a2",
           "size": 12067,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "c90d552ed66a6bdcf2f8afbcde681164117153a2",
+          "target_blob_sha": "c90d552ed66a6bdcf2f8afbcde681164117153a2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/17_叙事断点假设_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/17_叙事断点假设_V0.1.md",
-          "blob_sha": "e3a0ea27b08368bee86063b2953d9bd2907b3cd7",
           "size": 5211,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e3a0ea27b08368bee86063b2953d9bd2907b3cd7",
+          "target_blob_sha": "e3a0ea27b08368bee86063b2953d9bd2907b3cd7"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/18_叙事后遗层模型_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/18_叙事后遗层模型_V0.1.md",
-          "blob_sha": "6ddbd7698fb42d004746b18f1929abc7fa91fc3b",
           "size": 7000,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "6ddbd7698fb42d004746b18f1929abc7fa91fc3b",
+          "target_blob_sha": "6ddbd7698fb42d004746b18f1929abc7fa91fc3b"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/19_我已经做了但是_语料地图_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/19_我已经做了但是_语料地图_V0.1.md",
-          "blob_sha": "ea7d6acd76a1159bab1698a40c8ac7caddd326ab",
           "size": 8144,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "ea7d6acd76a1159bab1698a40c8ac7caddd326ab",
+          "target_blob_sha": "ea7d6acd76a1159bab1698a40c8ac7caddd326ab"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/20_媒介错配与叙事后遗层供需矩阵_V0.4.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/20_媒介错配与叙事后遗层供需矩阵_V0.4.md",
-          "blob_sha": "46397c251209f41e7e7016947c2b712b534825ff",
           "size": 7368,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "46397c251209f41e7e7016947c2b712b534825ff",
+          "target_blob_sha": "46397c251209f41e7e7016947c2b712b534825ff"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/21_后半程短剧实验框架_V0.2.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/21_后半程短剧实验框架_V0.2.md",
-          "blob_sha": "9ee87f7e2cc19d924a6f646bd29cdc6ccde5bb49",
           "size": 4818,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "9ee87f7e2cc19d924a6f646bd29cdc6ccde5bb49",
+          "target_blob_sha": "9ee87f7e2cc19d924a6f646bd29cdc6ccde5bb49"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/22_2026短剧供给抽样编码_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/22_2026短剧供给抽样编码_V0.1.md",
-          "blob_sha": "e3ebf17ef6cd3e0d30a7a760ce5e1eddfa48d4cf",
           "size": 6658,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e3ebf17ef6cd3e0d30a7a760ce5e1eddfa48d4cf",
+          "target_blob_sha": "e3ebf17ef6cd3e0d30a7a760ce5e1eddfa48d4cf"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/23_价值洼地从题材到媒介阶段矩阵_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/23_价值洼地从题材到媒介阶段矩阵_V1.0.md",
-          "blob_sha": "9bab8949ce586ef7b33926e620232223fd2cc8c3",
           "size": 3539,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "9bab8949ce586ef7b33926e620232223fd2cc8c3",
+          "target_blob_sha": "9bab8949ce586ef7b33926e620232223fd2cc8c3"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/24_短剧扩展抽样_21部与热度分层_V0.2.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/24_短剧扩展抽样_21部与热度分层_V0.2.md",
-          "blob_sha": "231f85e6c2ed9443631aab2c6e830350e68a3b44",
           "size": 7691,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "231f85e6c2ed9443631aab2c6e830350e68a3b44",
+          "target_blob_sha": "231f85e6c2ed9443631aab2c6e830350e68a3b44"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/25_后半程短剧反例与商业化约束_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/25_后半程短剧反例与商业化约束_V0.1.md",
-          "blob_sha": "c34731b48424680dfb554a68788bbb9c3ee69821",
           "size": 4233,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "c34731b48424680dfb554a68788bbb9c3ee69821",
+          "target_blob_sha": "c34731b48424680dfb554a68788bbb9c3ee69821"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/26_短剧扩样至28部_跨题材复核_V0.3.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/26_短剧扩样至28部_跨题材复核_V0.3.md",
-          "blob_sha": "02000e3410d54931c7931cf1405e62b85c1b5fed",
           "size": 6493,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "02000e3410d54931c7931cf1405e62b85c1b5fed",
+          "target_blob_sha": "02000e3410d54931c7931cf1405e62b85c1b5fed"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/27_短剧回报机制模型_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/27_短剧回报机制模型_V0.1.md",
-          "blob_sha": "6af357e42429a738125350e65471ce7c9c8038fb",
           "size": 5434,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "6af357e42429a738125350e65471ce7c9c8038fb",
+          "target_blob_sha": "6af357e42429a738125350e65471ce7c9c8038fb"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/28_28部短剧回报机制逐剧编码_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/28_28部短剧回报机制逐剧编码_V0.1.md",
-          "blob_sha": "f80fb0419485602c636794e779a0a1629a16a495",
           "size": 4829,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "f80fb0419485602c636794e779a0a1629a16a495",
+          "target_blob_sha": "f80fb0419485602c636794e779a0a1629a16a495"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/29_公开互动信号与行业交叉验证_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/29_公开互动信号与行业交叉验证_V0.1.md",
-          "blob_sha": "62b9459d50c853adc16946a650e2f00328ecd009",
           "size": 6077,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "62b9459d50c853adc16946a650e2f00328ecd009",
+          "target_blob_sha": "62b9459d50c853adc16946a650e2f00328ecd009"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/30_RewardCadence_短剧回报节奏模型_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/30_RewardCadence_短剧回报节奏模型_V0.1.md",
-          "blob_sha": "436c40faca031e16b495439392dec5c142419ab2",
           "size": 6442,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "436c40faca031e16b495439392dec5c142419ab2",
+          "target_blob_sha": "436c40faca031e16b495439392dec5c142419ab2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/31_慢节奏不等于低回报密度_案例与行业交叉验证_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/31_慢节奏不等于低回报密度_案例与行业交叉验证_V0.1.md",
-          "blob_sha": "30b0851794a3bd1bfaefea66e8cf549a15767a3e",
           "size": 4998,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "30b0851794a3bd1bfaefea66e8cf549a15767a3e",
+          "target_blob_sha": "30b0851794a3bd1bfaefea66e8cf549a15767a3e"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/32_回报节奏模型V0.2_回报断流与双密度.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/32_回报节奏模型V0.2_回报断流与双密度.md",
-          "blob_sha": "3d459408d0be5ae009d3fc75e4c33ea3085b282d",
           "size": 5849,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "3d459408d0be5ae009d3fc75e4c33ea3085b282d",
+          "target_blob_sha": "3d459408d0be5ae009d3fc75e4c33ea3085b282d"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/33_回报节奏深挖案例与证据边界_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/33_回报节奏深挖案例与证据边界_V0.1.md",
-          "blob_sha": "6a1cad780565b3c381b0a9824a8b040c99cfd38a",
           "size": 5586,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "6a1cad780565b3c381b0a9824a8b040c99cfd38a",
+          "target_blob_sha": "6a1cad780565b3c381b0a9824a8b040c99cfd38a"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/34_分集级回报节奏实测_盛夏芬德拉_vs_幸得相遇离婚时_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/34_分集级回报节奏实测_盛夏芬德拉_vs_幸得相遇离婚时_V0.1.md",
-          "blob_sha": "99aa72d80bd7f9053077b83264dc4ca1dea92f72",
           "size": 6194,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "99aa72d80bd7f9053077b83264dc4ca1dea92f72",
+          "target_blob_sha": "99aa72d80bd7f9053077b83264dc4ca1dea92f72"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/35_多通道回报断流标注协议_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/35_多通道回报断流标注协议_V1.0.md",
-          "blob_sha": "03d107479cf09dd7800886f884586686f3f6431f",
           "size": 5068,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "03d107479cf09dd7800886f884586686f3f6431f",
+          "target_blob_sha": "03d107479cf09dd7800886f884586686f3f6431f"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/36_失败争议对照_RewardDebt与流水账_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/36_失败争议对照_RewardDebt与流水账_V0.1.md",
-          "blob_sha": "5a5f754fcb56f0790bb719af9ddf6f23a4cbd3c0",
           "size": 7322,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "5a5f754fcb56f0790bb719af9ddf6f23a4cbd3c0",
+          "target_blob_sha": "5a5f754fcb56f0790bb719af9ddf6f23a4cbd3c0"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/37_首发吸引力与叙事满意度分离模型_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/37_首发吸引力与叙事满意度分离模型_V0.1.md",
-          "blob_sha": "20bcac36c1cbc24738e266712ffd900cd68f97ec",
           "size": 4243,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "20bcac36c1cbc24738e266712ffd900cd68f97ec",
+          "target_blob_sha": "20bcac36c1cbc24738e266712ffd900cd68f97ec"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/38_StateRetention_人物状态保留模型_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/38_StateRetention_人物状态保留模型_V0.1.md",
-          "blob_sha": "040247e4d7f89a8078abafb299c4b52c0a25e73a",
           "size": 6384,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "040247e4d7f89a8078abafb299c4b52c0a25e73a",
+          "target_blob_sha": "040247e4d7f89a8078abafb299c4b52c0a25e73a"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/39_状态重置_续作魔咒与叙事记忆债务_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/39_状态重置_续作魔咒与叙事记忆债务_V0.1.md",
-          "blob_sha": "0da9a4c754a344670cb7871cad91eb7e9852091d",
           "size": 6477,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "0da9a4c754a344670cb7871cad91eb7e9852091d",
+          "target_blob_sha": "0da9a4c754a344670cb7871cad91eb7e9852091d"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/40_AI编剧状态账本与续写门禁_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/40_AI编剧状态账本与续写门禁_V1.0.md",
-          "blob_sha": "96553a47468130f5a5da5ad67eb3e9feca909288",
           "size": 7935,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "96553a47468130f5a5da5ad67eb3e9feca909288",
+          "target_blob_sha": "96553a47468130f5a5da5ad67eb3e9feca909288"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/41_AI长篇叙事一致性研究交叉验证_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/41_AI长篇叙事一致性研究交叉验证_V0.1.md",
-          "blob_sha": "0eb93e4b27f90192843738f00d23f72827550220",
           "size": 6469,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "0eb93e4b27f90192843738f00d23f72827550220",
+          "target_blob_sha": "0eb93e4b27f90192843738f00d23f72827550220"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/42_多Agent编剧生产流水线_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/42_多Agent编剧生产流水线_V1.0.md",
-          "blob_sha": "0c073087cf861694c41f0e327338f77237564545",
           "size": 7903,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "0c073087cf861694c41f0e327338f77237564545",
+          "target_blob_sha": "0c073087cf861694c41f0e327338f77237564545"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/43_narrative_state_schema_v1.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/43_narrative_state_schema_v1.json",
-          "blob_sha": "1647b7b9391ad4e7d380c6b1e744237684050376",
           "size": 9600,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "1647b7b9391ad4e7d380c6b1e744237684050376",
+          "target_blob_sha": "1647b7b9391ad4e7d380c6b1e744237684050376"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/44_多Agent编剧调度与质检指令_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/44_多Agent编剧调度与质检指令_V1.0.md",
-          "blob_sha": "d40eb6345ec432bb204ff41c46e6ca0e40d64ba8",
           "size": 4905,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "d40eb6345ec432bb204ff41c46e6ca0e40d64ba8",
+          "target_blob_sha": "d40eb6345ec432bb204ff41c46e6ca0e40d64ba8"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/45_episode_state_delta_schema_v1.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/45_episode_state_delta_schema_v1.json",
-          "blob_sha": "49276e7478c3f3135fdb6271c57ed0886a78ad11",
           "size": 4926,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "49276e7478c3f3135fdb6271c57ed0886a78ad11",
+          "target_blob_sha": "49276e7478c3f3135fdb6271c57ed0886a78ad11"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/46_scene_transition_contract_schema_v1.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/46_scene_transition_contract_schema_v1.json",
-          "blob_sha": "1fc0782bff5d171595a5552de0e09d8a18a5fcec",
           "size": 2473,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "1fc0782bff5d171595a5552de0e09d8a18a5fcec",
+          "target_blob_sha": "1fc0782bff5d171595a5552de0e09d8a18a5fcec"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/47_NarrativeAuditor_自动审计规则_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/47_NarrativeAuditor_自动审计规则_V1.0.md",
-          "blob_sha": "de3ed74fda277cf6b71b9e3b8217893b0a784756",
           "size": 3330,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "de3ed74fda277cf6b71b9e3b8217893b0a784756",
+          "target_blob_sha": "de3ed74fda277cf6b71b9e3b8217893b0a784756"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/48_narrative_auditor_reference.py",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/48_narrative_auditor_reference.py",
-          "blob_sha": "0978abb088c71642a4600eba5208b934340fdee1",
           "size": 7415,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "0978abb088c71642a4600eba5208b934340fdee1",
+          "target_blob_sha": "0978abb088c71642a4600eba5208b934340fdee1"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/49_example_narrative_state.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/49_example_narrative_state.json",
-          "blob_sha": "9d8fedb504f2f67b811a130968c558ae8ebe818b",
           "size": 6042,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "9d8fedb504f2f67b811a130968c558ae8ebe818b",
+          "target_blob_sha": "9d8fedb504f2f67b811a130968c558ae8ebe818b"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/50_example_episode_state_delta.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/50_example_episode_state_delta.json",
-          "blob_sha": "799768cbfca33f8b450b617121707ab974dedfb3",
           "size": 2057,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "799768cbfca33f8b450b617121707ab974dedfb3",
+          "target_blob_sha": "799768cbfca33f8b450b617121707ab974dedfb3"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/51_example_scene_transition_contract.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/51_example_scene_transition_contract.json",
-          "blob_sha": "a14d76476c012e2a6ca9070ef83febad043acdaa",
           "size": 1014,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "a14d76476c012e2a6ca9070ef83febad043acdaa",
+          "target_blob_sha": "a14d76476c012e2a6ca9070ef83febad043acdaa"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/52_自动审计器自测与验收证据_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/52_自动审计器自测与验收证据_V0.1.md",
-          "blob_sha": "e0f39c9c6c140ea87889c24ae6a972b9038753df",
           "size": 2014,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e0f39c9c6c140ea87889c24ae6a972b9038753df",
+          "target_blob_sha": "e0f39c9c6c140ea87889c24ae6a972b9038753df"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/53_script_to_state_parser.py",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/53_script_to_state_parser.py",
-          "blob_sha": "ab2c71282cf885ca403647822344bd91d04867b2",
           "size": 14019,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "ab2c71282cf885ca403647822344bd91d04867b2",
+          "target_blob_sha": "ab2c71282cf885ca403647822344bd91d04867b2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/54_剧本文本自动解析与Canon写入规则_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/54_剧本文本自动解析与Canon写入规则_V1.0.md",
-          "blob_sha": "436e932274bd10df06ef8cb79f13aec0a965cd6f",
           "size": 1928,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "436e932274bd10df06ef8cb79f13aec0a965cd6f",
+          "target_blob_sha": "436e932274bd10df06ef8cb79f13aec0a965cd6f"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/55_example_script_input.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/55_example_script_input.md",
-          "blob_sha": "2780ad7b7a2fdeb323c0b2b90b86c1a7f0f55fb2",
           "size": 1037,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "2780ad7b7a2fdeb323c0b2b90b86c1a7f0f55fb2",
+          "target_blob_sha": "2780ad7b7a2fdeb323c0b2b90b86c1a7f0f55fb2"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/56_剧本解析器端到端回归验收_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/56_剧本解析器端到端回归验收_V0.1.md",
-          "blob_sha": "64361987d459e9e6eefe2951661474e63b5ebda3",
           "size": 3813,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "64361987d459e9e6eefe2951661474e63b5ebda3",
+          "target_blob_sha": "64361987d459e9e6eefe2951661474e63b5ebda3"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/57_剧本到状态到审计_端到端使用流程_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/57_剧本到状态到审计_端到端使用流程_V1.0.md",
-          "blob_sha": "33be1ecd1ff8369b5d91608d352477079ae8cdc9",
           "size": 3087,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "33be1ecd1ff8369b5d91608d352477079ae8cdc9",
+          "target_blob_sha": "33be1ecd1ff8369b5d91608d352477079ae8cdc9"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/58_semantic_review_schema_v1.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/58_semantic_review_schema_v1.json",
-          "blob_sha": "99363caefbd74f47e5b99026cc72afb44c2ab237",
           "size": 2075,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "99363caefbd74f47e5b99026cc72afb44c2ab237",
+          "target_blob_sha": "99363caefbd74f47e5b99026cc72afb44c2ab237"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/59_SemanticReviewer_执行协议_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/59_SemanticReviewer_执行协议_V1.0.md",
-          "blob_sha": "9c7a5d4253f0ec95f03cb275ee8ead0929326113",
           "size": 5199,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "9c7a5d4253f0ec95f03cb275ee8ead0929326113",
+          "target_blob_sha": "9c7a5d4253f0ec95f03cb275ee8ead0929326113"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/60_semantic_reviewer_reference.py",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/60_semantic_reviewer_reference.py",
-          "blob_sha": "7e011328d98e727d6f35e4cf81fcb39e6ec35c44",
           "size": 6166,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "7e011328d98e727d6f35e4cf81fcb39e6ec35c44",
+          "target_blob_sha": "7e011328d98e727d6f35e4cf81fcb39e6ec35c44"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/61_example_semantic_review.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/61_example_semantic_review.json",
-          "blob_sha": "048793cd44d87ce661ca102f45268684cfa709e0",
           "size": 538,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "048793cd44d87ce661ca102f45268684cfa709e0",
+          "target_blob_sha": "048793cd44d87ce661ca102f45268684cfa709e0"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/62_semantic_review_bundle_schema_v1.json",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/62_semantic_review_bundle_schema_v1.json",
-          "blob_sha": "0c77db70a71c67e2306b3e5fd60c22fdb5f839c1",
           "size": 5180,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "0c77db70a71c67e2306b3e5fd60c22fdb5f839c1",
+          "target_blob_sha": "0c77db70a71c67e2306b3e5fd60c22fdb5f839c1"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/63_review_apply_reference.py",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/63_review_apply_reference.py",
-          "blob_sha": "57e2961dc5cd1c31d8391743b01958f168396b16",
           "size": 11356,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "57e2961dc5cd1c31d8391743b01958f168396b16",
+          "target_blob_sha": "57e2961dc5cd1c31d8391743b01958f168396b16"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/64_SemanticReview到ApprovedDelta编译流程_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/64_SemanticReview到ApprovedDelta编译流程_V1.0.md",
-          "blob_sha": "60f154c60d44546a551ae193ae0c3cd3ec8cc9df",
           "size": 1539,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "60f154c60d44546a551ae193ae0c3cd3ec8cc9df",
+          "target_blob_sha": "60f154c60d44546a551ae193ae0c3cd3ec8cc9df"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/65_SemanticReview闭环代码级验收_V0.1.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/65_SemanticReview闭环代码级验收_V0.1.md",
-          "blob_sha": "a8b0dcfb0673e9f2198cba6f460eca6f508f6c2f",
           "size": 3549,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "a8b0dcfb0673e9f2198cba6f460eca6f508f6c2f",
+          "target_blob_sha": "a8b0dcfb0673e9f2198cba6f460eca6f508f6c2f"
         },
         {
           "source_path": "深度研究资料/内容文学-大众共鸣叙事底层模型/66_状态化AI编剧系统当前完成度_V1.0.md",
           "target_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/66_状态化AI编剧系统当前完成度_V1.0.md",
-          "blob_sha": "86748c0e161a821deb9c5a9ff4c48f732e22d201",
           "size": 2480,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "86748c0e161a821deb9c5a9ff4c48f732e22d201",
+          "target_blob_sha": "86748c0e161a821deb9c5a9ff4c48f732e22d201"
         }
       ]
     },
@@ -489,143 +556,163 @@
         {
           "source_path": "项目模板/README.md",
           "target_path": "tools/manju-project-kit/templates/README.md",
-          "blob_sha": "c202a02e03954ebd8c566ceb592ab443cf71adab",
           "size": 1679,
-          "sha_identical": true
+          "sha_identical": false,
+          "source_blob_sha": "c202a02e03954ebd8c566ceb592ab443cf71adab",
+          "target_blob_sha": "0d3372a04354dc3449809d60aae773da9b879006",
+          "migration_note": "README路径说明已改写为AIGC内工具包布局，保留源文档内容结构但不作字节级一致声明。"
         },
         {
           "source_path": "项目模板/项目档案.json",
           "target_path": "tools/manju-project-kit/templates/项目档案.json",
-          "blob_sha": "fea9d3e486cd0781a4b3b076af839f477a5cff3c",
           "size": 640,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "fea9d3e486cd0781a4b3b076af839f477a5cff3c",
+          "target_blob_sha": "fea9d3e486cd0781a4b3b076af839f477a5cff3c"
         },
         {
           "source_path": "项目模板/人物站位与姿态/人物状态记录.json",
           "target_path": "tools/manju-project-kit/templates/人物站位与姿态/人物状态记录.json",
-          "blob_sha": "a4b19b1b27ae521d11d439175f0ba5182911d326",
           "size": 1249,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "a4b19b1b27ae521d11d439175f0ba5182911d326",
+          "target_blob_sha": "a4b19b1b27ae521d11d439175f0ba5182911d326"
         },
         {
           "source_path": "项目模板/人物资产/人物档案.json",
           "target_path": "tools/manju-project-kit/templates/人物资产/人物档案.json",
-          "blob_sha": "1cca57810fcaf45ed00578ab2a25f9e94a747a6b",
           "size": 609,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "1cca57810fcaf45ed00578ab2a25f9e94a747a6b",
+          "target_blob_sha": "1cca57810fcaf45ed00578ab2a25f9e94a747a6b"
         },
         {
           "source_path": "项目模板/场景空间母版/空间母版.json",
           "target_path": "tools/manju-project-kit/templates/场景空间母版/空间母版.json",
-          "blob_sha": "6b9cfb4505919e3e7bc6ca93d1829b0e743336cd",
           "size": 1254,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "6b9cfb4505919e3e7bc6ca93d1829b0e743336cd",
+          "target_blob_sha": "6b9cfb4505919e3e7bc6ca93d1829b0e743336cd"
         },
         {
           "source_path": "项目模板/道具资产/道具档案.json",
           "target_path": "tools/manju-project-kit/templates/道具资产/道具档案.json",
-          "blob_sha": "4d0045d65ac7d5cafbb919f6746a1be87cd0b420",
           "size": 530,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "4d0045d65ac7d5cafbb919f6746a1be87cd0b420",
+          "target_blob_sha": "4d0045d65ac7d5cafbb919f6746a1be87cd0b420"
         },
         {
           "source_path": "项目模板/镜头与分镜/镜头状态继承.json",
           "target_path": "tools/manju-project-kit/templates/镜头与分镜/镜头状态继承.json",
-          "blob_sha": "99b8bdaa922e92562b78a739e90b9835914db8b1",
           "size": 1198,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "99b8bdaa922e92562b78a739e90b9835914db8b1",
+          "target_blob_sha": "99b8bdaa922e92562b78a739e90b9835914db8b1"
         },
         {
           "source_path": "项目模板/生成记录/生成任务记录.json",
           "target_path": "tools/manju-project-kit/templates/生成记录/生成任务记录.json",
-          "blob_sha": "236162df5f35f8708309fc35a67a12af375bd927",
           "size": 532,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "236162df5f35f8708309fc35a67a12af375bd927",
+          "target_blob_sha": "236162df5f35f8708309fc35a67a12af375bd927"
         },
         {
           "source_path": "项目模板/系统空间资产/系统空间图谱.json",
           "target_path": "tools/manju-project-kit/templates/系统空间资产/系统空间图谱.json",
-          "blob_sha": "7f990b3083639a02f1a7102463e9f260ea8d68d3",
           "size": 425,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "7f990b3083639a02f1a7102463e9f260ea8d68d3",
+          "target_blob_sha": "7f990b3083639a02f1a7102463e9f260ea8d68d3"
         },
         {
           "source_path": "项目模板/验收记录/资产验收记录.json",
           "target_path": "tools/manju-project-kit/templates/验收记录/资产验收记录.json",
-          "blob_sha": "fabfe2161de4e0b52f9df8e7ef1b6c1ad72e0f70",
           "size": 318,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "fabfe2161de4e0b52f9df8e7ef1b6c1ad72e0f70",
+          "target_blob_sha": "fabfe2161de4e0b52f9df8e7ef1b6c1ad72e0f70"
         },
         {
           "source_path": "项目模板/连续性状态记录/连续性检查清单.md",
           "target_path": "tools/manju-project-kit/templates/连续性状态记录/连续性检查清单.md",
-          "blob_sha": "432cf567ae1f7501bc9466ad682e9c0a21f15de0",
           "size": 1039,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "432cf567ae1f7501bc9466ad682e9c0a21f15de0",
+          "target_blob_sha": "432cf567ae1f7501bc9466ad682e9c0a21f15de0"
         },
         {
           "source_path": "项目模板/连续性状态记录/连续性自动校验规则V1.1.md",
           "target_path": "tools/manju-project-kit/templates/连续性状态记录/连续性自动校验规则V1.1.md",
-          "blob_sha": "71c06ee72e1265a0864fb93b0635073d50220008",
           "size": 7582,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "71c06ee72e1265a0864fb93b0635073d50220008",
+          "target_blob_sha": "71c06ee72e1265a0864fb93b0635073d50220008"
         },
         {
           "source_path": "项目模板/连续性状态记录/连续性自动校验规则V1.2.md",
           "target_path": "tools/manju-project-kit/templates/连续性状态记录/连续性自动校验规则V1.2.md",
-          "blob_sha": "1bb1570818aab14f7ccae529783c1777378a12a9",
           "size": 5314,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "1bb1570818aab14f7ccae529783c1777378a12a9",
+          "target_blob_sha": "1bb1570818aab14f7ccae529783c1777378a12a9"
         },
         {
           "source_path": "项目模板/连续性状态记录/连续性自动校验规则V1.3.md",
           "target_path": "tools/manju-project-kit/templates/连续性状态记录/连续性自动校验规则V1.3.md",
-          "blob_sha": "8d34569e743d7bbd91f8d8bf3b21c757ae94e596",
           "size": 2722,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "8d34569e743d7bbd91f8d8bf3b21c757ae94e596",
+          "target_blob_sha": "8d34569e743d7bbd91f8d8bf3b21c757ae94e596"
         },
         {
           "source_path": "项目模板/媒体文件上传与费用保护规范.md",
           "target_path": "tools/manju-project-kit/templates/媒体文件上传与费用保护规范.md",
-          "blob_sha": "5e526d0dad31c084b49af4c831ae4b5bc09b8aa3",
           "size": 2747,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "5e526d0dad31c084b49af4c831ae4b5bc09b8aa3",
+          "target_blob_sha": "5e526d0dad31c084b49af4c831ae4b5bc09b8aa3"
         },
         {
           "source_path": "项目模板/数据存储与媒体文件规范.md",
           "target_path": "tools/manju-project-kit/templates/数据存储与媒体文件规范.md",
-          "blob_sha": "f3a1068bd3157b046035d03ac7b286357edaa987",
           "size": 1879,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "f3a1068bd3157b046035d03ac7b286357edaa987",
+          "target_blob_sha": "f3a1068bd3157b046035d03ac7b286357edaa987"
         },
         {
           "source_path": "项目连续性校验.js",
           "target_path": "tools/manju-project-kit/项目连续性校验.js",
-          "blob_sha": "9699641f403a37f13154424d3aa49ed80a6cb4c4",
           "size": 15048,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "9699641f403a37f13154424d3aa49ed80a6cb4c4",
+          "target_blob_sha": "9699641f403a37f13154424d3aa49ed80a6cb4c4"
         },
         {
           "source_path": "工具测试/项目连续性校验.test.js",
           "target_path": "tools/manju-project-kit/工具测试/项目连续性校验.test.js",
-          "blob_sha": "e20db87b6140ab864b4e80cb40994d6fa05c42a8",
           "size": 7932,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "e20db87b6140ab864b4e80cb40994d6fa05c42a8",
+          "target_blob_sha": "e20db87b6140ab864b4e80cb40994d6fa05c42a8"
         },
         {
           "source_path": "工具测试/连续性校验V12.test.js",
           "target_path": "tools/manju-project-kit/工具测试/连续性校验V12.test.js",
-          "blob_sha": "2eeceb2aa880192530830f1eef71995c2fe62aeb",
           "size": 9514,
-          "sha_identical": true
+          "sha_identical": true,
+          "source_blob_sha": "2eeceb2aa880192530830f1eef71995c2fe62aeb",
+          "target_blob_sha": "2eeceb2aa880192530830f1eef71995c2fe62aeb"
         }
       ]
     }
   ],
   "notes": [
+    "逐文件对照源提交树与目标提交树：67份剧本研究文件SHA完全一致；19份项目模板/工具文件中18份SHA完全一致，模板README为适配AIGC目录结构而做路径说明调整。",
     "漫剧题材模板、专业分镜规则和现有 Skills 已在 AIGC，不重复复制。",
     "仅迁移通用项目模板、校验器与测试；原项目素材、用户生成内容、密钥、私人上传脚本未复制或删除。",
-    "所有 listed 源 Blob SHA 与目标 Blob SHA 在迁移时一致；本次合并分支仍须在提交后执行 CI 回归。",
     "研究报告的迁移不代表其所有假设已成为高等级或行业验证规则；依 AIGC 知识评级与调用规范按需审查。"
   ]
 }
