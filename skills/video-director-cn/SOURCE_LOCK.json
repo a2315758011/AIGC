@@ -84,7 +84,7 @@
   },
   "routing": {
     "path": "AGENTS.md",
-    "git_blob_sha": "72dae0b2ed17f857fe7bd1bdb448bf620af0311c"
+    "git_blob_sha": "d80858b8d6b652cd30af218324a42a199063761f"
   },
   "update_protocol": {
     "path": "skills/SKILL_UPDATE_PROTOCOL.md",
@@ -113,7 +113,7 @@
     },
     {
       "path": "skills/scene-realism-director-cn/SKILL.md",
-      "git_blob_sha": "ba673c3c970fa20df2b7c1f271b680c84e353010"
+      "git_blob_sha": "070acca1ee5ca0c0f2449c36166d0bbab10776ae"
     }
   ],
   "package_files": [
@@ -272,5 +272,6 @@
     "source_validation": [
       "project-managed Node.js"
     ]
-  }
+  },
+  "note": "2026-12-19: synchronized AGENTS.md routing and scene-realism-director-cn V1.17.0 dependency blob pins after cinematic lighting prompt upgrade."
 }
