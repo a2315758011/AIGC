@@ -63,7 +63,7 @@
 - [打斗特效与打击感研究记录](./Deepresearch/2026-11-01_打斗特效与打击感仓库技能调研.md)：外部仓库、技能、后期工具与许可证审查。
 - [多宫格视觉分镜 Skill 第二轮深度研究](./docs/Deepresearch/2026-11-02_多宫格视觉分镜Skill第二轮深度研究.md)：审查逐格生成、GPT Image 2 宫格模板、Story2Board 学术方法、许可证和 4/9/12/25 格压力测试方案；真实 25 格生图仍待执行。
 - [多宫格视觉分镜联系表工具](./tools/storyboard-contact-sheet/README.md)：逐格画面文件校验与 2×2、3×3、3×4、4×3、5×5 自动排版。
-- [场景真实性导演技能](./skills/scene-realism-director-cn/)：处理场景图与 AI 视频镜头的空间真实性、光照材质、画面纵深、人物环境融合和独立验收。\n- [AI 视频光影层次控制规范](./skills/scene-realism-director-cn/references/视频光影层次控制-V1.md)：主光/补光/轮廓光、前中后景纵深、主体背景分离、跨帧光照稳定、提示词结构与后期修复。
+- [场景真实性导演技能](./skills/scene-realism-director-cn/)：处理场景图与 AI 视频镜头的空间真实性、光照材质、画面纵深、人物环境融合和独立验收。\n- [AI 视频光影层次控制规范](./skills/scene-realism-director-cn/references/视频光影层次控制-V1.md)：主光/补光/轮廓光、前中后景纵深、主体背景分离、跨帧光照稳定；附中英双语通用模板、六类场景预设及 T2I/I2V/T2V 提示词适配。
 - [场景真实性研究记录](./docs/Deepresearch/2026-10-31_AI场景真实性问题研究与技能采纳.md)：论文证据、SpatialGenEval、Qwen-Image-Bench、SA-BENCH 等基准及原创中文测试集。
 - [场景空间智能基准补充研究](./docs/Deepresearch/2026-11-01_场景真实性空间智能基准补充研究.md)：SpatialGenEval、GenSpace、InSpace、360°全景 3D 重建路线及真实生图测试阻塞记录。
 - [场景真实性光照色彩与物理真实性补充研究](./docs/Deepresearch/2026-11-01_场景真实性光照色彩与物理真实性补充研究.md)：Shedding Light、CFM、PICABench、ImagenWorld 和对象级形状/纹理评测。
