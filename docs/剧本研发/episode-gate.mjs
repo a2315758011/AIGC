@@ -120,13 +120,23 @@ if (typeof process !== 'undefined' && process.argv[1]?.endsWith('episode-gate.mj
 }
 
 // The host reads intent and marks what is known. This never classifies free text.
-export function focusForRequest({task='assist', ready=false, conflict=false,
+export function first90({task='assist',scope='first',seconds=DEFAULT_SECONDS,interview='quick'}={}) {
+  return task==='assist' && scope==='first' && seconds===90 && interview==='quick'
+}
+export function focusForRequest({seconds=DEFAULT_SECONDS,scope='first',interview='quick',task='assist', ready=false, conflict=false,
   known=[], gap, authorNeeded=true, stakesChange=true}={}) {
   if(['review','rewrite','direct','continue'].includes(task))
     return conflict?'resolve':null
   if(conflict) return 'resolve'
   if(ready || !authorNeeded || !stakesChange) return null
   const has=x=>known.includes(x)
+  if(first90({task,seconds,scope,interview})) {
+    const moment=['moment','scene','ending','opening','incident'].some(has)
+    if(moment && has('emotion')) return null
+    if(moment) return 'viewerFeeling'
+    if(has('emotion')) return 'desiredMoment'
+    return 'momentAndFeeling'
+  }
   if(gap && !has(gap) && !['duration','season','name','medium','platform'].includes(gap))
     return gap
   if(has('ending')) return has('decision')?null:'path'

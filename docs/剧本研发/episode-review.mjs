@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {checkFormat} from './episode-format.mjs'
-import {countBody, review, MAX_QUESTIONS, DEFAULT_SECONDS, quickErrors} from './episode-gate.mjs'
+import {countBody, review, MAX_QUESTIONS, DEFAULT_SECONDS, quickErrors, first90} from './episode-gate.mjs'
 
 const hash = s => createHash('sha256').update(s).digest('hex')
 export const fingerprint = (body, dossier) => hash(JSON.stringify([body, dossier]))
@@ -30,7 +30,9 @@ function inspect(body,dossier,report,sample) {
   const facts = list(d.facts), turns = list(d.turns), checks = list(r.checks)
   const formatResult = sample ? null : checkFormat(body,count,d.format)
   if (!sample) {
-    if (d.schema==='2.2') {
+    if (['2.2','2.3'].includes(d.schema)) {
+      if(d.schema==='2.3' && d.format?.seconds!=null)
+        check(['exact','max','approx'].includes(d.format?.timingPolicy),'TIMING_POLICY')
       check(['quick','extended'].includes(d.interview),'INTERVIEW')
       if(d.interview==='quick') errors.push(...quickErrors(turns))
       if(d.interview==='extended') check(filled(d.extendedReason),'EXTENDED_REASON')
@@ -54,6 +56,12 @@ function inspect(body,dossier,report,sample) {
     check(d.historyComplete === true && Array.isArray(d.turns) && turns.length <= MAX_QUESTIONS-1, 'HISTORY_OR_LIMIT')
   }
   check(unique(turns.map(t=>t.id)), 'TURN_IDS')
+  const verifyResearch=(t,refs,limited,id)=>{
+    check(filled(t.context) && filled(t.query) && filled(t.date),'SEARCH:'+id)
+    check((limited ? refs.length>0 : refs.length>=3) && unique(refs.map(x=>x.work)) && (limited || new Set(refs.map(x=>x.author)).size>=3),'WORKS:'+id)
+    for(const x of refs) check(link(x.heat) && link(x.text) &&
+      [x.metric,x.period,x.author,x.platform,x.passage,x.method,x.limit].every(filled),'REF:'+x.work)
+  }
   const accepted = new Set()
   for (const t of turns) {
     check(filled(t.answer) && filled(t.question), 'TURN:'+t.id)
@@ -70,13 +78,47 @@ function inspect(body,dossier,report,sample) {
     const refs = list(t.refs), choices = list(t.options)
     const limited = t.mode === 'limited'
     if(limited) check(filled(t.gap) && filled(t.consent),'CONSENT:'+t.id)
-    check(filled(t.context) && filled(t.query) && filled(t.date),'SEARCH:'+t.id)
-    check((limited ? refs.length>0 : refs.length>=3) && unique(refs.map(x=>x.work)) && (limited || new Set(refs.map(x=>x.author)).size>=3),'WORKS:'+t.id)
-    for(const x of refs) check(link(x.heat) && link(x.text) &&
-      [x.metric,x.period,x.author,x.platform,x.passage,x.method,x.limit].every(filled),'REF:'+x.work)
+    verifyResearch(t,refs,limited,t.id)
     check((limited ? choices.length>0 && choices.length<=5 : choices.length===5) && unique(choices.map(o=>o.action)) &&
       unique(choices.map(o=>o.result)), 'OPTIONS:'+t.id)
     for (const o of choices) check(filled(o.basis) && refs.some(x=>x.work===o.work),'TRACE:'+t.id)
+  }
+  const useExperience=!sample && d.schema==='2.3' && first90({scope:d.scope,seconds:d.format?.seconds??null,interview:d.interview})
+  if(useExperience){
+    const e=d.experience??{}
+    check([e.source,e.moment,e.feeling].every(filled),'EXPERIENCE')
+    check(['author','interpreted'].includes(e.origin),'EXPERIENCE_ORIGIN')
+    const closure=d.format?.structure==='单篇'||d.format?.episodes===1||filled(e.closedByAuthor)
+    if(!closure) {
+      check(filled(e.openQuestion) && filled(e.hookQuote) &&
+        d.format?.endingQuote?.includes(e.hookQuote) && body.lastIndexOf(e.hookQuote)>=body.indexOf(e.payoffQuote),'HOOK')
+    }
+    const quotes=[e.obstacleQuote,e.responseQuote,e.payoffQuote]
+    let pos=0
+    for(const q of quotes){
+      const start=filled(q)?body.indexOf(q,pos):-1
+      check(start>=0,'EXPERIENCE_SEQUENCE')
+      if(start>=0) pos=start+q.length
+    }
+    if(e.platforms!==undefined){
+      check(Array.isArray(e.platforms) && e.platforms.length>0,'PLATFORMS')
+      for(const x of list(e.platforms)) check([x.name,x.test,x.metric].every(filled)
+        && ['public','indirect','unknown'].includes(x.evidence)
+        && (x.evidence==='unknown'||(link(x.url)&&filled(x.signal)&&filled(x.date))), 'PLATFORM_EVIDENCE')
+    }
+    if(e.design==='provided'){
+      check(filled(e.providedSource) && e.providedSource.includes(e.obstacleSource) && filled(e.obstacleSource),'PROVIDED_SOURCE')
+    } else {
+      const evidence=e.refTurn ? turns.find(t=>t.id===e.refTurn && ['research','limited'].includes(t.mode)) : e.research
+      check(e.design==='derived' && !!evidence,'OBSTACLE_SOURCE')
+      const refs=list(evidence?.refs)
+      if(evidence && !e.refTurn) {
+        const limited=evidence.mode==='limited'
+        if(limited) check(filled(evidence.gap)&&filled(evidence.consent),'CONSENT:design')
+        verifyResearch(evidence,refs,limited,'design')
+      }
+      check(filled(e.work) && refs.some(x=>x.work===e.work) && [e.change,e.goal,e.cause].every(filled),'TRANSFER')
+    }
   }
   check(facts.length && unique(facts.map(f=>f.id)) && unique(checks.map(c=>c.id)) &&
     checks.length===facts.length,'COVERAGE')
@@ -94,6 +136,7 @@ function inspect(body,dossier,report,sample) {
   for(const b of beats) check([b.truth,b.known,b.shown,b.need,b.forward,b.quote].every(filled) &&
     body.includes(b.quote) && b.agree===true, 'CAUSE:'+String(b.quote))
   const gaps = [...(d.prep?.gap?[d.prep.gap]:[]), ...turns.filter(t=>t.mode==='limited').map(t=>t.gap)]
+  if(useExperience && d.experience?.research?.mode==='limited') gaps.push(d.experience.research.gap)
   const status = errors.length ? 'BLOCKED' : sample ? 'SAMPLE_ONLY' : 'RECORD_OK'
   return {status, count, stamp, errors, gaps, formatResult, ...(status==='RECORD_OK'?{form:review(body,d.revision,d.format)}:{})}
 }
@@ -101,8 +144,8 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [file,log,report]=process.argv.slice(2)
   if (file==='--init') {
     const method={url:'',method:'',limit:'',change:''}
-    const draft={schema:'2.2',scope:'first',interview:'quick',revision:'',writer:'',historyComplete:false,
-      format:{mode:'adaptive',medium:'漫剧',genre:'待定',structure:'待定',structureReason:'只写第一集，未锁定全季结构',episodes:null,seconds:DEFAULT_SECONDS,
+    const draft={schema:'2.3',scope:'first',interview:'quick',revision:'',writer:'',historyComplete:false,
+      format:{mode:'adaptive',medium:'漫剧',genre:'待定',structure:'待定',structureReason:'只写第一集，未锁定全季结构',episodes:null,seconds:DEFAULT_SECONDS,timingPolicy:'approx',
         pendingReason:'',segments:[],endingQuote:''},prep:{repoVersion:'',read:[],
       market:[{publisher:'',url:'',period:'',evidence:''}],author:method,project:method},
       turns:[],facts:[{id:'F1',statement:'',source:'',turn:null}]}

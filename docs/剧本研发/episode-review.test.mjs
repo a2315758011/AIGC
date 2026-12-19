@@ -221,7 +221,7 @@ import {focusForRequest} from './episode-gate.mjs'
 test('相同篇幅，不同需求选择不同问题',()=>{
  for(const [known,target] of [[[],'seed'],[['genre'],'opening'],[['character'],'decision'],
    [['ending','genre'],'path'],[['world'],'incident'],[['scene'],'consequence'],[['ending','decision'],null]])
-   assert.equal(focusForRequest({known}),target)
+   assert.equal(focusForRequest({known,seconds:300}),target)
 })
 test('已有故事、明确交付或纯技术细节不重开访谈',()=>{
  for(const task of ['review','direct','rewrite','continue'])
@@ -229,5 +229,62 @@ test('已有故事、明确交付或纯技术细节不重开访谈',()=>{
  assert.equal(focusForRequest({task:'rewrite',conflict:true}),'resolve')
  assert.equal(focusForRequest({ready:true}),null)
  assert.equal(focusForRequest({authorNeeded:false}),null)
- assert.equal(focusForRequest({known:['genre'],gap:'relationship'}),'relationship')
+ assert.equal(focusForRequest({known:['genre'],gap:'relationship',interview:'extended'}),'relationship')
+})
+
+test('90秒首集只问观众体验，已有场面和情绪不再追问阻碍',()=>{
+ for(const [known,expected] of [[[],'momentAndFeeling'],[['genre'],'momentAndFeeling'],
+  [['emotion'],'desiredMoment'],[['ending'],'viewerFeeling'],[['scene','emotion'],null]])
+    assert.equal(focusForRequest({known,gap:'obstacle'}),expected)
+ assert.equal(focusForRequest({known:['ending'],scope:'season'}),'path')
+ assert.equal(focusForRequest({known:['ending'],seconds:91}),'path')
+ assert.equal(focusForRequest({task:'direct'}),null)
+})
+function experience(edit=()=>{},plan=plans[0]){
+ return exercise(plan,(_,d)=>{
+   d.schema='2.3';d.format.timingPolicy='approx';d.interview='quick';d.scope='first'
+   d.experience={source:'想看停机后反而心里一凉',moment:'机器停下',feeling:'松气后不安',origin:'author',
+     design:'derived',goal:'停机',cause:'调度转移',change:'把认知落差移到装置',work:'甲',refTurn:'Q1',
+     obstacleQuote:'隔壁的机械臂却接过货箱',responseQuote:'选中整批撤销',payoffQuote:'另一个自己',hookQuote:'对方没动',openQuestion:'为何不再同步？'}
+   edit(d.experience,d)
+ })
+}
+test('后台检索不增加一道学员题',()=>{
+ assert.equal(experience().status,'RECORD_OK')
+ const result=experience((e,d)=>{e.research=d.turns[0];d.turns=[];delete e.refTurn})
+ assert.equal(result.status,'RECORD_OK')
+})
+test('其他时长和用户自带阻碍不强加推荐',()=>{
+ assert.equal(experience((e,d)=>delete d.experience,plans[1]).status,'RECORD_OK')
+ assert.equal(experience(e=>Object.assign(e,{design:'provided',providedSource:'停机后调度转移',obstacleSource:'调度转移'})).status,'RECORD_OK')
+})
+for(const [code,change] of [
+ ['EXPERIENCE',e=>delete e.feeling],['OBSTACLE_SOURCE',e=>e.refTurn='Q99'],
+ ['TRANSFER',e=>e.work='未核验作品'],['EXPERIENCE_SEQUENCE',e=>e.obstacleQuote=e.payoffQuote],
+ ['PROVIDED_SOURCE',e=>e.design='provided'],
+ ['WORKS:design',(e,d)=>{e.research=d.turns[0];delete e.refTurn;d.turns=[];e.research.refs.pop()}]
+]) test('90秒审稿拦截 '+code,()=>assert(experience(change).errors.includes(code)))
+test('连载首集须有结果后的悬念，已指定闭合结尾除外',()=>{
+ assert(experience(e=>delete e.openQuestion).errors.includes('HOOK'))
+ assert(experience(e=>e.hookQuote=e.obstacleQuote).errors.includes('HOOK'))
+ assert.equal(experience((e,d)=>{d.format.episodes=1;delete e.hookQuote}).status,'RECORD_OK')
+})
+test('平台无直接证据只列假设，公开信号需要链接',()=>{
+ const x={name:'示例',test:'检查开场',metric:'观看时长',evidence:'unknown'}
+ assert.equal(experience(e=>e.platforms=[x]).status,'RECORD_OK')
+ for(const evidence of ['public','indirect','保证推荐'])
+   assert(experience(e=>e.platforms=[{...x,evidence}]).errors.includes('PLATFORM_EVIDENCE'))
+})
+for(const seconds of [76,90,104])test('自然断点 '+seconds+' 秒，不为时长增删情节',()=>{
+ const x=experience((e,d)=>{d.format.segments[2].seconds+=seconds-90})
+ assert.equal(x.status,'RECORD_OK')
+ assert.equal(x.formatResult.plannedSeconds,seconds)
+ assert.equal(x.formatResult.deltaSeconds,seconds-90)
+ assert.equal(x.formatResult.equalEpisodeTotal,seconds*12)
+})
+test('仅明确硬限制时卡秒，不能超过与必须等于分开判断',()=>{
+ for(const [policy,delta,allowed] of [['exact',-1,false],['exact',0,true],['exact',1,false],['max',-1,true],['max',1,false]]){
+  const result=experience((e,d)=>{d.format.timingPolicy=policy;d.format.segments[1].seconds+=delta})
+  assert.equal(result.status==='RECORD_OK',allowed)
+ }
 })

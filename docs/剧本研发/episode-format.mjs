@@ -41,9 +41,12 @@ export function checkFormat(body,count,format) {
     if(index>=0) offset=index+part.quote.length
     total+=time||0
   }
-  if(total!==target) fail('TIME_BUDGET')
-  const estimate=positive(episodes)&&target&&Number.isSafeInteger(episodes*target)?episodes*target:null
+  const policy=format.timingPolicy??'exact'
+  if(!['approx','exact','max'].includes(policy)) fail('TIMING_POLICY')
+  if((policy==='exact' && total!==target)||(policy==='max' && total>target)) fail('TIME_BUDGET')
+  const basis=policy==='exact'?target:total
+  const estimate=positive(episodes)&&basis&&Number.isSafeInteger(episodes*basis)?episodes*basis:null
   if(seasonSeconds!=null && (!estimate||ms(seasonSeconds)!==estimate)) fail('SEASON_BUDGET')
-  return {mode,band:band(seconds),timing:errors.length?'UNVERIFIED':'PLANNED_ONLY',
+  return {mode,band:band(seconds),policy,targetSeconds:seconds,deltaSeconds:(total-target)/1000,timing:errors.length?'UNVERIFIED':'PLANNED_ONLY',
     plannedSeconds:total/1000,equalEpisodeTotal:estimate===null?null:estimate/1000,errors}
 }
