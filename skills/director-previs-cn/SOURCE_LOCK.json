@@ -76,7 +76,7 @@
       "git_blob_sha": "058dd414ad53be41d85461dd1df146628ca7e08d",
       "source_lock_path": "skills/scene-realism-director-cn/SOURCE_LOCK.json",
       "source_lock_version": "1.16.0",
-      "source_lock_git_blob_sha": "ee54543781fe6f9cb984127dac923c5fadef397e",
+      "source_lock_git_blob_sha": "7dd9b0959bbdc41844500e63cb030a99679fc30e",
       "authority": "场景真实性、建筑拓扑、功能布局、透视、物理接触、光材质、全景与参考图保真",
       "status": "conditional"
     },
