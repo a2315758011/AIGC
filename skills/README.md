@@ -1,5 +1,16 @@
 # 技能目录
 
+## 统一创作入口（先选文体，再选 AI 参与方式）
+
+- [creative-writing-router-cn](./creative-writing-router-cn/SKILL.md) V1.0.0：所有写作任务的统一入口；分别识别“剧本/小说”和“自主构思/辅助创作”，再路由到专业能力。
+- [小说创作模式与质量标准](../docs/小说研发/小说创作与质量审查标准-V1.md)：短篇、中篇、长篇和网络连载的独立小说规范。
+- [学员创作模式入口](../创作模式入口.md)：给仓库访问者和学员使用的统一选择说明。
+
+## 小说创作专项
+
+- [novel-development-cn](./novel-development-cn/SKILL.md) V1.0.0：短篇、中篇、长篇、网络连载的自主构思、辅助共创、正文写作、续写、改稿和文本质量审查。
+- 权威规则与离线完整快照见 `novel-development-cn/references/`；来源 Git Blob SHA 见 `novel-development-cn/SOURCE_LOCK.json`。
+
 ## 从剧本开始的总控入口
 
 - [screenplay-development-cn](./screenplay-development-cn/SKILL.md)：从创意立项、Story Bible、全季架构、分集剧本、P0–P3 审核、状态 Canon 到批准剧本交接的唯一上游编剧入口。默认先读取 `docs/剧本研发/` 中的流程和质量标准，再按题材调用一个模板。
