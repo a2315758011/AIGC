@@ -1,22 +1,22 @@
 {
   "package": "storyboard-director-cn",
   "date": "2026-12-19",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
-  "source_version": "V2.10.7",
+  "source_version": "V2.10.8",
   "files": [
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "33a2afa15cc0f2f394685839ff6f1d5a2529b512",
-      "characters": 38360
+      "git_blob_sha": "f9677323ab10a1ab8f8e6b6fedc757bfb77887b5",
+      "characters": 38776
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "0a636c0a681e362bc87247a0877881eb8af201af",
-      "characters": 23168
+      "git_blob_sha": "7569dacff1dfc89b9ffdaee2030b0330751e5538",
+      "characters": 23510
     },
     {
       "package_path": "references/分镜SCG数据契约-V1.md",
@@ -69,8 +69,8 @@
     {
       "package_path": "SKILL.md",
       "source_path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "431dca2128e677f1783e0193851c85c5f813ad69",
-      "characters": 3536
+      "git_blob_sha": "da4f15dd4d1800209c07802fbb9b084f93ec807d",
+      "characters": 3610
     },
     {
       "package_path": "references/SCG骨骼姿态与接触约束扩展契约-V1.md",
@@ -81,14 +81,14 @@
     {
       "package_path": "scripts/verify-performance-continuity-contract.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/verify-performance-continuity-contract.cjs",
-      "git_blob_sha": "09d6d8d2f139f12fd7839b0812b271fd65f4d591",
+      "git_blob_sha": "855dffaaf161220b504e2d63bca492ede600b889",
       "characters": 6057
     },
     {
       "package_path": "README.md",
       "source_path": "skills/storyboard-director-cn/README.md",
-      "git_blob_sha": "6e77aa339d9403cf96f3621269171fb34c0a2c83",
-      "characters": 1816
+      "git_blob_sha": "cb7104cfacf019c2a6550eb2ef792e2dbddb4f6c",
+      "characters": 1890
     },
     {
       "package_path": "scripts/validate-facial-performance-continuity.cjs",
@@ -105,9 +105,9 @@
     {
       "package_path": "scripts/package-offline-skill-regression.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/package-offline-skill-regression.cjs",
-      "git_blob_sha": "89173a67920ac2d38c753077a78a87b167ffb590",
+      "git_blob_sha": "c74c1689ebfb6e296513db1f150d912769da0410",
       "characters": 7479
     }
   ],
-  "source_rule_revision": "V2.10.7 先反推 → 再正推 → 双向验证，保留空间先行及表演连续性检查。"
+  "source_rule_revision": "V2.10.8 先反推 → 再正推 → 双向验证，增加机械接口与装配专项，保留空间先行及表演连续性检查。"
 }

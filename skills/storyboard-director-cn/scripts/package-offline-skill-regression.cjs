@@ -49,11 +49,11 @@ function runNode(root, scriptPath, fixturePath) {
 
 function main() {
   if (lock.package !== "storyboard-director-cn" ||
-      lock.version !== "1.3.8" ||
-      lock.source_version !== "V2.10.7" ||
+      lock.version !== "1.3.9" ||
+      lock.source_version !== "V2.10.8" ||
       !Array.isArray(lock.files) ||
       lock.files.length === 0) {
-    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.8 / V2.10.7");
+    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.9 / V2.10.8");
   }
 
   const outputIndex = process.argv.indexOf("--output");
@@ -97,10 +97,10 @@ function main() {
   }
   console.log("PASS source package pins: " + sourceEntries.length);
 
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.8-"));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.9-"));
   const stagingRoot = path.join(tempRoot, "storyboard-director-cn");
   const extractRoot = path.join(tempRoot, "extracted");
-  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.8.zip");
+  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.9.zip");
   let outputCopied = false;
 
   try {

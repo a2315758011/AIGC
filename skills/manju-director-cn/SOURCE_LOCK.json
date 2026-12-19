@@ -1,6 +1,6 @@
 {
   "package": "manju-director-cn",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "date": "2026-12-19",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -10,28 +10,28 @@
     {
       "package_path": "references/AIGC人物资产指令.md",
       "source_path": "AIGC人物资产指令",
-      "git_blob_sha": "2c310169b90aa6f930bb11a9cd430092d741380f",
-      "characters": 11172
+      "git_blob_sha": "03b09b80863a6e753f282feb8602fa902c72794c",
+      "characters": 12140
     },
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "33a2afa15cc0f2f394685839ff6f1d5a2529b512",
-      "characters": 38360
+      "git_blob_sha": "f9677323ab10a1ab8f8e6b6fedc757bfb77887b5",
+      "characters": 38776
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "0a636c0a681e362bc87247a0877881eb8af201af",
-      "characters": 23168
+      "git_blob_sha": "7569dacff1dfc89b9ffdaee2030b0330751e5538",
+      "characters": 23510
     },
     {
       "package_path": "references/漫剧资产与分镜生产SOP-空间先行-V1.md",
       "source_path": "docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md",
-      "git_blob_sha": "83d66449927bb3b640978a2198577f660c002b5e",
-      "characters": 3438
+      "git_blob_sha": "5bce2f22f55980355950cd5556a3aecafd3c6d46",
+      "characters": 3510
     }
   ],
-  "source_rule_revision": "V2.10.7 先反推 → 再正推 → 双向验证，保留空间先行及表演连续性检查。资产指令 V5.2。",
-  "source_version": "V2.10.7"
+  "source_rule_revision": "V2.10.8 先反推 → 再正推 → 双向验证，增加机械接口与装配专项，保留空间先行及表演连续性检查。资产指令 V5.3。",
+  "source_version": "V2.10.8"
 }
