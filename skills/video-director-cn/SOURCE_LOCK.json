@@ -84,7 +84,7 @@
   },
   "routing": {
     "path": "AGENTS.md",
-    "git_blob_sha": "72dae0b2ed17f857fe7bd1bdb448bf620af0311c"
+    "git_blob_sha": "876909ccfbb515d80e6d7e23438244bec0fe7702"
   },
   "update_protocol": {
     "path": "skills/SKILL_UPDATE_PROTOCOL.md",
@@ -113,7 +113,7 @@
     },
     {
       "path": "skills/scene-realism-director-cn/SKILL.md",
-      "git_blob_sha": "ba673c3c970fa20df2b7c1f271b680c84e353010"
+      "git_blob_sha": "058dd414ad53be41d85461dd1df146628ca7e08d"
     }
   ],
   "package_files": [

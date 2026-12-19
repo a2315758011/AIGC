@@ -1,4 +1,4 @@
-# 剧本转分镜导演与独立质检技能 V1.3.7（学员离线版）
+# 剧本转分镜导演与独立质检技能 V1.3.8（学员离线版）
 
 本 Skill 面向学员，解决“无法访问作者仓库获取指令”的问题。安装/导入后，学员只需提供剧本或待审分镜；主编写规则与独立自检规则已随包内置，不需要访问仓库、安装 MCP 或手工复制长指令。
 
@@ -44,3 +44,12 @@ node scripts/分镜事件时长校验器-V1.js tests/分镜事件时长回归样
 - [权威主编写规则](https://github.com/a2315758011/AIGC/blob/main/剧本转分镜指令)
 - [权威独立自检规则](https://github.com/a2315758011/AIGC/blob/main/剧本转分镜自检指令)
 - [本 Skill 目录](https://github.com/a2315758011/AIGC/tree/main/skills/storyboard-director-cn)
+
+
+## AI 视频逐镜布光依赖
+
+当正式分镜用于图生视频/文生视频或用户要求情绪光影时，分镜流程联动读取：
+- ../scene-realism-director-cn/references/视频光影层次控制-V1.md
+- ../scene-realism-director-cn/references/镜头级剧情驱动布光导演规范-V1.md
+
+每镜按剧情情绪、视觉焦点、景别、机位和人物朝向独立布光；同场景继承世界空间光源事实，反打仅转换屏幕空间投影。中英双语提示词必须语义一致。此依赖未随本 Skill 单独打包；离线环境缺失时必须标记依赖缺失，不得声称已执行。

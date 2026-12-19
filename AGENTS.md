@@ -86,6 +86,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 当用户要求导演整体方案，或任务跨越场景真实性、正式分镜、摄影机运镜、打斗特效中的两个及以上领域时，读取 [导演统筹与场面预演 Skill](./skills/director-previs-cn/SKILL.md)。
 
 - 单独场景图真实性、建筑拓扑、功能布局、透视/物理/光材质、俯视/全景：直接调用 `scene-realism-director-cn`。
+- AI 视频镜头光影、按情绪/景别/机位逐镜布光、镜间光源连续性：调用 `scene-realism-director-cn`，必须读取 `references/视频光影层次控制-V1.md` 与 `references/镜头级剧情驱动布光导演规范-V1.md`；分镜事实仍由 `storyboard-director-cn` 管理，摄影机运动仍由 `camera-motion-director-cn` 管理。
 - 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`。
 - 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度和运镜审片：直接调用 `camera-motion-director-cn`。
 - 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：直接调用 `fight-impact-vfx-cn`。
@@ -137,7 +138,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 
 每次调用导演统筹或预演技能前，先比较 `SOURCE_LOCK.json` 中锁定的依赖与当前 `main` 权威文件，不得只依赖历史版本号。
 本次对照基线（本分支基于 main `6fab49ecddc1c09645c4547fcb60bfcc42025f09`；发布前仍以当前 main 和 SOURCE_LOCK 的 SHA 为准）：
-- `director-previs-cn` 本分支已同步为 V1.4.5；依赖 `scene-realism-director-cn` V1.15.0、`storyboard-director-cn` V1.3.7（source V2.10.6 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.1.1、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
+- `director-previs-cn` 本分支已同步为 V1.4.5；依赖 `scene-realism-director-cn` V1.16.0、`storyboard-director-cn` V1.3.7（source V2.10.6 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.1.1、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
 - `manju-director-cn` 本分支已同步为 V1.1.2，离线分镜/自检规则 V2.10.6，并加入空间先行 SOP；仍作为独立资产+分镜闭环，不进入 `director-previs-cn` 默认核心路由。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。
 - 结构化导演台/多视角身份锚点仅有源码与论文静态证据；目标工作站未安装运行，消费级视频模型支持情况未验证。
