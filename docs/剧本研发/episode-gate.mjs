@@ -1,5 +1,17 @@
 // Pass only the story body. The host renders the form and persists the returned state.
 export const MAX_QUESTIONS = 20
+// The mentor supplies semantic judgements. Do not infer confirmation from a possible consequence.
+export function nextDecision({ready=false, known=[], candidates=[]}) {
+  if (ready) return null
+  const resolved = new Set(known)
+  const viable = candidates.filter(q => q.id && !resolved.has(q.id) &&
+    q.requiresAuthor && q.changesStory && !q.bundled)
+  const value = q => new Set((q.avoids || []).filter(id =>
+    id !== q.id && !resolved.has(id))).size
+  viable.sort((a,b) => Number(!!b.blocking)-Number(!!a.blocking) ||
+    value(b)-value(a) || (a.effort ?? 1)-(b.effort ?? 1))
+  return viable[0]?.id ?? null
+}
 // Persist the returned counter across revisions. Only render on show=true.
 export function planTurn(state, {id, ready=false, finish=false}) {
   const {asked, pending_id, phase} = state
@@ -61,5 +73,32 @@ if (typeof process !== 'undefined' && process.argv[1]?.endsWith('episode-gate.mj
   assert.equal(early.phase,'draft')
   assert.equal(planTurn(early,{id:5,finish:true}).asked,5)
   assert.throws(()=>planTurn({},{id:1}),RangeError)
+  const q = id => ({id,requiresAuthor:true,changesStory:true})
+  const action = {...q('delivery'),avoids:['priority','risk','risk']}
+  const result = q('outcome')
+  const candidates = [result,action,{...q('name'),requiresAuthor:false},
+    {...q('repeat'),changesStory:false},{...q('survey'),bundled:true}]
+  assert.equal(nextDecision({candidates}),'delivery')
+  assert.equal(nextDecision({candidates,known:['delivery','priority','risk']}),'outcome')
+  assert.equal(nextDecision({candidates,known:['delivery','outcome']}),null)
+  assert.equal(nextDecision({candidates,ready:true}),null)
+  assert.equal(nextDecision({candidates:[action,{...result,blocking:true}]}),'outcome')
+  assert.equal(nextDecision({candidates:[action,{...result,effort:0}],known:['priority','risk']}),'outcome')
+  const fields=['priority','risk','delivery']
+  const old=fields.map(q)
+  const count = entries => {
+    const known=[]
+    let n=0
+    while (true) {
+      const id=nextDecision({candidates:entries,known})
+      if (!id) return n
+      known.push(id)
+      if (id==='delivery') known.push('priority','risk') // explicit in this selected option
+      n++
+    }
+  }
+  assert.equal(count(old),3)
+  assert.equal(count([action,...old.slice(0,2)]),1)
+  console.log('Decision cases passed: split vs contextual fixture 3 -> 1')
   console.log('Story length, submission and question limits passed')
 }
