@@ -1,0 +1,110 @@
+// Node 20+. Validates a recorded review, never infers meaning from prose.
+import {readFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {createHash} from 'node:crypto'
+import {countBody, review, MAX_QUESTIONS} from './episode-gate.mjs'
+
+const hash = s => createHash('sha256').update(s).digest('hex')
+export const fingerprint = (body, dossier) => hash(JSON.stringify([body, dossier]))
+const filled = s => typeof s === 'string' && !!s.trim()
+const list = a => Array.isArray(a) ? a : []
+const unique = a => a.every(filled) && new Set(a).size === a.length
+const link = s => filled(s) && /^https?:\/\/[^\s/]+(\/\S*)?$/i.test(s)
+export function audit(body, dossier, report, {sample=false}={}) {
+  try { return inspect(body,dossier,report,sample) }
+  catch(err) {
+    if (!(err instanceof TypeError)) throw err
+    return {status:'BLOCKED',errors:['INVALID_RECORD']}
+  }
+}
+function inspect(body,dossier,report,sample) {
+  const d = dossier ?? {}, r = report ?? {}, errors = []
+  const check = (ok,msg) => { if (!ok) errors.push(msg) }
+  const count = countBody(body)
+  const stamp = fingerprint(body,d)
+  check(filled(d.revision) && filled(d.writer), 'VERSION')
+  check(r.stamp === stamp, 'STALE_REVIEW')
+  check(filled(r.reviewer) && r.reviewer !== d.writer, 'REVIEWER')
+  check(Array.isArray(r.open) && r.open.length === 0, 'UNRESOLVED_P0_P1')
+  const facts = list(d.facts), turns = list(d.turns), checks = list(r.checks)
+  if (!sample) {
+    const prep=d.prep??{}
+    check(filled(prep.repoVersion) && list(prep.read).length>0 && list(prep.read).every(filled),'READ_LOG')
+    check((list(prep.market).length>=2 && unique(prep.market.map(m=>m.publisher)) &&
+      prep.market.every(m=>link(m.url) && filled(m.period) && filled(m.evidence))) ||
+      (filled(prep.gap) && filled(prep.consent)), 'MARKET')
+    for(const kind of ['author','project']) {
+      const x=prep[kind]??{}
+      check(link(x.url) && [x.method,x.limit,x.change].every(filled),'METHOD:'+kind)
+    }
+    check(new Set(body.match(/[\p{L}\p{N}]/gu)).size>1,'REPEATED_CHARACTER')
+    check(count >= 2200 && count <= 2500, 'LENGTH')
+    const heading = line => line.trim().replace(/^[>#*_\s]+|[*_\s]+$/gu,'')
+    check(!body.split(/\r?\n/).map(heading).some(line=>
+      /^(?:交付审核|审核报告|下集预告|第[一二三四五六七八九十0-9]+集剧情线)(?:$|[：:｜|])/u.test(line)),'BODY_ONLY')
+    check(d.historyComplete === true && Array.isArray(d.turns) && turns.length <= MAX_QUESTIONS-1, 'HISTORY_OR_LIMIT')
+  }
+  check(unique(turns.map(t=>t.id)), 'TURN_IDS')
+  const accepted = new Set()
+  for (const t of turns) {
+    check(filled(t.answer) && filled(t.question), 'TURN:'+t.id)
+    check(['direct','research','limited','replaced'].includes(t.mode), 'MODE:'+t.id)
+    if (t.mode === 'replaced') {
+      check(turns.slice(turns.indexOf(t)+1).some(n=>n.id===t.by),'REPLACEMENT:'+t.id)
+      continue
+    }
+    accepted.add(t.id)
+    if(t.mode === 'direct') {
+      check(filled(t.reason) && t.recommended===false && !list(t.options).length,'DIRECT:'+t.id)
+      continue
+    }
+    const refs = list(t.refs), choices = list(t.options)
+    const limited = t.mode === 'limited'
+    if(limited) check(filled(t.gap) && filled(t.consent),'CONSENT:'+t.id)
+    check(filled(t.context) && filled(t.query) && filled(t.date),'SEARCH:'+t.id)
+    check((limited ? refs.length>0 : refs.length>=3) && unique(refs.map(x=>x.work)) && (limited || new Set(refs.map(x=>x.author)).size>=3),'WORKS:'+t.id)
+    for(const x of refs) check(link(x.heat) && link(x.text) &&
+      [x.metric,x.period,x.author,x.platform,x.passage,x.method,x.limit].every(filled),'REF:'+x.work)
+    check((limited ? choices.length>0 && choices.length<=5 : choices.length===5) && unique(choices.map(o=>o.action)) &&
+      unique(choices.map(o=>o.result)), 'OPTIONS:'+t.id)
+    for (const o of choices) check(filled(o.basis) && refs.some(x=>x.work===o.work),'TRACE:'+t.id)
+  }
+  check(facts.length && unique(facts.map(f=>f.id)) && unique(checks.map(c=>c.id)) &&
+    checks.length===facts.length,'COVERAGE')
+  for (const f of facts) {
+    const c = checks.find(c=>c.id===f.id)
+    check(filled(f.statement) && filled(f.source) && (f.turn===null || accepted.has(f.turn)), 'SOURCE:'+f.id)
+    check(c?.verdict==='matched' && filled(c?.quote) && body.includes(c.quote) && filled(c?.reason),'FACT:'+f.id)
+    for(const key of ['require','forbid']) {
+      check(f[key]===undefined || Array.isArray(f[key]),'FORMAT:'+f.id)
+      for (const word of list(f[key])) check(filled(word) && body.includes(word)===(key==='require'),key+':'+f.id)
+    }
+  }
+  const beats = list(r.beats)
+  check(beats.length>0,'NO_BEAT')
+  for(const b of beats) check([b.truth,b.known,b.shown,b.need,b.forward,b.quote].every(filled) &&
+    body.includes(b.quote) && b.agree===true, 'CAUSE:'+String(b.quote))
+  const gaps = [...(d.prep?.gap?[d.prep.gap]:[]), ...turns.filter(t=>t.mode==='limited').map(t=>t.gap)]
+  const status = errors.length ? 'BLOCKED' : sample ? 'SAMPLE_ONLY' : 'RECORD_OK'
+  return {status, count, stamp, errors, gaps, ...(status==='RECORD_OK'?{form:review(body,d.revision)}:{})}
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const [file,log,report]=process.argv.slice(2)
+  if (file==='--init') {
+    const method={url:'',method:'',limit:'',change:''}
+    const draft={revision:'',writer:'',historyComplete:false,prep:{repoVersion:'',read:[],
+      market:[{publisher:'',url:'',period:'',evidence:''}],author:method,project:method},
+      turns:[],facts:[{id:'F1',statement:'',source:'',turn:null}]}
+    console.log(JSON.stringify(draft,null,2))
+    process.exitCode=0
+  } else {
+    if (!file || !log) throw Error('node episode-review.mjs body.txt dossier.json [report.json]')
+    const body=readFileSync(file,'utf8'), read=f=>JSON.parse(readFileSync(f,'utf8')), d=read(log)
+    const out=report ? audit(body,d,read(report)) : {status:'NOT_REVIEWED',count:countBody(body),stamp:fingerprint(body,d)}
+    if (!report) out.template={stamp:out.stamp,reviewer:'',open:[],
+      checks:list(d.facts).map(f=>({id:f.id,quote:'',reason:'',verdict:'pending'})),
+      beats:[{truth:'',known:'',shown:'',need:'',forward:'',quote:'',agree:false}]}
+    console.log(JSON.stringify(out,null,2))
+    if(out.errors?.length) process.exitCode=1
+  }
+}
