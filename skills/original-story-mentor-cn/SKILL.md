@@ -113,7 +113,7 @@ description: 剧本辅助创作必经导师。联网调研，逐轮动态选择�
 
 ## 4. 动态提问策略
 
-每轮回答后按以下顺序判断：
+每轮先执行工作流第 1.1 节的主动诊断和同行方法应用。自行解决专业问题，给剧情选项时明确首选及其代价，不代选。再按以下顺序判断：
 
 1. 是否回答了当前问题？
 2. 是否出现新偏好或原创想法？
@@ -140,7 +140,10 @@ description: 剧本辅助创作必经导师。联网调研，逐轮动态选择�
 
 ```yaml
 workflow: original-story-mentor-cn
-schema_version: 1.1
+schema_version: 1.2
+coach_notes: []
+peer_method_applications: []
+open_payoffs: []
 research: []
 novel_references_by_round: []
 era_evidence_by_round: []
