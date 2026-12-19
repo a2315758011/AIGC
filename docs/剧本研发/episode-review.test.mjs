@@ -105,3 +105,74 @@ test('识别原稿粗体审核标题，不误伤故事叙述',()=>{
    assert.equal(audit(s,d,r).errors.includes('BODY_ONLY'),reject)
  }
 })
+
+import {band} from './episode-format.mjs'
+import {submit} from './episode-gate.mjs'
+const plans=JSON.parse(readFileSync(new URL('./episode-format-cases.json',import.meta.url),'utf8'))
+function exercise(plan,change=()=>{},suffix=''){
+  const body=plan.parts.map(x=>x[2]).join('\n')+suffix
+  const {d,r}=setup(cases[0],body)
+  d.facts[0].require=['完全相同','另一个自己']
+  d.format={mode:'adaptive',medium:'动态漫',genre:'科幻悬疑',structure:'连续',
+    seconds:plan.seconds,episodes:12,endingQuote:plans[0].parts.at(-1)[2],
+    segments:plan.parts.map(([seconds,purpose,quote])=>({seconds,purpose,quote}))}
+  change(d.format,d)
+  r.stamp=fingerprint(body,d)
+  return audit(body,d,r)
+}
+for(const plan of plans)test('外壳同结尾 '+plan.seconds,()=>{
+ const x=exercise(plan)
+ assert.equal(x.status,'RECORD_OK')
+ assert.equal(x.formatResult.plannedSeconds,plan.seconds)
+ assert.equal(x.formatResult.timing,'PLANNED_ONLY')
+ assert(x.count<2200)
+})
+test('五档边界明确且无硬上限',()=>{
+ assert.deepEqual([15,59,60,179,180,479,480,899,900,2400].map(band),
+ ['超短','超短','短','短','中短','中短','中长','中长','长','长'])
+})
+for(const [code,edit] of [
+ ['TIME_BUDGET',f=>f.segments[0].seconds++],
+ ['SEGMENT',f=>f.segments.reverse()],
+ ['SECONDS',f=>f.seconds=-1],
+ ['SEASON_BUDGET',f=>f.seasonSeconds=120],
+ ['DIMENSIONS',f=>f.structure=''],
+ ['EPISODES',f=>f.episodes=1.2],
+ ['SINGLE',f=>f.structure='单篇'],
+ ['LENGTH',f=>f.mode='detail'],
+ ['BOUNDS',f=>Object.assign(f,{mode:'custom',min:99,max:20})],
+ ['MODE',f=>f.mode='unknown'],
+ ['UNSET_DURATION',f=>f.seconds=null],
+ ['ENDING',f=>f.endingQuote='另一个世界里，没有人。']
+])test('规格阻断 '+code,()=>assert(exercise(plans[0],edit).errors.includes(code)))
+test('不追加解释冲掉结尾',()=>assert(exercise(plans[1],undefined,'他终于明白了。').errors.includes('ENDING')))
+test('总长相同，分集不同',()=>{
+ const a=exercise(plans[0],f=>f.episodes=80)
+ const b=exercise(plans[1],f=>{f.seconds=600;f.segments.forEach(p=>p.seconds*=2)})
+ assert.equal(a.formatResult.equalEpisodeTotal,7200)
+ assert.equal(b.formatResult.equalEpisodeTotal,7200)
+ assert.notEqual(a.formatResult.band,b.formatResult.band)
+})
+test('未定时长不假装测过',()=>{
+ const x=exercise(plans[1],f=>Object.assign(f,{seconds:null,pendingReason:'作者先试写',segments:[]}))
+ assert.equal(x.formatResult.timing,'NOT_ESTIMATED')
+ assert.equal(x.status,'RECORD_OK')
+})
+test('单篇没有下一集入口，定制字数边界可用',()=>{
+ const n=exercise(plans[0]).count
+ const a=exercise(plans[0],f=>Object.assign(f,{structure:'单篇',episodes:1,mode:'custom',min:n,max:n}))
+ assert.deepEqual(submit(a.form,{submitted:true,choice:'继续',revision:a.form.revision}).options,['修改本集','写本集正式剧本'])
+})
+test('新卡不能删掉规格退回旧契约',()=>{
+ assert(exercise(plans[0],(_,d)=>{d.schema='2.1';delete d.format}).errors.includes('FORMAT_REQUIRED'))
+})
+test('自适应长集可超过2500字，指定详细版仍限长',()=>{
+ const plan=structuredClone(plans[2])
+ plan.parts[0][2]+='测'.repeat(2501)
+ assert.equal(exercise(plan).status,'RECORD_OK')
+ assert(exercise(plan,f=>f.mode='detail').errors.includes('LENGTH'))
+})
+test('结构尚未确定须注明原因',()=>{
+ assert(exercise(plans[1],f=>f.structure='待定').errors.includes('STRUCTURE_REASON'))
+ assert.equal(exercise(plans[1],f=>Object.assign(f,{structure:'待定',structureReason:'仅试写本集'})).status,'RECORD_OK')
+})

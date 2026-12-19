@@ -1,3 +1,4 @@
+import {checkFormat} from './episode-format.mjs'
 // Pass only the story body. The host renders the form and persists the returned state.
 export const MAX_QUESTIONS = 20
 // The mentor supplies semantic judgements. Do not infer confirmation from a possible consequence.
@@ -25,10 +26,12 @@ export function planTurn(state, {id, ready=false, finish=false}) {
   return {...state, asked:asked+1, pending_id:id, phase:finish?'finished':'creating', show:true}
 }
 export const countBody = body => (body.match(/[\p{L}\p{N}]/gu) || []).length
-export function review(body, revision) {
+export function review(body, revision, format) {
   const count = countBody(body)
-  if (count < 2200 || count > 2500) throw new RangeError(String(count))
-  return { revision, count, status:'waiting', options:['结束','继续'] }
+  const result=checkFormat(body,count,format)
+  if(result.errors.length) throw new RangeError(format===undefined?String(count):result.errors.join(','))
+  const standalone=format?.structure==='单篇'||format?.episodes===1
+  return { revision, count, ...(standalone?{standalone:true}:{}), status:'waiting', options:['结束','继续'] }
 }
 export function submit(state, event) {
   if (state.status !== 'waiting' || event.revision !== state.revision || !event.submitted) return state
@@ -38,7 +41,7 @@ export function submit(state, event) {
   const value = input || choice
   if (!value) return state
   const status = value === '结束' ? 'paused' : value === '继续' ? 'choose_next' : 'review_input'
-  return {...state,status,value,options:status === 'choose_next' ? ['修改本集','写第一集正式剧本','共创第二集剧情线'] : []}
+  return {...state,status,value,options:status === 'choose_next' ? (state.standalone ? ['修改本集','写本集正式剧本'] : ['修改本集','写第一集正式剧本','共创第二集剧情线']) : []}
 }
 
 if (typeof process !== 'undefined' && process.argv[1]?.endsWith('episode-gate.mjs') && process.argv[2] === '--test') {

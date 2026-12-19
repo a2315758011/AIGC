@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
+import {checkFormat} from './episode-format.mjs'
 import {countBody, review, MAX_QUESTIONS} from './episode-gate.mjs'
 
 const hash = s => createHash('sha256').update(s).digest('hex')
@@ -27,6 +28,7 @@ function inspect(body,dossier,report,sample) {
   check(filled(r.reviewer) && r.reviewer !== d.writer, 'REVIEWER')
   check(Array.isArray(r.open) && r.open.length === 0, 'UNRESOLVED_P0_P1')
   const facts = list(d.facts), turns = list(d.turns), checks = list(r.checks)
+  const formatResult = sample ? null : checkFormat(body,count,d.format)
   if (!sample) {
     const prep=d.prep??{}
     check(filled(prep.repoVersion) && list(prep.read).length>0 && list(prep.read).every(filled),'READ_LOG')
@@ -38,7 +40,8 @@ function inspect(body,dossier,report,sample) {
       check(link(x.url) && [x.method,x.limit,x.change].every(filled),'METHOD:'+kind)
     }
     check(new Set(body.match(/[\p{L}\p{N}]/gu)).size>1,'REPEATED_CHARACTER')
-    check(count >= 2200 && count <= 2500, 'LENGTH')
+    if (d.schema!=null && !d.format && d.schema!=='2.0') errors.push('FORMAT_REQUIRED')
+    errors.push(...formatResult.errors)
     const heading = line => line.trim().replace(/^[>#*_\s]+|[*_\s]+$/gu,'')
     check(!body.split(/\r?\n/).map(heading).some(line=>
       /^(?:交付审核|审核报告|下集预告|第[一二三四五六七八九十0-9]+集剧情线)(?:$|[：:｜|])/u.test(line)),'BODY_ONLY')
@@ -86,13 +89,15 @@ function inspect(body,dossier,report,sample) {
     body.includes(b.quote) && b.agree===true, 'CAUSE:'+String(b.quote))
   const gaps = [...(d.prep?.gap?[d.prep.gap]:[]), ...turns.filter(t=>t.mode==='limited').map(t=>t.gap)]
   const status = errors.length ? 'BLOCKED' : sample ? 'SAMPLE_ONLY' : 'RECORD_OK'
-  return {status, count, stamp, errors, gaps, ...(status==='RECORD_OK'?{form:review(body,d.revision)}:{})}
+  return {status, count, stamp, errors, gaps, formatResult, ...(status==='RECORD_OK'?{form:review(body,d.revision,d.format)}:{})}
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [file,log,report]=process.argv.slice(2)
   if (file==='--init') {
     const method={url:'',method:'',limit:'',change:''}
-    const draft={revision:'',writer:'',historyComplete:false,prep:{repoVersion:'',read:[],
+    const draft={schema:'2.1',revision:'',writer:'',historyComplete:false,
+      format:{mode:'adaptive',medium:'',genre:'',structure:'',episodes:null,seconds:null,
+        pendingReason:'',segments:[],endingQuote:''},prep:{repoVersion:'',read:[],
       market:[{publisher:'',url:'',period:'',evidence:''}],author:method,project:method},
       turns:[],facts:[{id:'F1',statement:'',source:'',turn:null}]}
     console.log(JSON.stringify(draft,null,2))
