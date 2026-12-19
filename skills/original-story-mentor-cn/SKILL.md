@@ -28,7 +28,7 @@ description: 剧本辅助创作必经导师。联网调研，逐轮动态选择�
 9. 不提前写长剧本：在故事方案获得明确确认前，不生成完整分集剧本。
 10. 新项目先联网查榜单、编剧博主和开源项目，记录来源和用法。资料不足时按工作流让学员选择是否按兴趣继续。
 
-11. 每次学员给出或更改关键剧情选择，先执行 `docs/剧本研发/历年热门小说检索与剧情推荐.md`，再推荐情节。资料不足不得自行代编。仅维护流程时不触发。
+11. 每次学员给出或更改关键剧情选择，先执行 `docs/剧本研发/历年热门小说检索与剧情推荐.md`，选定剧情后展示时代走向、关键人物做过什么及影响、同类小说的 3 个大纲片段与写法差异，再推荐情节。资料不足不得自行代编。仅维护流程时不触发。
 
 ## 3. 对话工作流
 
@@ -143,6 +143,8 @@ workflow: original-story-mentor-cn
 schema_version: 1.1
 research: []
 novel_references_by_round: []
+era_evidence_by_round: []
+outline_comparisons_by_round: []
 research_gaps: []
 interest_only_consent: false
 episode: 1
