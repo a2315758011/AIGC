@@ -176,3 +176,58 @@ test('结构尚未确定须注明原因',()=>{
  assert(exercise(plans[1],f=>f.structure='待定').errors.includes('STRUCTURE_REASON'))
  assert.equal(exercise(plans[1],f=>Object.assign(f,{structure:'待定',structureReason:'仅试写本集'})).status,'RECORD_OK')
 })
+
+import {planTurn, DEFAULT_SECONDS} from './episode-gate.mjs'
+const init={asked:0,phase:'creating'}
+const complete=s=>({...s,pending_id:null})
+test('有完整首集走向，零创作题交稿',()=>{
+ const d=planTurn(init,{ready:true})
+ assert.equal(d.phase,'draft')
+ assert.equal(d.asked,0)
+ assert.equal(planTurn(d,{id:'stop',finish:true}).asked,1)
+})
+test('一句修仙种子，选定后不再问姓名、集数或时长',()=>{
+ const q=complete(planTurn(init,{id:'林拙如何避开第二掌'}))
+ assert.equal(q.show,true)
+ const d=planTurn(q,{id:'全季集数'})
+ assert.equal(d.phase,'draft')
+ assert.equal(d.asked,1)
+ assert.equal(DEFAULT_SECONDS,90)
+})
+test('最多补问一次，主动换一组不占主动追问额度',()=>{
+ let t=complete(planTurn(init,{id:'a'}))
+ t=complete(planTurn(t,{id:'b',requestQuote:'换一组'}))
+ assert.equal(t.proactive,1)
+ t=complete(planTurn(t,{id:'c',blocker:'两个结尾互斥'}))
+ assert.equal(t.show,true)
+ assert.equal(t.asked,3)
+ assert.equal(planTurn(t,{id:'d',blocker:'再问'}).show,false)
+})
+function quick(turns,extra={}){
+ return exercise(plans[0],(_,d)=>Object.assign(d,{schema:'2.2',scope:'first',interview:'quick',turns,...extra}))
+}
+const second={...turn,id:'other'}
+test('新首集记录允许零题和一题，有依据才补问',()=>{
+ for(const turns of [[],[turn],[turn,{...second,blocker:'方向冲突'}]])
+   assert.equal(quick(turns).status,'RECORD_OK')
+ assert(quick([turn,second]).errors.includes('MISSING_BLOCKER'))
+ assert(quick([turn,second,{...turn,id:'third'}]).errors.includes('TOO_MANY_QUESTIONS'))
+})
+test('显式深入共创保留原有题额',()=>{
+ assert(quick([],{interview:'extended'}).errors.includes('EXTENDED_REASON'))
+ assert.equal(quick([turn,second],{interview:'extended',extendedReason:'用户要求逐步细选'}).status,'RECORD_OK')
+})
+import {focusForRequest} from './episode-gate.mjs'
+test('相同篇幅，不同需求选择不同问题',()=>{
+ for(const [known,target] of [[[],'seed'],[['genre'],'opening'],[['character'],'decision'],
+   [['ending','genre'],'path'],[['world'],'incident'],[['scene'],'consequence'],[['ending','decision'],null]])
+   assert.equal(focusForRequest({known}),target)
+})
+test('已有故事、明确交付或纯技术细节不重开访谈',()=>{
+ for(const task of ['review','direct','rewrite','continue'])
+   assert.equal(focusForRequest({task,known:['genre']}),null)
+ assert.equal(focusForRequest({task:'rewrite',conflict:true}),'resolve')
+ assert.equal(focusForRequest({ready:true}),null)
+ assert.equal(focusForRequest({authorNeeded:false}),null)
+ assert.equal(focusForRequest({known:['genre'],gap:'relationship'}),'relationship')
+})

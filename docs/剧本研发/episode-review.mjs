@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {checkFormat} from './episode-format.mjs'
-import {countBody, review, MAX_QUESTIONS} from './episode-gate.mjs'
+import {countBody, review, MAX_QUESTIONS, DEFAULT_SECONDS, quickErrors} from './episode-gate.mjs'
 
 const hash = s => createHash('sha256').update(s).digest('hex')
 export const fingerprint = (body, dossier) => hash(JSON.stringify([body, dossier]))
@@ -30,6 +30,12 @@ function inspect(body,dossier,report,sample) {
   const facts = list(d.facts), turns = list(d.turns), checks = list(r.checks)
   const formatResult = sample ? null : checkFormat(body,count,d.format)
   if (!sample) {
+    if (d.schema==='2.2') {
+      check(['quick','extended'].includes(d.interview),'INTERVIEW')
+      if(d.interview==='quick') errors.push(...quickErrors(turns))
+      if(d.interview==='extended') check(filled(d.extendedReason),'EXTENDED_REASON')
+      check(d.scope==='first','SCOPE')
+    }
     const prep=d.prep??{}
     check(filled(prep.repoVersion) && list(prep.read).length>0 && list(prep.read).every(filled),'READ_LOG')
     check((list(prep.market).length>=2 && unique(prep.market.map(m=>m.publisher)) &&
@@ -95,8 +101,8 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [file,log,report]=process.argv.slice(2)
   if (file==='--init') {
     const method={url:'',method:'',limit:'',change:''}
-    const draft={schema:'2.1',revision:'',writer:'',historyComplete:false,
-      format:{mode:'adaptive',medium:'',genre:'',structure:'',episodes:null,seconds:null,
+    const draft={schema:'2.2',scope:'first',interview:'quick',revision:'',writer:'',historyComplete:false,
+      format:{mode:'adaptive',medium:'漫剧',genre:'待定',structure:'待定',structureReason:'只写第一集，未锁定全季结构',episodes:null,seconds:DEFAULT_SECONDS,
         pendingReason:'',segments:[],endingQuote:''},prep:{repoVersion:'',read:[],
       market:[{publisher:'',url:'',period:'',evidence:''}],author:method,project:method},
       turns:[],facts:[{id:'F1',statement:'',source:'',turn:null}]}

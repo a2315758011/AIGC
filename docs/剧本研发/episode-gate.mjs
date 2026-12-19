@@ -1,6 +1,14 @@
 import {checkFormat} from './episode-format.mjs'
 // Pass only the story body. The host renders the form and persists the returned state.
 export const MAX_QUESTIONS = 20
+export const DEFAULT_SECONDS = 90
+// Only author-initiated retries are exempt from the two proactive questions.
+export function quickErrors(turns) {
+  const asked=turns.filter(t=>!(t.requestedByUser===true && typeof t.requestQuote==='string' && t.requestQuote.trim()))
+  if(asked.length>2) return ['TOO_MANY_QUESTIONS']
+  if(asked.length===2 && !(typeof asked[1].blocker==='string' && asked[1].blocker.trim())) return ['MISSING_BLOCKER']
+  return []
+}
 // The mentor supplies semantic judgements. Do not infer confirmation from a possible consequence.
 export function nextDecision({ready=false, known=[], candidates=[]}) {
   if (ready) return null
@@ -14,7 +22,7 @@ export function nextDecision({ready=false, known=[], candidates=[]}) {
   return viable[0]?.id ?? null
 }
 // Persist the returned counter across revisions. Only render on show=true.
-export function planTurn(state, {id, ready=false, finish=false}) {
+export function planTurn(state, {id, ready=false, finish=false, blocker, requestQuote}) {
   const {asked, pending_id, phase} = state
   if (!Number.isInteger(asked) || asked < 0 || asked > MAX_QUESTIONS)
     throw new RangeError('Restore question history first')
@@ -22,8 +30,13 @@ export function planTurn(state, {id, ready=false, finish=false}) {
   if (phase === 'finished' || asked === MAX_QUESTIONS || pending_id) return hold
   if (!finish && (ready || phase === 'draft' || asked >= MAX_QUESTIONS-1))
     return {...hold, phase:'draft'}
+  const quick=state.interview!=='extended'
+  const used=state.proactive??asked
+  const requested=typeof requestQuote==='string' && !!requestQuote.trim()
+  if(!finish && quick && !requested && (used>=2 || (used===1 && !(typeof blocker==='string' && blocker.trim()))))
+    return {...hold,phase:'draft'}
   if (!id || (finish ? phase !== 'draft' : phase !== 'creating')) return hold
-  return {...state, asked:asked+1, pending_id:id, phase:finish?'finished':'creating', show:true}
+  return {...state, proactive:used+Number(!requested&&!finish), asked:asked+1, pending_id:id, phase:finish?'finished':'creating', show:true}
 }
 export const countBody = body => (body.match(/[\p{L}\p{N}]/gu) || []).length
 export function review(body, revision, format) {
@@ -57,7 +70,7 @@ if (typeof process !== 'undefined' && process.argv[1]?.endsWith('episode-gate.mj
   assert.equal(submit(s,{...e,choice:'结束'}).status,'paused')
   assert.equal(submit(s,{...e,choice:'',text:'改结尾'}).status,'review_input')
   assert.equal(submit(s,{...e,text:'结束'}).status,'clarify')
-  let t={asked:0,phase:'creating'}
+  let t={asked:0,phase:'creating',interview:'extended'}
   for (let n=1;n<=19;n++) {
     t=planTurn(t,{id:n})
     assert.equal(t.asked,n)
@@ -104,4 +117,22 @@ if (typeof process !== 'undefined' && process.argv[1]?.endsWith('episode-gate.mj
   assert.equal(count([action,...old.slice(0,2)]),1)
   console.log('Decision cases passed: split vs contextual fixture 3 -> 1')
   console.log('Story length, submission and question limits passed')
+}
+
+// The host reads intent and marks what is known. This never classifies free text.
+export function focusForRequest({task='assist', ready=false, conflict=false,
+  known=[], gap, authorNeeded=true, stakesChange=true}={}) {
+  if(['review','rewrite','direct','continue'].includes(task))
+    return conflict?'resolve':null
+  if(conflict) return 'resolve'
+  if(ready || !authorNeeded || !stakesChange) return null
+  const has=x=>known.includes(x)
+  if(gap && !has(gap) && !['duration','season','name','medium','platform'].includes(gap))
+    return gap
+  if(has('ending')) return has('decision')?null:'path'
+  if(has('scene')) return has('consequence')?null:'consequence'
+  if(has('character')) return has('decision')?null:'decision'
+  if(has('world')) return has('incident')?null:'incident'
+  if(has('genre')) return has('opening')?null:'opening'
+  return known.length?null:'seed'
 }
