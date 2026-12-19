@@ -5,7 +5,7 @@
   "date": "2026-12-19",
   "authority": "skills/scene-realism-director-cn/references/镜头级剧情驱动布光导演规范-V1.md",
   "files": {
-    "README.md": "b9a14db163f7a46779962667302ccdb1fc838adb",
+    "README.md": "a450b2748e4415f99dd457533c93efbdb4acab3d",
     "SKILL.md": "058dd414ad53be41d85461dd1df146628ca7e08d",
     "references/可控生成与诊断工具.md": "0659e2690e47ccd0a780147b030d7d64b4337c57",
     "references/场景图真实性质检与回归样例-V1.json": "d7a2c0bc42ccb189444ceb3a18cfbeaf3003cac8",
