@@ -1,7 +1,7 @@
 ---
 name: creative-writing-router-cn
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 description: AIGC 统一创作入口。每次写剧本或小说前，识别创作文体（剧本/小说）和 AI 参与方式（自主构思/辅助创作），然后路由到对应专业 Skill。适用于所有访问 AIGC 仓库的 AI。
 ---
 
@@ -47,7 +47,7 @@ description: AIGC 统一创作入口。每次写剧本或小说前，识别创�
 | 选择 | 下游能力 | 执行要求 |
 |---|---|---|
 | 剧本 + 自主构思 | `screenplay-development-cn` | 按自主模式行动；缺失细节做可撤销假设；用户要正文就直接写 |
-| 剧本 + 辅助创作 | 从零选题/兴趣发现时先用 `original-story-mentor-cn`，随后 `screenplay-development-cn`；已有明确故事或单场剧本时直接用 `screenplay-development-cn` | 用户保留关键决定；动态提问，不强制固定问卷 |
+| 剧本 + 辅助创作 | 剧本辅助创作必须先走 `original-story-mentor-cn`，按 `docs/剧本研发/AI互动编剧导师工作流-V1.md` 调研并逐轮选择共创。已有设定、单场或续写沿用已知答案，在本次范围内继续。学员确认当前版本梗概后才交 `screenplay-development-cn` 写稿并独立审稿。 | 选择题可多选，等待实际回复，禁止自动代选 |
 | 小说 + 自主构思 | `novel-development-cn` | 由 AI 主导方案与正文；不输出私有内部思维链 |
 | 小说 + 辅助创作 | `novel-development-cn` | 用户主导；一轮一个关键问题，记录 AI 建议与用户确认 |
 

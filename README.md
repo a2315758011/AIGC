@@ -14,7 +14,7 @@
 - [直接写剧本（只跑剧本）](./学员直接写剧本入口.md)：一句话进入编剧、写作、文本自检；不自动启动分镜、资产或视频。
 
 - [剧本研发总入口](./docs/剧本研发/README.md)：从创意立项、故事 Bible、全季架构、分集剧本、审查修复、状态 Canon 到下游交接。
-- [AI互动编剧导师工作流](./docs/剧本研发/AI互动编剧导师工作流-V1.md)：零基础学员动态访谈、原创故事共创与确认；入口 Skill：[original-story-mentor-cn](./skills/original-story-mentor-cn/SKILL.md)。
+- [AI互动编剧导师工作流](./docs/剧本研发/AI互动编剧导师工作流-V1.md)：[学员启动](./学员原创剧本创作入口.md) → 联网选题 → 逐轮多选共创 → 确认第一集 → 写稿复检；入口 Skill：[original-story-mentor-cn](./skills/original-story-mentor-cn/SKILL.md)。
 - [漫剧从创意到成片生产总流程](./docs/剧本研发/漫剧从创意到成片生产总流程-V1.md)：G0–G11 全流程、每阶段输入输出和门禁。
 - [剧本质量审查标准](./docs/剧本研发/剧本质量审查标准-V1.md)：好剧本/坏剧本、AI 常见故障、P0–P3 审核与修复。
 - [screenplay-development-cn](./skills/screenplay-development-cn/SKILL.md)：从剧本开始的默认 AI 主入口。

@@ -1,16 +1,16 @@
 {
   "package": "creative-writing-router-cn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "2026-12-19",
   "source_repo": "a2315758011/AIGC",
-  "branch": "feature/creative-mode-router-novel-support-20261219",
+  "branch": "main",
   "scope": "所有创作任务入口的文体识别、AI参与方式识别与专业 Skill 路由。",
   "files": [
     {
       "source_path": "docs/创作研发/创作模式与文体路由-V1.md",
       "package_path": "references/创作模式与文体路由-V1.md",
-      "git_blob_sha": "a0fa8326510e5712e8828e5ad4761e858cbc1de7",
-      "characters": 3462
+      "git_blob_sha": "e5784a73d3c098aec0b4c109f7d17e7bca5ed5af",
+      "characters": 3559
     }
   ]
 }
