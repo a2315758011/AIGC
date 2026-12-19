@@ -1,7 +1,7 @@
 {
   "package": "manju-director-cn",
-  "version": "1.1.2",
-  "date": "2026-11-03",
+  "version": "1.1.3",
+  "date": "2026-12-19",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "AI漫剧制作、人物场景资产、分镜编写、独立自检、修复、完整终稿重写",
@@ -10,28 +10,28 @@
     {
       "package_path": "references/AIGC人物资产指令.md",
       "source_path": "AIGC人物资产指令",
-      "git_blob_sha": "b4ee72b3aba73bf83f9bd87be731d9c279029c95",
-      "characters": 7517
+      "git_blob_sha": "2c310169b90aa6f930bb11a9cd430092d741380f",
+      "characters": 11172
     },
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "21282b2499fd2e3eb4b74aaa1659427a0c7b3867",
-      "characters": 37864
+      "git_blob_sha": "33a2afa15cc0f2f394685839ff6f1d5a2529b512",
+      "characters": 38360
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "8b0bfd485d31a7312abc8aedae9d30c698b74547",
-      "characters": 22766
+      "git_blob_sha": "0a636c0a681e362bc87247a0877881eb8af201af",
+      "characters": 23168
     },
     {
       "package_path": "references/漫剧资产与分镜生产SOP-空间先行-V1.md",
       "source_path": "docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md",
-      "git_blob_sha": "14e86e916835e254170608a6e5682a755fb4be1f",
-      "characters": 3294
+      "git_blob_sha": "83d66449927bb3b640978a2198577f660c002b5e",
+      "characters": 3438
     }
   ],
-  "source_rule_revision": "Storyboard-director V2.10.6; exact current writing and independent self-check snapshots refreshed from main; facial performance continuity included; spatial-first production SOP included; scene baseline is a hard gate before formal storyboard.",
-  "source_version": "V2.10.6"
+  "source_rule_revision": "V2.10.7 先反推 → 再正推 → 双向验证，保留空间先行及表演连续性检查。资产指令 V5.2。",
+  "source_version": "V2.10.7"
 }
