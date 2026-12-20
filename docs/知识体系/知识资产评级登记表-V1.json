@@ -930,6 +930,45 @@
       "usage": "按任务取用，不作为比例门槛",
       "reviewed": "2026-12-20",
       "status": "TEXT_AND_FIXTURES_ONLY"
+    },
+    {
+      "id": "AIGC-GENRE-PROFILE-001",
+      "name": "类型化叙事驱动配置（热血、休闲、爱情、悬疑等）",
+      "domain": "小说与剧本/类型叙事",
+      "rating": "低",
+      "evidence_level": "E2 类型预期与多线方法有研究/作者经验支持；具体题材卡是E1工作假设",
+      "claim": "读者的类型预期会影响主要驱动线、悬念/回报和阶段兑现；不同类型不应套用同一组篇幅比例。",
+      "basis": "作者访谈、43位网络作家创作谈的研究、2026年类型小说阅读研究、同行支线写作讨论共同支持目标分层、类型预期与线索交汇方法。七类配置卡尚无完整样本的跨类型量化。",
+      "verified_scope": "方法来源与类型预期的理论支持、七类配置卡结构和静态数据校验。",
+      "not_verified_scope": "每种题材的黄金百分比、平台留存提升、跨平台普适性和真实读者A/B效果。",
+      "sources": [
+        "docs/叙事设计/类型化叙事配比模型-V1.md",
+        "docs/叙事设计/genre-narrative-profiles-v1.json",
+        "docs/创作多线与节奏.md"
+      ],
+      "source_refs": [
+        {
+          "path": "docs/叙事设计/类型化叙事配比模型-V1.md",
+          "git_blob_sha": "56899ca2c78170eb4161778a2eee3c1f9353f2fc"
+        },
+        {
+          "path": "docs/叙事设计/genre-narrative-profiles-v1.json",
+          "git_blob_sha": "db52a830c888b686d72476264bf589a98cc1e556"
+        }
+      ],
+      "external_sources": [
+        "https://image.chinawriter.com.cn/n1/2022/0311/c441011-32372465.html",
+        "https://www.chinawriter.com.cn/n1/2023/1018/c404027-40097827.html",
+        "https://writingexcuses.com/12-37-subplots/",
+        "https://ila.onlinelibrary.wiley.com/doi/10.1002/rrq.70098",
+        "https://sonar.rero.ch/documents/319990/files/2022_Wirz_Role.pdf"
+      ],
+      "usage": "题材确认后选择一个主承诺和最多两个副承诺；类型卡只提供驱动优先级与节奏假设。只有完整连续样本按同一协议编码后才写数值配比。",
+      "status": "PROFILE_HYPOTHESIS_NOT_QUANTIFIED",
+      "reviewed": "2026-12-20",
+      "history": [
+        "2026-12-20 初评 低：题材差异有理论支持，配置卡尚未完成跨类型样本验证"
+      ]
     }
   ],
   "audit_snapshot": {

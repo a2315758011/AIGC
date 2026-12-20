@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0.0",
+  "status": "RESEARCH_HYPOTHESES_NOT_QUANTIFIED",
+  "updated": "2026-12-20",
+  "principles": [
+    "no_universal_percentage",
+    "profile_is_a_prior_not_a_rule",
+    "quantify_only_from_comparable_continuous_samples",
+    "separate_hook_from_reward",
+    "separate_lead_share_from_overlap"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "creator_interview",
+      "url": "https://image.chinawriter.com.cn/n1/2022/0311/c441011-32372465.html"
+    },
+    {
+      "id": "E2",
+      "kind": "research_on_43_writer_interviews",
+      "url": "https://www.chinawriter.com.cn/n1/2023/1018/c404027-40097827.html"
+    },
+    {
+      "id": "E3",
+      "kind": "writer_peer_discussion",
+      "url": "https://writingexcuses.com/12-37-subplots/"
+    },
+    {
+      "id": "E4",
+      "kind": "2026_genre_fiction_research",
+      "url": "https://ila.onlinelibrary.wiley.com/doi/10.1002/rrq.70098"
+    },
+    {
+      "id": "E5",
+      "kind": "cliffhanger_experiment",
+      "url": "https://sonar.rero.ch/documents/319990/files/2022_Wirz_Role.pdf"
+    }
+  ],
+  "reward_channels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "profiles": [
+    {
+      "id": "hot-blooded-progression",
+      "title": "热血/升级/竞技/逆袭",
+      "genres": [
+        "热血",
+        "升级流",
+        "玄幻修仙",
+        "竞技",
+        "逆袭"
+      ],
+      "reader_promise": "主角面对更强阻力，以行动、判断、训练或代价实现可见突破。",
+      "primary_strands": [
+        "行动与对抗",
+        "能力/策略成长",
+        "外部结果"
+      ],
+      "supporting_strands": [
+        "自主选择",
+        "人物关系",
+        "世界规则与代价"
+      ],
+      "goal_horizons": {
+        "short": "赢下一次具体冲突",
+        "medium": "跨过阶段门槛或击败阶段对手",
+        "long": "回答主角要成为什么、守住什么或改变什么"
+      },
+      "character_emotion": [
+        "期待",
+        "受压",
+        "受挫",
+        "决断",
+        "释放",
+        "承担余波"
+      ],
+      "audience_emotion": [
+        "期待突破",
+        "担心失败代价",
+        "等待反击或解法",
+        "获得阶段兑现"
+      ],
+      "hook_clock": [
+        "更强的对手",
+        "新限制或规则",
+        "限时挑战",
+        "未完成决战"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C1",
+          "C3",
+          "C5"
+        ],
+        "supporting": [
+          "C2",
+          "C4"
+        ]
+      },
+      "core_loop": "目标→受阻/失败→新限制→训练或换策略→对抗→有代价的突破",
+      "failure_modes": [
+        "连续胜利没有新代价",
+        "数值上涨替代人物选择",
+        "战斗展示而局势不变"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "slice-of-life-healing",
+      "title": "休闲/日常/治愈/种田",
+      "genres": [
+        "休闲",
+        "日常",
+        "治愈",
+        "种田",
+        "经营"
+      ],
+      "reader_promise": "生活更有滋味，人物被理解，关系或环境一点点变好。",
+      "primary_strands": [
+        "关系与生活状态",
+        "自主选择",
+        "意义与归属"
+      ],
+      "supporting_strands": [
+        "轻量目标",
+        "经营/技能进展",
+        "环境变化",
+        "小型冲突"
+      ],
+      "goal_horizons": {
+        "short": "完成一件日常需求",
+        "medium": "建立稳定生活、社区或关系规则",
+        "long": "回答人物如何与自己、他人和世界相处"
+      },
+      "character_emotion": [
+        "好奇",
+        "轻微压力",
+        "被理解",
+        "安定",
+        "满足",
+        "留白"
+      ],
+      "audience_emotion": [
+        "熟悉感",
+        "期待小变化",
+        "被接纳",
+        "温暖或舒缓"
+      ],
+      "hook_clock": [
+        "未完成的小目标",
+        "生活规则变化",
+        "关系中的新选择"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "supporting": [
+          "C1",
+          "C5"
+        ]
+      },
+      "core_loop": "生活需求→小麻烦/选择→人物回应→关系或生活微变→体会后果",
+      "failure_modes": [
+        "慢等于没有变化",
+        "日常互动没有关系动作",
+        "旁白宣称治愈却无行为证据"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "romance-relationship",
+      "title": "爱情/情感关系",
+      "genres": [
+        "爱情",
+        "言情",
+        "婚恋",
+        "情感"
+      ],
+      "reader_promise": "关系为何靠近、为何受阻、双方如何选择，以及关系最终变成什么。",
+      "primary_strands": [
+        "关系状态",
+        "信任与边界",
+        "亲密和承诺"
+      ],
+      "supporting_strands": [
+        "个人生活目标",
+        "秘密与信息差",
+        "外部压力",
+        "自我成长"
+      ],
+      "goal_horizons": {
+        "short": "争取沟通、相处或关系确认",
+        "medium": "改变两人的相处规则",
+        "long": "确认能否以真实自我建立可持续关系，或有依据地放手"
+      },
+      "character_emotion": [
+        "好奇",
+        "试探",
+        "期待",
+        "受伤",
+        "选择",
+        "承担",
+        "确认或放手"
+      ],
+      "audience_emotion": [
+        "好奇关系",
+        "期待靠近",
+        "担忧阻碍",
+        "评估双方选择",
+        "获得关系兑现"
+      ],
+      "hook_clock": [
+        "未说出口的承诺",
+        "关系边界受挑战",
+        "双方目标冲突"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "supporting": [
+          "C1",
+          "C5"
+        ]
+      },
+      "core_loop": "靠近→暴露差异→做出选择→关系受影响→修复/拒绝/重新定义",
+      "failure_modes": [
+        "反复误会拖延关系",
+        "只有单方持续付出",
+        "口头表态替代关系变化"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "mystery-detective",
+      "title": "悬疑/推理/侦探",
+      "genres": [
+        "悬疑",
+        "推理",
+        "侦探",
+        "本格",
+        "社会派"
+      ],
+      "reader_promise": "读者参与提出假设、寻找证据，逐步逼近可回溯验证的解释。",
+      "primary_strands": [
+        "信息与证据",
+        "因果重建",
+        "角色认知差"
+      ],
+      "supporting_strands": [
+        "调查任务",
+        "人物关系",
+        "时间压力",
+        "能力与伦理选择"
+      ],
+      "goal_horizons": {
+        "short": "找到可靠线索或排除一个假设",
+        "medium": "重建事件链并识别关键矛盾",
+        "long": "揭示真相并回答责任、动机或价值问题"
+      },
+      "character_emotion": [
+        "好奇",
+        "不确定",
+        "确信",
+        "怀疑",
+        "震惊",
+        "重释"
+      ],
+      "audience_emotion": [
+        "提出假设",
+        "等待证据",
+        "修正解释",
+        "预期揭晓",
+        "验证判断"
+      ],
+      "hook_clock": [
+        "新证据",
+        "证词矛盾",
+        "线索含义未明",
+        "真相与动机缺口"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C4",
+          "C5",
+          "C1"
+        ],
+        "supporting": [
+          "C2",
+          "C3"
+        ]
+      },
+      "core_loop": "问题→线索→初始解释→反证/矛盾→修正假设→新证据→阶段揭示",
+      "failure_modes": [
+        "只增加谜题不提供证据",
+        "靠主角变笨制造反转",
+        "悬念延期且无局部解释"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "thriller-survival",
+      "title": "惊悚/生存/灾难",
+      "genres": [
+        "惊悚",
+        "生存",
+        "灾难",
+        "末日",
+        "逃生"
+      ],
+      "reader_promise": "危险逼近，资源有限，选择有代价，角色必须在时间压力下求生或担责。",
+      "primary_strands": [
+        "生存任务",
+        "威胁与时限",
+        "资源和策略"
+      ],
+      "supporting_strands": [
+        "团队信任",
+        "道德冲突",
+        "信息揭示",
+        "能力与身份考验"
+      ],
+      "goal_horizons": {
+        "short": "脱离当前危险",
+        "medium": "抵达安全点或改变生存条件",
+        "long": "回答信任、责任与不可接受的代价"
+      },
+      "character_emotion": [
+        "警觉",
+        "恐惧",
+        "紧迫",
+        "决策",
+        "暂时释放",
+        "后怕"
+      ],
+      "audience_emotion": [
+        "预见危险",
+        "担忧选择",
+        "等待脱险方案",
+        "获得暂时安全"
+      ],
+      "hook_clock": [
+        "危险信号",
+        "资源将耗尽",
+        "安全假设被推翻",
+        "高代价选择"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C1",
+          "C3",
+          "C5"
+        ],
+        "supporting": [
+          "C2",
+          "C4"
+        ]
+      },
+      "core_loop": "危险信号→资源/时间压缩→选择→付出代价→暂时安全或恶化→新威胁",
+      "failure_modes": [
+        "连续危机没有余波",
+        "重复低级错误",
+        "靠巧合脱险"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "comedy-light",
+      "title": "喜剧/轻喜剧",
+      "genres": [
+        "喜剧",
+        "轻喜剧",
+        "荒诞",
+        "讽刺"
+      ],
+      "reader_promise": "人物目标与现实错位，期待被建立、扭转并释放；笑点也推进人物或关系。",
+      "primary_strands": [
+        "人物欲望与误判",
+        "情境冲突",
+        "信息差与节奏"
+      ],
+      "supporting_strands": [
+        "人物关系",
+        "身份/地位",
+        "重复母题变体",
+        "阶段目标"
+      ],
+      "goal_horizons": {
+        "short": "完成一个带荒诞限制的目标",
+        "medium": "让错误策略逐步显形",
+        "long": "通过选择或关系变化完成认知与主题收束"
+      },
+      "character_emotion": [
+        "期待",
+        "困惑",
+        "尴尬",
+        "惊讶",
+        "释放",
+        "余味"
+      ],
+      "audience_emotion": [
+        "识别期待",
+        "发现错位",
+        "意外",
+        "发笑或反讽",
+        "看到后果"
+      ],
+      "hook_clock": [
+        "策略可能翻车",
+        "身份错位将曝光",
+        "新的误判或升级"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C4",
+          "C2",
+          "C1"
+        ],
+        "supporting": [
+          "C3",
+          "C5"
+        ]
+      },
+      "core_loop": "建立期待→采取策略→现实错位→升级/反转→笑点释放→后果",
+      "failure_modes": [
+        "重复同一笑料",
+        "人物为包袱突然失智",
+        "段子与主线脱节"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    },
+    {
+      "id": "ensemble-political",
+      "title": "群像/多主角/势力博弈",
+      "genres": [
+        "群像",
+        "多主角",
+        "权谋",
+        "宫斗",
+        "战争群戏"
+      ],
+      "reader_promise": "多个有独立目标的人相互改变，最终形成合作、对立、牺牲或秩序变化。",
+      "primary_strands": [
+        "多角色目标冲突",
+        "关系网",
+        "资源/制度与信息差"
+      ],
+      "supporting_strands": [
+        "个人成长",
+        "局部任务",
+        "世界规则",
+        "主题立场"
+      ],
+      "goal_horizons": {
+        "short": "各角色完成眼前任务",
+        "medium": "联盟、阵营或关系重组",
+        "long": "回答群体秩序或共同价值如何变化"
+      },
+      "character_emotion": [
+        "按角色分别追踪",
+        "切换视角后重新定位焦点"
+      ],
+      "audience_emotion": [
+        "辨认立场",
+        "预测联盟",
+        "理解利益冲突",
+        "担忧权力变化"
+      ],
+      "hook_clock": [
+        "联盟变化",
+        "利益交换",
+        "背叛风险",
+        "未公开的决定"
+      ],
+      "reward_channels": {
+        "primary": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "supporting": [
+          "C5"
+        ]
+      },
+      "core_loop": "个人目标→目标相撞→合作/背叛/交换→权力与信任重分布→新联盟",
+      "failure_modes": [
+        "支线太多淹没主承诺",
+        "配角只传递信息",
+        "切视角却没增加理解"
+      ],
+      "evidence_status": "HYPOTHESIS_NOT_MEASURED"
+    }
+  ],
+  "hybrid_rule": "先选一个主承诺和最多两个副承诺，不对类型比例作算术平均；每条支撑线必须改变决定、关系、认知、资源或主线意义。",
+  "calibration_rule": "No numerical ratio until comparable complete-text or complete-episode samples are coded. Report n, selection rationale, unit, coding rules, range, median, outliers and uncertainty."
+}
