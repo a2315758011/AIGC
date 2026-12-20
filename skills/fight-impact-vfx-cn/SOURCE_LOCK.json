@@ -1,8 +1,29 @@
 {
-  "version": "1.0.0",
+  "schema_version": "1.0.0",
   "skill": "fight-impact-vfx-cn",
+  "version": "1.1.0",
   "target_repository": "a2315758011/AIGC",
-  "research_date": "2026-11-01",
+  "branch": "feat/weapon-combat-prompt-skill-v1",
+  "target_branch": "main",
+  "updated": "2026-12-20",
+  "status": "authored_pending_review",
+  "source_authority": {
+    "path": "docs/打斗与兵器交锋提示词规范-V1.md",
+    "git_blob_sha": "9082eb96cf8c1c83cfe7c82c3ab85a9c9bff21cb"
+  },
+  "inherited_authorities": [
+    {
+      "skill": "camera-motion-director-cn",
+      "path": "skills/camera-motion-director-cn/references/画幅与运镜.md",
+      "role": "画幅确认、镜头可见性与摄影机运动职责，不重复维护"
+    },
+    {
+      "skill": "skill-release-vfx-cn",
+      "path": "docs/技能释放与法术VFX提示词规范-V1.md",
+      "git_blob_sha": "53cd22ef29e0ea97c875300fa31137d4cb404c27",
+      "role": "技能/法术视觉形态与提示词；与实体兵器动作分工"
+    }
+  ],
   "research_sources": [
     {
       "repository": "irenerachel/fight-prompt-director",
@@ -73,25 +94,119 @@
       "use": "动作节奏、hit-stop、受击反馈、音乐同步与打击峰值设计",
       "license": "本次未核实",
       "action": "仅作参考"
+    },
+    {
+      "repository": "irenerachel/fight-prompt-director",
+      "url": "https://github.com/irenerachel/fight-prompt-director",
+      "use": "本轮复核角色/兵器动作签名与攻防因果",
+      "license": "MIT",
+      "action": "仅提炼通用方法"
+    },
+    {
+      "repository": "ZzzAloong/fight-scene-director",
+      "url": "https://github.com/ZzzAloong/fight-scene-director",
+      "use": "空间布局、角色/摄影机轨迹分离",
+      "license": "MIT",
+      "action": "仅提炼方法"
+    },
+    {
+      "repository": "yujianvip/H3-YJfight",
+      "url": "https://github.com/yujianvip/H3-YJfight",
+      "use": "兵器战斗、镜头覆盖和提示词适配线索",
+      "license": "本轮未核实",
+      "action": "只记录公开能力，不复制文件/模板"
+    },
+    {
+      "repository": "Alibaba Cloud HappyWan Prompt Guide",
+      "url": "https://www.alibabacloud.com/help/zh/model-studio/happywan-video-generation-prompt-guide",
+      "use": "2026-12-10 官方武戏提示写法",
+      "license": "官方文档，遵守其使用条款",
+      "action": "仅作为该平台提示指南证据，不外推专属能力"
+    },
+    {
+      "repository": "Flick AI fight choreography",
+      "url": "https://flick.art/zh/blog/how-to-choreograph-a-fight-scene-with-ai",
+      "use": "2026-10 接触/力量/反应、时间窗口与镜头覆盖",
+      "license": "创作者文章",
+      "action": "仅总结方法，不复制示例"
+    },
+    {
+      "repository": "FredTalk EP.109",
+      "url": "https://www.fred-fu.com/videos/ai-fight-fenjue-prompts",
+      "use": "2026-10-05 参考片拆解、角色/场景资产与动作板",
+      "license": "创作者内容",
+      "action": "仅总结方法，不复制提示词词库"
+    },
+    {
+      "repository": "Helyz Space fight-scene workflow",
+      "url": "https://www.youtube.com/watch?v=xdbBcrZy8jI",
+      "use": "2026-05-05 参考资产与动作参考分阶段工作流",
+      "license": "创作者视频",
+      "action": "仅记录方法，不复制提示词"
+    },
+    {
+      "repository": "Blukokoro combat stress test",
+      "url": "https://www.youtube.com/watch?v=6rkoiA8vRSA",
+      "use": "2026-01-25 作为兵器类别压力测试覆盖线索",
+      "license": "创作者视频",
+      "action": "只采用测试类别，不采用当前模型排名"
+    }
+  ],
+  "external_research": "docs/Deepresearch/2026-12-20_兵器交锋提示词专项研究.md",
+  "files": [
+    {
+      "path": "docs/打斗与兵器交锋提示词规范-V1.md",
+      "git_blob_sha": "9082eb96cf8c1c83cfe7c82c3ab85a9c9bff21cb"
+    },
+    {
+      "path": "skills/fight-impact-vfx-cn/SKILL.md",
+      "git_blob_sha": "95046a9181b426a3f0fe30be601a7760a63fc611"
+    },
+    {
+      "path": "skills/fight-impact-vfx-cn/references/打斗与兵器交锋提示词规范-V1.md",
+      "git_blob_sha": "9082eb96cf8c1c83cfe7c82c3ab85a9c9bff21cb"
+    },
+    {
+      "path": "skills/fight-impact-vfx-cn/tests/打击感回归样例.md",
+      "git_blob_sha": "a4f5eac716f76b6c1547d9b7310ea44e71d011c9"
+    },
+    {
+      "path": "skills/fight-impact-vfx-cn/tests/validate_weapon_combat.cjs",
+      "git_blob_sha": "7140923983530506af0cddceec872c3b42433ce6"
+    },
+    {
+      "path": "docs/Deepresearch/2026-12-20_兵器交锋提示词专项研究.md",
+      "git_blob_sha": "6516b0d308e933b51685d06bdd5aa80b7a9d5681"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob_sha": "71bd38d588d0c74ab39300d60a3225dec65784e7"
+    },
+    {
+      "path": "skills/README.md",
+      "git_blob_sha": "dd5e4a656a4a1193aafd9eec79426d92cc782af8"
+    },
+    {
+      "path": "docs/知识体系/知识资产评级登记表-V1.json",
+      "git_blob_sha": "387f88a155e04e030cd32b24d0fe2d61d84ec232"
+    },
+    {
+      "path": ".github/workflows/fight-impact-vfx-regression.yml",
+      "git_blob_sha": "5630b36b9c77b93b92e2d732b45ca138603c3eee"
     }
   ],
   "validation": {
-    "status": "authored_pending_review",
-    "tested": "已检查新增 Markdown 与 JSON 内容；未运行任何视频模型或后期合成软件",
+    "static_contract": "PENDING",
+    "target_model_generation": "NOT_RUN",
+    "human_blind_review": "NOT_RUN",
+    "real_video_frame_qa": "NOT_RUN",
+    "client_installation": "NOT_RUN",
     "not_tested": [
-      "未运行视频生成模型",
-      "未运行 EffectCraft",
-      "未执行自动冲击帧检测端到端视频测试"
+      "目标视频模型真实生成及 A/B",
+      "真实视频逐帧武器接触、轨迹和物理质量审查",
+      "独立盲评",
+      "客户端/离线 Skill 安装与运行"
     ],
-    "boundary": "技能规则为本仓库独立编写；代码、模型权重、训练数据与参考素材的许可必须分别判断。"
-  },
-  "files": [
-    "SKILL.md",
-    "SOURCE_LOCK.json",
-    "references/打击感物理与动作因果.md",
-    "references/特效家族与媒介适配.md",
-    "references/动作节奏与剪辑打点.md",
-    "references/特效审片与失败诊断.md",
-    "tests/打击感回归样例.md"
-  ]
+    "boundary": "规则源、离线快照、入口、研究审计及规则级自动校验候选已建立；SOURCE_LOCK 评审与 CI 通过前不得发布；静态通过不代表视频生成成功。"
+  }
 }
