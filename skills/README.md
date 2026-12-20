@@ -1,5 +1,7 @@
 # 技能目录
 
+[画幅与运镜](./camera-motion-director-cn/references/画幅与运镜.md) 成片观看比例在拆镜前确认。默认推荐 9:16，未确认只问一次，用户明确指定或本版已确认直接沿用。双版共用剧情与站位，分开设计机位、景别、切点和时长。
+
 ## 统一创作入口（先选文体，再选 AI 参与方式）
 
 - [creative-writing-router-cn](./creative-writing-router-cn/SKILL.md) V1.0.0：所有写作任务的统一入口；分别识别“剧本/小说”和“自主构思/辅助创作”，再路由到专业能力。
@@ -91,11 +93,11 @@
 - [director-previs-cn](./director-previs-cn/)：导演意图、共享事实底稿、专业技能路由、跨域冲突消解和场面预演；不替代下游专业技能。
 - [camera-motion-director-cn](./camera-motion-director-cn/)：摄影机运动、图生视频源画面可行性、运镜执行单、模型适配与审片。
 - [fight-impact-vfx-cn](./fight-impact-vfx-cn/)：打斗动作因果、受击反馈、打击节奏、命中特效、环境反馈、声画同步与特效审片。
-- [skill-release-vfx-cn](./skill-release-vfx-cn/) V1.0.0：技能释放、法术、奥术爆炸、冲击波脉冲、元素能量、体积纵深、环境/光照反馈和视频提示词编译；与 fight-impact-vfx-cn 分工，不重写打斗受力因果。
+- [skill-release-vfx-cn](./skill-release-vfx-cn/) V1.1.0：技能释放、法术、奥术爆炸、冲击波脉冲、元素能量、体积纵深、环境/光照反馈和视频提示词编译；与 fight-impact-vfx-cn 分工，不重写打斗受力因果。
 - [技能释放与法术 VFX 权威规范](../docs/技能释放与法术VFX提示词规范-V1.md)；同行/开源/平台研究见 [专项研究](../docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md)。目标模型 A/B 仍 NOT_RUN。
 
 **说明：** 错误创建的跨领域 `ai-production-director-cn` 已撤回；不得在漫剧 Skill 中混入小游戏或通用软件工程规则。场景真实性是独立技能，与人物站位/运镜技能协作，不替代它们。
 
 已安装在学员设备上的 Skills 属于快照；仓库更新不会自动替换本地技能。
 
-- [多宫格视觉分镜联系表 Skill](storyboard-contact-sheet-cn/README.md)：编排分镜导演、真人视觉锁定、逐格生产、独立质检与联系表排版。当前为 1.0.0 beta。
+- [多宫格视觉分镜联系表 Skill](storyboard-contact-sheet-cn/README.md)：编排分镜导演、真人视觉锁定、逐格生产、独立质检与联系表排版。当前为 1.1.1 beta。

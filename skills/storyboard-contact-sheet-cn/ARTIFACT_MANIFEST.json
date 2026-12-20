@@ -1,6 +1,6 @@
 {
   "artifact": "storyboard-contact-sheet-cn",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "beta",
   "created_at": "2026-11-02",
   "repository": "a2315758011/AIGC",
@@ -9,24 +9,24 @@
       "path": "SKILL.md",
       "purpose": "Skill入口与可执行流程",
       "required": true,
-      "bytes": 10825,
-      "sha256": "46fef32a32f552835910b4753cf08b1240aa16a6108ff3c11d1ae57bf10d8a84",
+      "bytes": 11273,
+      "sha256": "fe4d91fd5df1be05155d7867cbc89ee42094097475bbbd2ade63e52eb5cdf6a0",
       "verify": "front matter、工作流章节、上游路由"
     },
     {
       "path": "README.md",
       "purpose": "中文使用说明",
       "required": true,
-      "bytes": 2565,
-      "sha256": "20267cd97986343e02bb024c09188357ade1d57435912ce91ce209e28763313d",
+      "bytes": 2818,
+      "sha256": "884a377cf3d40cfad17d8681df617c28bb3ee36d6c919bdbf80188867cc92ba6",
       "verify": "文件存在及内容审查"
     },
     {
       "path": "SOURCE_LOCK.json",
       "purpose": "上游技能与排版工具来源锁定",
       "required": true,
-      "bytes": 2820,
-      "sha256": "dbb8b01ac4a479518190c2c6961f078f8196999de600d5e1aadb929bf2c41bd0",
+      "bytes": 3053,
+      "sha256": "7397eb22b21e002e422968684e061b9850bc636b7f0105bc7154368f08eae272",
       "verify": "JSON解析与来源路径检查"
     },
     {

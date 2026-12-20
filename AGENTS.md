@@ -27,6 +27,10 @@
 
 用户要求“从兴趣开始”“零基础创作自己的剧本”“帮学员找到喜欢的题材并共创故事”时，先调用 `skills/original-story-mentor-cn/SKILL.md`，并遵循 `docs/剧本研发/AI互动编剧导师工作流-V1.md`。该 Skill 采用动态生成问题，不维护固定题库；题材确认后锁定，逐轮记录用户创意、用户确认、AI建议和未决项。故事方案经用户明确确认后，才交给 `screenplay-development-cn` 按请求范围写作与审核，首集不扩展为全季。不得将本 Skill 与正式剧本开发 Skill 合并成重复规则。
 
+## 分镜画幅与导演运镜
+
+成片观看比例在拆镜前确认。默认推荐 9:16，未确认只问一次，用户明确指定或本版已确认直接沿用。双版共用剧情与站位，分开设计机位、景别、切点和时长。仅写剧本、做静态资产、讲原理或纯排版跳过。只审不改时报告缺口。正式分镜、单格与多格分镜图、视频镜头提示词都先读[画幅与运镜](./skills/camera-motion-director-cn/references/画幅与运镜.md)。沿用批准剧本、SCG、场景和动作，先验长桌两人是否可同框，再选运动。技能释放联读 [skill-release-vfx-cn](./skills/skill-release-vfx-cn/SKILL.md) 及[权威规范](./docs/技能释放与法术VFX提示词规范-V1.md)第 6.1 节。把比例与有效构图传给每格、首尾帧及视频，失败退回最早偏差镜，复核前后镜。
+
 ## 先按交付物定路由（在加载专业 Skill 前执行）
 
 剧本编写、续写、改稿、独立审稿、资产与分镜任务均须执行「先反推 → 再正推 → 双向验证」。剧本依《剧本质量审查标准》1.1 节核对人物选择与事件结果，正反推冲突未消除不得通过。资产检查结构及实图，分镜检查时序与跨镜证据，综合任务分阶段各自复验。交接时用同一批准版本逐场对照初态、触发、作用路径和末态，发现冲突退回最早出错环节。不得因检查而扩大交付范围。
@@ -125,7 +129,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 - 用户直接说“真人安全分镜”，或提出真人影视/仿实拍分镜、GPT 原生生图暴力视觉风险、真人风格漂移或单镜头安全修复：调用 `live-action-safety-storyboard-cn`；先锁定原剧情与镜头事实，再逐镜做合规非图像化转换。不得使用隐语或同义词隐藏不允许的内容，也不得承诺绕过审核。
 - 跨域打斗任务按需调用：场景真实性→打斗动作因果/特效→正式分镜→摄影机运镜；不需要的技能跳过。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。
-- `manju-director-cn` V1.1.5 离线快照已同步至 V2.10.9，内含空间先行 SOP；它保留为独立的漫剧资产+分镜完整闭环，不加入 `director-previs-cn` 默认核心路由，避免重复承担 `storyboard-director-cn` 的分镜职责。用户明确要求完整漫剧资产与分镜闭环时才单独调用。
+- `manju-director-cn` V1.1.6 离线快照已同步至 V2.10.10，内含空间先行 SOP；它保留为独立的漫剧资产+分镜完整闭环，不加入 `director-previs-cn` 默认核心路由，避免重复承担 `storyboard-director-cn` 的分镜职责。用户明确要求完整漫剧资产与分镜闭环时才单独调用。
 - 共享同一份场景/人物/道具事实；不得让下游技能无理由重置用户已锁定事实。
 - 文字方案、静态结构检查、白模预演、真实图像/视频和成片验收分别报告。
 
@@ -152,7 +156,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 
 ## 权威版本与验收
 
-- 当前主编写／独立质检规则：V2.10.9（以规则清单、原文 Git Blob SHA 和当前 main 为准）。
+- 当前主编写／独立质检规则：V2.10.10（以规则清单、原文 Git Blob SHA 和当前 main 为准）。
 - 技能包为离线快照；不可把本仓库更新当作已安装的学员设备自动升级。
 - 文字自检、SCG 结构验证、事件时间校验、运镜计划静态校验、真实视频生成验收分别报告，禁止互相冒充。
 - 历史旧链接请迁移到本仓库；项目新指令、仓库链接及 SOURCE_LOCK 均以这里为主。
@@ -174,8 +178,8 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 
 每次调用导演统筹或预演技能前，先比较 `SOURCE_LOCK.json` 中锁定的依赖与当前 `main` 权威文件，不得只依赖历史版本号。
 本次对照基线（本分支基于 main `6fab49ecddc1c09645c4547fcb60bfcc42025f09`；发布前仍以当前 main 和 SOURCE_LOCK 的 SHA 为准）：
-- `director-previs-cn` 本分支已同步为 V1.4.5；依赖 `scene-realism-director-cn` V1.15.0、`storyboard-director-cn` V1.3.10（source V2.10.9 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.1.1、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
-- `manju-director-cn` 本分支已同步为 V1.1.5，离线分镜/自检规则 V2.10.9，并加入空间先行 SOP；仍作为独立资产+分镜闭环，不进入 `director-previs-cn` 默认核心路由。
+- `director-previs-cn` 本分支已同步为 V1.4.6；依赖 `scene-realism-director-cn` V1.15.0、`storyboard-director-cn` V1.3.11（source V2.10.10 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.2.0、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
+- `manju-director-cn` 本分支已同步为 V1.1.6，离线分镜/自检规则 V2.10.10，并加入空间先行 SOP；仍作为独立资产+分镜闭环，不进入 `director-previs-cn` 默认核心路由。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。
 - 结构化导演台/多视角身份锚点仅有源码与论文静态证据；目标工作站未安装运行，消费级视频模型支持情况未验证。
 

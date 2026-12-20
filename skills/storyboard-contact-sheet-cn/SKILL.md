@@ -3,12 +3,14 @@ name: storyboard-contact-sheet-cn
 description: 面向 AI 漫剧、真人短剧、广告和动画制作 4格、9格、12格、25格视觉分镜联系表。把已批准的独立镜头画格按权威顺序排版、标注、质检和局部返工；不替代剧本导演、场景真实性或正式漫画页面技能。
 compatibility: 支持本地 Skill 文件读取的 AI 客户端；排版程序需要 Python 3.11+ 与 Pillow。
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   language: "zh-CN"
   status: "beta"
 ---
 
 # 多宫格视觉分镜联系表 Skill
+
+成片观看比例在拆镜前确认。默认推荐 9:16，未确认只问一次，用户明确指定或本版已确认直接沿用。双版共用剧情与站位，分开设计机位、景别、切点和时长。逐格生成前读 [画幅与运镜](../camera-motion-director-cn/references/画幅与运镜.md)。画格比例与整板比例分开。单格漏手或挡脸先检查镜稿和源图。纯排版仅等比适配，禁止裁掉必见项。
 
 ## 1. 触发条件
 

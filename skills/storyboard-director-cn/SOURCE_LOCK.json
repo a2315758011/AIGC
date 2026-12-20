@@ -1,22 +1,22 @@
 {
   "package": "storyboard-director-cn",
   "date": "2026-12-20",
-  "version": "1.3.10",
+  "version": "1.3.11",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
-  "source_version": "V2.10.9",
+  "source_version": "V2.10.10",
   "files": [
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "600903271c9421aa4b999769464e3a9ab590e805",
-      "characters": 39388
+      "git_blob_sha": "cee71faa7be8aef9daea40b31b4b9380a4ebae51",
+      "characters": 40355
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "929fa3918f1a7906eab2f98c09ed756768bfb42c",
-      "characters": 24023
+      "git_blob_sha": "6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b",
+      "characters": 24431
     },
     {
       "package_path": "references/分镜SCG数据契约-V1.md",
@@ -69,8 +69,8 @@
     {
       "package_path": "SKILL.md",
       "source_path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d",
-      "characters": 3847
+      "git_blob_sha": "6afc3bae3da3e07edf0f792e6e3a128f2a4d4695",
+      "characters": 4043
     },
     {
       "package_path": "references/SCG骨骼姿态与接触约束扩展契约-V1.md",
@@ -81,14 +81,14 @@
     {
       "package_path": "scripts/verify-performance-continuity-contract.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/verify-performance-continuity-contract.cjs",
-      "git_blob_sha": "336bc7b5b09dd06e705fef1e9d4f4fb137dd1ec5",
-      "characters": 6062
+      "git_blob_sha": "3e276711849d7f29fc67237962bacdd4ba69b7bd",
+      "characters": 6065
     },
     {
       "package_path": "README.md",
       "source_path": "skills/storyboard-director-cn/README.md",
-      "git_blob_sha": "e4c7d5526bf3c5221045558003efbfd2824972c1",
-      "characters": 1891
+      "git_blob_sha": "bd366e912330ccb70c13163db6e163908d14dbfc",
+      "characters": 2086
     },
     {
       "package_path": "scripts/validate-facial-performance-continuity.cjs",
@@ -105,8 +105,8 @@
     {
       "package_path": "scripts/package-offline-skill-regression.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/package-offline-skill-regression.cjs",
-      "git_blob_sha": "6ca48e2d9b0cebe0a4862a2b51894893ccfb7660",
-      "characters": 7483
+      "git_blob_sha": "c70ec1dff79ddf6ca4455db0d39f3979ef077080",
+      "characters": 7589
     },
     {
       "source_path": "AIGC人物资产指令",
@@ -137,7 +137,37 @@
       "source_path": "skills/actor-performance-cn/tests/对照练习.md",
       "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4",
       "characters": 963
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/references/画幅与运镜.md",
+      "package_path": "references/画幅与运镜.md",
+      "git_blob_sha": "7ddafed87f756e1adc1ac64bb2d19351d831a07e",
+      "characters": 4042
+    },
+    {
+      "source_path": "docs/技能释放与法术VFX提示词规范-V1.md",
+      "package_path": "references/技能释放与法术VFX提示词规范-V1.md",
+      "git_blob_sha": "53cd22ef29e0ea97c875300fa31137d4cb404c27",
+      "characters": 9122
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/scripts/check-framing.cjs",
+      "package_path": "scripts/check-framing.cjs",
+      "git_blob_sha": "26fb5ea22ea435f1ef84cc4d22bcbc5fe55423ac",
+      "characters": 3397
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/tests/framing.test.cjs",
+      "package_path": "tests/framing.test.cjs",
+      "git_blob_sha": "e49ef1de37fb25b625e9388a17c3ffc84a9931b9",
+      "characters": 1991
+    },
+    {
+      "source_path": "剧本转分镜总控-学员技能优先版-V3.0.md",
+      "package_path": "references/剧本转分镜总控-学员技能优先版-V3.0.md",
+      "git_blob_sha": "e5b50fa5eb18e7b3bc7807f06c5ab242f8b3e9c1",
+      "characters": 5282
     }
   ],
-  "source_rule_revision": "V2.10.9 人物表演按需交接与逐镜复核，资产 V5.4。"
+  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法"
 }

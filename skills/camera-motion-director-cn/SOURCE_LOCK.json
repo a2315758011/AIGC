@@ -1,7 +1,7 @@
 {
   "package": "camera-motion-director-cn",
-  "version": "1.1.1",
-  "date": "2026-10-31",
+  "version": "1.2.0",
+  "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "source_strategy": "独立编写与归纳，不复制未确认许可证的第三方技能文件",
@@ -171,7 +171,10 @@
     "references/三维摄影机轨迹与预演工具.md",
     "references/可控视频生成技术路线.md",
     "Deepresearch/2026-10-31_运镜控制技能第二轮扩展研究.md",
-    "Deepresearch/2026-10-31_运镜控制技能第三轮研究与许可证审查.md"
+    "Deepresearch/2026-10-31_运镜控制技能第三轮研究与许可证审查.md",
+    "references/画幅与运镜.md",
+    "scripts/check-framing.cjs",
+    "tests/framing.test.cjs"
   ],
   "validation": {
     "static_validator": "passed",
@@ -191,6 +194,25 @@
     {
       "path": "skills/storyboard-director-cn/references/人物站位与场景调度规则-V1.md",
       "purpose": "提供人物世界位置、场景锚点、走位路径和摄影机轴线约束；运镜技能按需联读，不复制该规则。"
+    }
+  ],
+  "framing_research": "docs/Deepresearch/画幅运镜与跨镜施法-20261220.md",
+  "framing_sources": [
+    {
+      "path": "skills/camera-motion-director-cn/references/画幅与运镜.md",
+      "git_blob_sha": "7ddafed87f756e1adc1ac64bb2d19351d831a07e"
+    },
+    {
+      "path": "skills/camera-motion-director-cn/scripts/check-framing.cjs",
+      "git_blob_sha": "26fb5ea22ea435f1ef84cc4d22bcbc5fe55423ac"
+    },
+    {
+      "path": "skills/camera-motion-director-cn/tests/framing.test.cjs",
+      "git_blob_sha": "e49ef1de37fb25b625e9388a17c3ffc84a9931b9"
+    },
+    {
+      "path": "docs/Deepresearch/画幅运镜与跨镜施法-20261220.md",
+      "git_blob_sha": "ad54ececf31a6eeef897b8ac770b93b207bc351a"
     }
   ]
 }

@@ -49,11 +49,11 @@ function runNode(root, scriptPath, fixturePath) {
 
 function main() {
   if (lock.package !== "storyboard-director-cn" ||
-      lock.version !== "1.3.10" ||
-      lock.source_version !== "V2.10.9" ||
+      lock.version !== "1.3.11" ||
+      lock.source_version !== "V2.10.10" ||
       !Array.isArray(lock.files) ||
       lock.files.length === 0) {
-    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.10 / V2.10.9");
+    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.11 / V2.10.10");
   }
 
   const outputIndex = process.argv.indexOf("--output");
@@ -97,10 +97,10 @@ function main() {
   }
   console.log("PASS source package pins: " + sourceEntries.length);
 
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.10-"));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.11-"));
   const stagingRoot = path.join(tempRoot, "storyboard-director-cn");
   const extractRoot = path.join(tempRoot, "extracted");
-  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.10.zip");
+  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.11.zip");
   let outputCopied = false;
 
   try {
@@ -176,6 +176,7 @@ function main() {
     }
     console.log("PASS extracted ZIP file set and SHA-256 manifest: " + manifestFiles.length);
 
+    execFileSync(process.execPath, ["tests/framing.test.cjs"], {cwd: extractedRoot, stdio: "inherit"});
     runNode(extractedRoot, "scripts/分镜SCG校验器-V1.js",
       "tests/分镜SCG回归样例-V1.json");
     runNode(extractedRoot, "scripts/validate-facial-performance-continuity.cjs",

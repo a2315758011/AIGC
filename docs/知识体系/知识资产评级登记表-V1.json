@@ -828,6 +828,24 @@
         "https://developer.aliyun.com/article/1779778"
       ],
       "status": "RULES_AND_SKILL_ADDED_TARGET_MODEL_AB_NOT_RUN"
+    },
+    {
+      "id": "AIGC-FRAME-001",
+      "name": "观看比例、投影可见性和技能交接",
+      "domain": "分镜与运镜",
+      "rating": "中",
+      "evidence_level": "E2，创作者、同行与摄影手记",
+      "claim": "成片画幅改变会改变可见范围。固定世界事实后按实际构图决定景别与切点。",
+      "basis": "见专项研究。默认 9:16 为用户制作偏好。",
+      "verified_scope": "几何算例与结构化输入",
+      "not_verified_scope": "真实视频与跨模型效果",
+      "sources": [
+        "docs/Deepresearch/画幅运镜与跨镜施法-20261220.md",
+        "skills/camera-motion-director-cn/references/画幅与运镜.md",
+        "docs/技能释放与法术VFX提示词规范-V1.md",
+        "skills/camera-motion-director-cn/tests/framing.test.cjs"
+      ],
+      "usage": "分镜、运镜、施法提示词和画格构图按需读取。"
     }
   ],
   "audit_snapshot": {
@@ -928,8 +946,8 @@
   ],
   "audit_summary": {
     "high": 2,
-    "medium": 9,
-    "low": 7,
+    "medium": 12,
+    "low": 8,
     "note": "等级是已登记的具体方法条目数量，不是整个仓库知识占比；新增真人安全分镜条目暂列低级，目标模型实测后再评级。"
   },
   "version_alignment": {

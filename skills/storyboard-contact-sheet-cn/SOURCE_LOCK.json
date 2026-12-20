@@ -1,25 +1,25 @@
 {
   "skill": "storyboard-contact-sheet-cn",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "beta",
   "repository": "a2315758011/AIGC",
   "upstream_sources": [
     {
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "version": "1.3.10",
-      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d",
+      "version": "1.3.11",
+      "git_blob_sha": "6afc3bae3da3e07edf0f792e6e3a128f2a4d4695",
       "role": "authoritative storyboard planning and independent QC"
     },
     {
       "path": "skills/storyboard-director-cn/references/剧本转分镜指令.md",
-      "version": "V2.10.9",
-      "git_blob_sha": "600903271c9421aa4b999769464e3a9ab590e805",
+      "version": "V2.10.10",
+      "git_blob_sha": "cee71faa7be8aef9daea40b31b4b9380a4ebae51",
       "role": "shot design rules"
     },
     {
       "path": "skills/storyboard-director-cn/references/剧本转分镜自检指令.md",
-      "version": "V2.10.9",
-      "git_blob_sha": "929fa3918f1a7906eab2f98c09ed756768bfb42c",
+      "version": "V2.10.10",
+      "git_blob_sha": "6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b",
       "role": "independent storyboard QC"
     },
     {
@@ -69,6 +69,12 @@
       "role": "conditional effects overlay",
       "version": "content hash",
       "git_blob_sha": "f33a615dc6f877c7b5b67a4dbdcb9ea477de7c0c"
+    },
+    {
+      "path": "skills/camera-motion-director-cn/references/画幅与运镜.md",
+      "version": "1.2.0",
+      "role": "per-panel aspect and coverage",
+      "git_blob_sha": "7ddafed87f756e1adc1ac64bb2d19351d831a07e"
     }
   ],
   "note": "git_blob_sha values pin exact upstream Git objects (SHA-1); they are not SHA-256 artifact hashes. Revalidate current files before use."

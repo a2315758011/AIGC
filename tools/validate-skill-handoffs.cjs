@@ -60,5 +60,15 @@ for(const n of ['director-previs','live-action-safety-storyboard','storyboard-co
     if(e.source_lock_path)expect(hash(e.source_lock_path)===e.source_lock_git_blob_sha,n+' -> '+e.source_lock_path)
   }
 }
+// 画幅与镜头交接。这里验证可达性，不把关键词检查当作画面验收。
+for(const file of ['AGENTS.md','剧本转分镜自动调用指令','剧本转分镜指令',
+  ...['camera-motion-director','skill-release-vfx','manju-director','storyboard-director','storyboard-contact-sheet','director-previs'].map(n=>'skills/'+n+'-cn/SKILL.md')]){
+  contains(file,['9:16','拆镜前'])
+}
+contains('剧本转分镜自检指令',['画幅复检','最挤帧','偏转','只审不改'])
+const camera='skills/camera-motion-director-cn/'
+for(const e of json(camera+'SOURCE_LOCK.json').framing_sources)expect(hash(e.path)===e.git_blob_sha,e.path)
+for(const e of json('分镜规则清单.json').supplemental_references.filter(x=>x.git_blob_sha))expect(hash(e.path)===e.git_blob_sha,e.path)
+contains('学员分镜双规则完整版.md',[read(camera+'references/画幅与运镜.md'),read('docs/技能释放与法术VFX提示词规范-V1.md')])
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

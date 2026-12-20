@@ -1,6 +1,6 @@
 {
   "package": "manju-director-cn",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -16,14 +16,14 @@
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "600903271c9421aa4b999769464e3a9ab590e805",
-      "characters": 39388
+      "git_blob_sha": "cee71faa7be8aef9daea40b31b4b9380a4ebae51",
+      "characters": 40355
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "929fa3918f1a7906eab2f98c09ed756768bfb42c",
-      "characters": 24023
+      "git_blob_sha": "6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b",
+      "characters": 24431
     },
     {
       "package_path": "references/漫剧资产与分镜生产SOP-空间先行-V1.md",
@@ -54,8 +54,32 @@
       "source_path": "skills/actor-performance-cn/tests/对照练习.md",
       "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4",
       "characters": 963
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/references/画幅与运镜.md",
+      "package_path": "references/画幅与运镜.md",
+      "git_blob_sha": "7ddafed87f756e1adc1ac64bb2d19351d831a07e",
+      "characters": 4042
+    },
+    {
+      "source_path": "docs/技能释放与法术VFX提示词规范-V1.md",
+      "package_path": "references/技能释放与法术VFX提示词规范-V1.md",
+      "git_blob_sha": "53cd22ef29e0ea97c875300fa31137d4cb404c27",
+      "characters": 9122
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/scripts/check-framing.cjs",
+      "package_path": "scripts/check-framing.cjs",
+      "git_blob_sha": "26fb5ea22ea435f1ef84cc4d22bcbc5fe55423ac",
+      "characters": 3397
+    },
+    {
+      "source_path": "skills/camera-motion-director-cn/tests/framing.test.cjs",
+      "package_path": "tests/framing.test.cjs",
+      "git_blob_sha": "e49ef1de37fb25b625e9388a17c3ffc84a9931b9",
+      "characters": 1991
     }
   ],
-  "source_rule_revision": "V2.10.9 人物表演按需交接与逐镜复核，资产 V5.4。",
-  "source_version": "V2.10.9"
+  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法",
+  "source_version": "V2.10.10"
 }
