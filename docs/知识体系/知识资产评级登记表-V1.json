@@ -800,6 +800,34 @@
       "history": [
         "2026-12-20 初评 低"
       ]
+    },
+    {
+      "id": "AIGC-VFX-SPELL-001",
+      "name": "技能释放与法术特效提示词的因果、空间和光照结构",
+      "domain": "技能释放/法术VFX",
+      "rating": "中",
+      "evidence_level": "E2（开源 Skill、官方视频提示指南、漫剧提示词资料和平台创作者社区多源交叉支持；目标模型 A/B 未运行）",
+      "claim": "技能特效提示词应明确触发来源、核心形态、运动路径、空间层次、作用对象、光照/环境反馈和衰减尾态；ARCANE BLAST 与 SHOCKWAVE PULSE 应区分能量爆发体与压力波前沿。",
+      "basis": "seedance-vfx、cinematic-vfx-director、AI Video Factory、Runway 官方提示指南、AI 漫剧开源资料、纳逗Pro创作者社区及抖音教程在效果因果、运动、光照、环境响应与主体稳定方面相互支持。",
+      "verified_scope": "公开来源已读取；权威规则、技能入口、提示词模板和规则级回归样例已写入仓库。",
+      "not_verified_scope": "目标视频模型的真实生成成功率、跨模型泛化、火/雷/冲击波 A/B 质量提升、跨镜稳定性。",
+      "sources": [
+        "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md",
+        "docs/技能释放与法术VFX提示词规范-V1.md",
+        "skills/skill-release-vfx-cn/tests/技能释放VFX回归样例-V1.md"
+      ],
+      "usage": "技能释放、法术、能量爆发、奥术爆炸和冲击波镜头按需调用；提示词结构作为中级优先候选，目标模型实测前不得声称稳定有效。",
+      "external_sources": [
+        "https://github.com/back-oss/seedance-2.0-skill/blob/main/skills/seedance-vfx/SKILL.md",
+        "https://github.com/snowfrost/skill-movie/blob/main/cinematic-vfx-director/SKILL.md",
+        "https://github.com/yousaf2k/ai-video-factory/blob/main/docs/guides/MiniMax_H3_Singularity_Prompt_Writing_Specification_Enhanced_EN.md",
+        "https://help.runwayml.com/hc/en-us/articles/47313737321107-Text-to-Video-Prompting-Guide",
+        "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide",
+        "https://nadoupro.iqiyi.com/blog/how-to-make-professional-grade-ai-vfx-how-to-write-vfx-prompts-nadoupro-vfx-production-guide-the-six-element-structure-and-vfx-workflow",
+        "https://www.douyin.com/shipin/7643646499485976610",
+        "https://developer.aliyun.com/article/1779778"
+      ],
+      "status": "RULES_AND_SKILL_ADDED_TARGET_MODEL_AB_NOT_RUN"
     }
   ],
   "audit_snapshot": {
