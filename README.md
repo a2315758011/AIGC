@@ -75,9 +75,9 @@
 - [剧本转分镜自动调用指令](./剧本转分镜自动调用指令) 和 [分镜规则清单](./分镜规则清单.json)：在线自动加载与来源核验。
 - [剧本转分镜总控](./剧本转分镜总控-学员技能优先版-V3.0.md)：编写→独立质检→修复复检→交付。
 - [AIGC人物资产指令](./AIGC人物资产指令)：人物、场景、道具资产。
-- [分镜导演技能](./skills/storyboard-director-cn/) 和 [漫剧导演技能](./skills/manju-director-cn/)：连同 references、scripts、tests 一起下载；不能仅凭 SKILL.md 摘要冒充全文。
+- [分镜导演技能](./skills/storyboard-director-cn/)（V1.3.11）和 [漫剧导演技能](./skills/manju-director-cn/)：连同 references、scripts、tests 一起下载；不能仅凭 SKILL.md 摘要冒充全文。
 - [人物站位与场景调度规则](./skills/storyboard-director-cn/references/人物站位与场景调度规则-V1.md)：多人站位、走位路径、场景锚点与摄影机轴线。
-- [中文运镜导演技能](./skills/camera-motion-director-cn/)：摄影机运动设计、图生视频运动可行性、模型提示词适配与运镜审片。
+- [中文运镜导演技能](./skills/camera-motion-director-cn/)：V1.2.0；摄影机运动设计、画幅比例感知运镜、图生视频运动可行性、模型提示词适配与运镜审片。\n- [画幅比例与运镜决策](./skills/camera-motion-director-cn/references/画幅比例与运镜决策-V1.md)：9:16、16:9、1:1、2.39:1 等画幅的导演运镜选择、动作高潮节拍和中英提示词。\n- [画幅比例与分镜脚本导演规则](./skills/storyboard-director-cn/references/画幅比例与分镜脚本导演规则-V1.md)：各画幅的分镜版式、镜头覆盖、脚本字段与多比例重新导演。\n- [画幅比例与运镜导演决策研究](./docs/Deepresearch/2026-12-20_画幅比例与运镜导演决策研究.md)：整合开源 Skills、火山引擎官方指南、B站创作者课程、WaytoAGI 与平台社区证据。
 - [真人影视安全分镜技能](./skills/live-action-safety-storyboard-cn/): GPT 原生生图真人实拍风格锁定、虚构暴力安全视觉转换、逐镜提示词和局部修复；快速调用词：真人安全分镜。
 - [打斗与打击感特效导演技能](./skills/fight-impact-vfx-cn/)：动作因果、受击反馈、冲击帧、速度表现、武器拖尾、冲击波、碎片、声音同步与特效审片。
 - [导演统筹与场面预演技能](./skills/director-previs-cn/SKILL.md)：跨场景真实性、正式分镜、摄影机运镜和打斗特效的导演意图、共享事实与专业技能交接；不重复专业规则。
