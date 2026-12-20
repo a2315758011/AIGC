@@ -1,0 +1,37 @@
+name: Fight Impact Weapon Combat Regression
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "skills/README.md"
+      - "skills/fight-impact-vfx-cn/**"
+      - "docs/打斗与兵器交锋提示词规范-V1.md"
+      - "docs/Deepresearch/2026-12-20_兵器交锋提示词专项研究.md"
+      - "docs/知识体系/知识资产评级登记表-V1.json"
+      - ".github/workflows/fight-impact-vfx-regression.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "AGENTS.md"
+      - "skills/README.md"
+      - "skills/fight-impact-vfx-cn/**"
+      - "docs/打斗与兵器交锋提示词规范-V1.md"
+      - "docs/Deepresearch/2026-12-20_兵器交锋提示词专项研究.md"
+      - "docs/知识体系/知识资产评级登记表-V1.json"
+      - ".github/workflows/fight-impact-vfx-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fight-impact-weapon-combat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate weapon classes, source lock, routing and regression contract
+        run: node skills/fight-impact-vfx-cn/tests/validate_weapon_combat.cjs
