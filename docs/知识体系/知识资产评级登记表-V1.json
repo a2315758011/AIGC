@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "a2315758011/AIGC",
-  "updated": "2026-11-02",
+  "updated": "2026-12-20",
   "purpose": "将具体知识条目按可信度评级，供AI剧本分析、导演预演和分镜创作按证据强度调用。",
   "rating_legend": {
     "高": "目标范围内已有可核验结果和复核；优先调用，但不能超出验证范围。",
@@ -694,6 +694,112 @@
       ],
       "usage": "当用户说“真人安全分镜”或提出 GPT 原生生图真人影视分镜及虚构暴力画面处理时调用。仅对不适合直观呈现的细节进行合规非图像化转换；禁止使用隐语绕过审核。实际生成后必须独立验收。",
       "status": "SINGLE_IMAGE_OUTPUT_CONFIRMED_SIGIL_VISUAL_FAIL_2_OF_2"
+    },
+    {
+      "id": "AIGC-ACT-001",
+      "name": "角色任务与表演触发",
+      "domain": "演员表演/情绪表达",
+      "rating": "中",
+      "evidence_level": "E2",
+      "claim": "从角色任务、对手刺激和动作余留核对表演稿的因果与可见性",
+      "basis": "三组创作者材料、四份同行 Skill 与三本书的不同层级资料，见研究记录。文本方法可对照，模型效果无独立实测。",
+      "sources": [
+        "skills/actor-performance-cn/SKILL.md",
+        "skills/actor-performance-cn/references/研究记录.md",
+        "skills/actor-performance-cn/references/表情用途与写法.md",
+        "skills/actor-performance-cn/tests/对照练习.md"
+      ],
+      "source_refs": [
+        {
+          "path": "skills/actor-performance-cn/SKILL.md",
+          "git_blob_sha": "220bc059dd020ca1d814c0998f8c1d53bfa3ed53"
+        },
+        {
+          "path": "skills/actor-performance-cn/references/研究记录.md",
+          "git_blob_sha": "38b3900828d2eee226d0199a9e4c0a6236da14db"
+        },
+        {
+          "path": "skills/actor-performance-cn/references/表情用途与写法.md",
+          "git_blob_sha": "a93933c82b43c10b2a4b4800883265c876a1068c"
+        },
+        {
+          "path": "skills/actor-performance-cn/tests/对照练习.md",
+          "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4"
+        }
+      ],
+      "external_sources": [
+        "https://www.bilibili.com/video/BV16jg364E2z/",
+        "https://www.waytoagi.com/kb/columns/ai-4-0",
+        "https://www.bilibili.com/video/BV1CntB6nEeU/",
+        "https://github.com/yuyolin/act-skill/blob/main/skills/direct-ai-actor-performance/SKILL.md",
+        "https://github.com/Roselfish/persona-microexpression-master/blob/main/SKILL.md",
+        "https://github.com/snowfrost/skill-movie/blob/main/performance-scene-director/SKILL.md",
+        "https://github.com/wangzai-double-milk/Vibefilming/blob/main/skills/skill_director/SKILL.md",
+        "https://interferences-huntheater.ro/2016/en/news/declan-donnellan-the-carnal-space-workshop-for-young-actors/Declan_Donnellan-Actor_and_the_Target-HERN_NICK_20.pdf?page=vf&pid=0022_3e96c",
+        "https://www.simonandschuster.com/books/Challenge-For-The-Actor/Uta-Hagen/9780684190402",
+        "https://books.google.com/books/about/Sanford_Meisner_on_Acting.html?id=doy-aorlNagC"
+      ],
+      "verified_scope": "文本方法比对与静态样例，检查范围见对照练习",
+      "not_verified_scope": "目标模型、参数、成功率、实际表演、盲评，生成样本和盲评人数均为 0",
+      "usage": "按角色和场景选择，不覆盖批准事实。测试及失败判据见对照练习。",
+      "status": "TEXT_ONLY",
+      "reviewed": "2026-12-20",
+      "history": [
+        "2026-12-20 初评 中"
+      ]
+    },
+    {
+      "id": "AIGC-ACT-002",
+      "name": "情绪表演提示词的生成效果",
+      "domain": "演员表演/情绪表达",
+      "rating": "低",
+      "evidence_level": "E1",
+      "claim": "同一素材下，指定动作变化与触发时刻能否改善观众对演员意图的识别，有待实测",
+      "basis": "三组创作者材料、四份同行 Skill 与三本书的不同层级资料，见研究记录。文本方法可对照，模型效果无独立实测。",
+      "sources": [
+        "skills/actor-performance-cn/SKILL.md",
+        "skills/actor-performance-cn/references/研究记录.md",
+        "skills/actor-performance-cn/references/表情用途与写法.md",
+        "skills/actor-performance-cn/tests/对照练习.md"
+      ],
+      "source_refs": [
+        {
+          "path": "skills/actor-performance-cn/SKILL.md",
+          "git_blob_sha": "220bc059dd020ca1d814c0998f8c1d53bfa3ed53"
+        },
+        {
+          "path": "skills/actor-performance-cn/references/研究记录.md",
+          "git_blob_sha": "38b3900828d2eee226d0199a9e4c0a6236da14db"
+        },
+        {
+          "path": "skills/actor-performance-cn/references/表情用途与写法.md",
+          "git_blob_sha": "a93933c82b43c10b2a4b4800883265c876a1068c"
+        },
+        {
+          "path": "skills/actor-performance-cn/tests/对照练习.md",
+          "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4"
+        }
+      ],
+      "external_sources": [
+        "https://www.bilibili.com/video/BV16jg364E2z/",
+        "https://www.waytoagi.com/kb/columns/ai-4-0",
+        "https://www.bilibili.com/video/BV1CntB6nEeU/",
+        "https://github.com/yuyolin/act-skill/blob/main/skills/direct-ai-actor-performance/SKILL.md",
+        "https://github.com/Roselfish/persona-microexpression-master/blob/main/SKILL.md",
+        "https://github.com/snowfrost/skill-movie/blob/main/performance-scene-director/SKILL.md",
+        "https://github.com/wangzai-double-milk/Vibefilming/blob/main/skills/skill_director/SKILL.md",
+        "https://interferences-huntheater.ro/2016/en/news/declan-donnellan-the-carnal-space-workshop-for-young-actors/Declan_Donnellan-Actor_and_the_Target-HERN_NICK_20.pdf?page=vf&pid=0022_3e96c",
+        "https://www.simonandschuster.com/books/Challenge-For-The-Actor/Uta-Hagen/9780684190402",
+        "https://books.google.com/books/about/Sanford_Meisner_on_Acting.html?id=doy-aorlNagC"
+      ],
+      "verified_scope": "文本方法比对与静态样例，检查范围见对照练习",
+      "not_verified_scope": "目标模型、参数、成功率、实际表演、盲评，生成样本和盲评人数均为 0",
+      "usage": "按角色和场景选择，不覆盖批准事实。测试及失败判据见对照练习。",
+      "status": "NOT_RUN",
+      "reviewed": "2026-12-20",
+      "history": [
+        "2026-12-20 初评 低"
+      ]
     }
   ],
   "audit_snapshot": {

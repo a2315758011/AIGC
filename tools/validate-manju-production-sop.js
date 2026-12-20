@@ -31,13 +31,16 @@ check('root README exposes SOP',rootReadme.includes('漫剧资产与分镜生产
 check('scope router exposes full asset+storyboard route',route.includes('完整漫剧人物/场景/道具资产 + 正式分镜')&&route.includes('manju-director-cn'));
 check('execution card uses space-first order',execution.includes('场景空间基线（空间先行）')&&execution.indexOf('SPACE_BASELINE_LOCKED')<execution.indexOf('## 阶段五：正式分镜'));
 check('knowledge map distinguishes knowledge layers from production order',map.includes('知识架构图表达能力分类，不等于每次生产的执行先后'));
-check('manju package version and source version are current',manjuLock.version==='1.1.2'&&manjuLock.source_version==='V2.10.6');
-check('storyboard rule index is V2.10.6',ruleIndex.source_version==='V2.10.6'&&ruleIndex.rules.every(x=>x.version==='V2.10.6'));
+const sourceVersion=ruleIndex.source_version;
+const currentHeader='## '+sourceVersion+' ';
+check('source version matches both authoritative rule headers',/^V\d+\.\d+\.\d+$/.test(sourceVersion)&&writing.startsWith(currentHeader)&&selfCheck.startsWith(currentHeader));
+check('manju package version and source version are current',/^\d+\.\d+\.\d+$/.test(manjuLock.version)&&manjuLock.source_version===sourceVersion);
+check('storyboard rule index matches offline version',ruleIndex.delivery.offline_bundle_version===sourceVersion&&ruleIndex.rules.every(x=>x.version===sourceVersion));
 check('storyboard rule index points to current source blobs',ruleIndex.rules.find(x=>x.path==='剧本转分镜指令')?.git_blob_sha===gitBlobSha(writing)&&ruleIndex.rules.find(x=>x.path==='剧本转分镜自检指令')?.git_blob_sha===gitBlobSha(selfCheck));
-check('offline bundle header and source blobs are current',offline.includes('2026-11-03 V2.10.6')&&offline.includes(gitBlobSha(writing))&&offline.includes(gitBlobSha(selfCheck)));
+check('offline bundle header and source blobs are current',offline.split('\n').slice(0,4).some(l=>l.includes(manjuLock.date+' '+sourceVersion+' 快照'))&&offline.includes(gitBlobSha(writing))&&offline.includes(gitBlobSha(selfCheck)));
 check('offline bundle contains both full current rules',offline.includes(writing)&&offline.includes(selfCheck));
 check('offline rule-index delivery hashes match current source blobs',ruleIndex.delivery?.offline_bundle_rule_blob_sha?.writing===gitBlobSha(writing)&&ruleIndex.delivery?.offline_bundle_rule_blob_sha?.self_check===gitBlobSha(selfCheck));
 for(const item of manjuLock.files||[]){const src=read(item.source_path),pkg=read(path.posix.join('skills/manju-director-cn',item.package_path));check('manju source SHA: '+item.package_path,gitBlobSha(src)===item.git_blob_sha);check('manju package SHA: '+item.package_path,gitBlobSha(pkg)===item.git_blob_sha);check('manju source character count: '+item.package_path,src.length===item.characters);check('manju package character count: '+item.package_path,pkg.length===item.characters);}
-check('storyboard README documents current rule version',storyboardReadme.includes('编写规则：V2.10.6')&&storyboardReadme.includes('独立自检规则：V2.10.6'));
-check('manju README documents space-first production',manjuReadme.includes('V1.1.2')&&manjuReadme.includes('场景空间基线'));
+check('storyboard README documents current rule version',storyboardReadme.includes('编写规则：'+sourceVersion)&&storyboardReadme.includes('独立自检规则：'+sourceVersion));
+check('manju README documents space-first production',manjuReadme.split('\n')[0].endsWith('V'+manjuLock.version)&&manjuReadme.includes('场景空间基线'));
 console.log('结果：'+passed+' PASS / '+failed+' FAIL');if(failed)process.exitCode=1;
