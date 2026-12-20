@@ -29,7 +29,7 @@ export function auditStoryThreadLedger(ledger) {
       continue
     }
     if (threadMap.has(thread.thread_id)) {
-      error('THREAD_ID_DUPLICATE', \`重复 thread_id：\${thread.thread_id}\`, thread.thread_id)
+      error('THREAD_ID_DUPLICATE', `重复 thread_id：${thread.thread_id}`, thread.thread_id)
       continue
     }
     threadMap.set(thread.thread_id, thread)
@@ -48,7 +48,7 @@ export function auditStoryThreadLedger(ledger) {
       for (const horizon of ['short', 'medium', 'long']) {
         if (!horizons || !horizons[horizon] || !isText(horizons[horizon].goal) ||
             !isText(horizons[horizon].target_window)) {
-          error('GOAL_HORIZON_MISSING', \`目标型故事线缺少\${horizon}目标或目标窗口\`, thread.thread_id)
+          error('GOAL_HORIZON_MISSING', `目标型故事线缺少${horizon}目标或目标窗口`, thread.thread_id)
         }
       }
     }
@@ -67,15 +67,15 @@ export function auditStoryThreadLedger(ledger) {
       continue
     }
     if (intersectionMap.has(edge.intersection_id)) {
-      error('INTERSECTION_ID_DUPLICATE', \`重复交汇 ID：\${edge.intersection_id}\`, edge.intersection_id)
+      error('INTERSECTION_ID_DUPLICATE', `重复交汇 ID：${edge.intersection_id}`, edge.intersection_id)
       continue
     }
     intersectionMap.set(edge.intersection_id, edge)
-    if (!threadMap.has(edge.from_thread_id)) error('EDGE_SOURCE_UNKNOWN', \`交汇起点不存在：\${edge.from_thread_id}\`, edge.intersection_id)
-    if (!threadMap.has(edge.to_thread_id)) error('EDGE_TARGET_UNKNOWN', \`交汇终点不存在：\${edge.to_thread_id}\`, edge.intersection_id)
+    if (!threadMap.has(edge.from_thread_id)) error('EDGE_SOURCE_UNKNOWN', `交汇起点不存在：${edge.from_thread_id}`, edge.intersection_id)
+    if (!threadMap.has(edge.to_thread_id)) error('EDGE_TARGET_UNKNOWN', `交汇终点不存在：${edge.to_thread_id}`, edge.intersection_id)
     if (edge.from_thread_id === edge.to_thread_id) error('EDGE_SELF_LINK', '故事线不能与自身构成交汇边', edge.intersection_id)
     for (const field of ['trigger', 'changed_choice', 'consequence']) {
-      if (!isText(edge[field])) error('EDGE_CAUSAL_EVIDENCE_MISSING', \`交汇关系缺少 \${field}\`, edge.intersection_id)
+      if (!isText(edge[field])) error('EDGE_CAUSAL_EVIDENCE_MISSING', `交汇关系缺少 ${field}`, edge.intersection_id)
     }
     if (!Array.isArray(edge.evidence_refs) || edge.evidence_refs.length === 0 || !edge.evidence_refs.every(isText)) {
       error('EDGE_EVIDENCE_REF_MISSING', '交汇关系必须有可追溯证据引用', edge.intersection_id)
@@ -99,12 +99,12 @@ export function auditStoryThreadLedger(ledger) {
     const touched = Array.isArray(beat?.touched_thread_ids) ? beat.touched_thread_ids : []
     if (!unique(touched)) error('BEAT_THREAD_DUPLICATE', '同一节拍不能重复列出故事线', ref)
     for (const id of touched) {
-      if (!threadMap.has(id)) error('BEAT_THREAD_UNKNOWN', \`节拍引用了不存在的故事线：\${id}\`, ref)
+      if (!threadMap.has(id)) error('BEAT_THREAD_UNKNOWN', `节拍引用了不存在的故事线：${id}`, ref)
       touchedThreadIds.add(id)
     }
 
     if (beat?.dominant_thread_id !== null && beat?.dominant_thread_id !== undefined) {
-      if (!threadMap.has(beat.dominant_thread_id)) error('DOMINANT_THREAD_UNKNOWN', \`主导线不存在：\${beat.dominant_thread_id}\`, ref)
+      if (!threadMap.has(beat.dominant_thread_id)) error('DOMINANT_THREAD_UNKNOWN', `主导线不存在：${beat.dominant_thread_id}`, ref)
       else if (!touched.includes(beat.dominant_thread_id)) {
         error('DOMINANT_THREAD_NOT_TOUCHED', '主导线必须包含在 touched_thread_ids 中', ref)
       }
@@ -113,7 +113,7 @@ export function auditStoryThreadLedger(ledger) {
     const advances = Array.isArray(beat?.advances) ? beat.advances : []
     for (const advance of advances) {
       if (!threadMap.has(advance?.thread_id)) {
-        error('ADVANCE_THREAD_UNKNOWN', \`推进记录引用了不存在的故事线：\${advance?.thread_id}\`, ref)
+        error('ADVANCE_THREAD_UNKNOWN', `推进记录引用了不存在的故事线：${advance?.thread_id}`, ref)
         continue
       }
       if (!touched.includes(advance.thread_id)) error('ADVANCE_NOT_TOUCHED', '被推进的故事线必须在本节拍中出现', ref)
@@ -142,13 +142,13 @@ export function auditStoryThreadLedger(ledger) {
       const id = interactionIds[i]
       const edge = beatEdges[i]
       if (!edge) {
-        error('BEAT_EDGE_UNKNOWN', \`节拍引用了不存在的交汇边：\${id}\`, ref)
+        error('BEAT_EDGE_UNKNOWN', `节拍引用了不存在的交汇边：${id}`, ref)
         continue
       }
       connectedThreads.add(edge.from_thread_id)
       connectedThreads.add(edge.to_thread_id)
       if (!touched.includes(edge.from_thread_id) || !touched.includes(edge.to_thread_id)) {
-        error('EDGE_ENDPOINT_NOT_TOUCHED', \`交汇边 \${id} 的两端必须出现在 touched_thread_ids 中\`, ref)
+        error('EDGE_ENDPOINT_NOT_TOUCHED', `交汇边 ${id} 的两端必须出现在 touched_thread_ids 中`, ref)
       }
     }
 
@@ -157,7 +157,7 @@ export function auditStoryThreadLedger(ledger) {
     } else if (touched.length >= 2) {
       const unconnected = touched.filter(id => !connectedThreads.has(id))
       if (unconnected.length > 0) {
-        warn('CO_PRESENCE_UNLINKED_THREAD', \`本节拍中的部分故事线未连接到任何交汇边：\${unconnected.join(', ')}\`, ref)
+        warn('CO_PRESENCE_UNLINKED_THREAD', `本节拍中的部分故事线未连接到任何交汇边：${unconnected.join(', ')}`, ref)
       }
     }
     if (advances.length === 0 && !isText(beat?.hold_reason)) {
@@ -172,15 +172,15 @@ export function auditStoryThreadLedger(ledger) {
   for (const thread of threads) {
     const id = thread.thread_id
     if (!touchedThreadIds.has(id)) {
-      if (thread.status === 'active') warn('ACTIVE_THREAD_UNUSED', \`活跃故事线未出现在任何节拍：\${id}\`, id)
+      if (thread.status === 'active') warn('ACTIVE_THREAD_UNUSED', `活跃故事线未出现在任何节拍：${id}`, id)
       continue
     }
     if (thread.status === 'active' && Number.isInteger(thread.max_dormancy_units)) {
       const last = lastAdvanceOrder.get(id)
       if (last === undefined) {
-        warn('ACTIVE_THREAD_NEVER_ADVANCED', \`活跃故事线尚无任何实质推进记录：\${id}\`, id)
+        warn('ACTIVE_THREAD_NEVER_ADVANCED', `活跃故事线尚无任何实质推进记录：${id}`, id)
       } else if (maxOrder - last > thread.max_dormancy_units) {
-        warn('THREAD_DORMANT_TOO_LONG', \`故事线 \${id} 已超过自定义休眠窗口：距最后推进 \${maxOrder - last} 个单位，阈值 \${thread.max_dormancy_units}\`, id)
+        warn('THREAD_DORMANT_TOO_LONG', `故事线 ${id} 已超过自定义休眠窗口：距最后推进 ${maxOrder - last} 个单位，阈值 ${thread.max_dormancy_units}`, id)
       }
     }
   }
@@ -207,7 +207,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log(JSON.stringify(result, null, 2))
       if (!result.ok) process.exitCode = 1
     } catch (error) {
-      console.error(\`无法读取或解析账本：\${error.message}\`)
+      console.error(`无法读取或解析账本：${error.message}`)
       process.exitCode = 2
     }
   }
