@@ -1,0 +1,121 @@
+{
+  "status": "PILOT",
+  "coding": "章内粗分段；Unicode L/N/Co 单码位，排除标点、空白和页面附件；网页站内字数另记；首章每类一部，单人标注",
+  "sample_window": "第1章连续正文",
+  "platform": "番茄小说",
+  "collected_on": "2026-12-20",
+  "works": [
+    {
+      "title": "凡骨",
+      "genre": "东方仙侠／成长向",
+      "catalog": "https://fanqienovel.com/page/7077516958534470656",
+      "chapter": "https://fanqienovel.com/reader/7081837085425926656",
+      "platformChapterChars": 2106,
+      "observedChapterFollowRate": null,
+      "unit": "字",
+      "segments": [
+        {
+          "size": 304,
+          "lead": "行动",
+          "evidence": "雪夜求炭，二叔答应",
+          "captureLineRange": [
+            7,
+            48
+          ]
+        },
+        {
+          "size": 282,
+          "lead": "关系",
+          "evidence": "二叔得知两人没有吃饭，给炭并加食物",
+          "captureLineRange": [
+            49,
+            83
+          ]
+        },
+        {
+          "size": 570,
+          "lead": "行动",
+          "evidence": "二婶插手改变食物分配；太平仍带炭和剩余食物离开",
+          "captureLineRange": [
+            84,
+            139
+          ]
+        },
+        {
+          "size": 578,
+          "lead": "关系",
+          "evidence": "回屋生火，祖孙互相体恤",
+          "captureLineRange": [
+            140,
+            192
+          ]
+        },
+        {
+          "size": 19,
+          "lead": "信息",
+          "evidence": "祖父以仙人问题打开下一主题",
+          "captureLineRange": [
+            193,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "title": "和夫郎的种田日常",
+      "genre": "乡村种田／关系日常",
+      "catalog": "https://fanqienovel.com/page/7297525725064596521",
+      "chapter": "https://fanqienovel.com/reader/7297893810829591094",
+      "platformChapterChars": 2426,
+      "observedChapterFollowRate": null,
+      "unit": "字",
+      "segments": [
+        {
+          "size": 339,
+          "lead": "关系",
+          "evidence": "医生诊断无大碍，林润仍决定照料异乡人",
+          "captureLineRange": [
+            7,
+            24
+          ]
+        },
+        {
+          "size": 339,
+          "lead": "生活",
+          "evidence": "转诊林润父亲，交代家庭的照顾负担",
+          "captureLineRange": [
+            25,
+            43
+          ]
+        },
+        {
+          "size": 532,
+          "lead": "信息",
+          "evidence": "沈黎川醒来，从房间与环境异样开始追问地点",
+          "captureLineRange": [
+            44,
+            69
+          ]
+        },
+        {
+          "size": 597,
+          "lead": "关系",
+          "evidence": "救人与问答令两人认识，沈黎川接受药并获知村名",
+          "captureLineRange": [
+            70,
+            96
+          ]
+        },
+        {
+          "size": 338,
+          "lead": "信息",
+          "evidence": "沈黎川从衣物和随身物件推断处境，接受可能的田园生活",
+          "captureLineRange": [
+            97,
+            108
+          ]
+        }
+      ]
+    }
+  ]
+}
