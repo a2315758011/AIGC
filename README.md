@@ -19,6 +19,7 @@
 - [统一创作模式入口](./创作模式入口.md)：先选作品类型（剧本/小说），再选 AI 参与方式（自主构思/辅助创作）。
 - [creative-writing-router-cn](./skills/creative-writing-router-cn/SKILL.md)：任何 AI Agent 进入写作任务时必须执行的统一路由。
 - [novel-development-cn](./skills/novel-development-cn/SKILL.md)：小说自主构思、辅助共创、正文写作、续写与审稿。
+- [narrative-weaving-cn](./skills/narrative-weaving-cn/SKILL.md)：长篇、连载、群像和多线交织叙事的高级编排插件；提供故事线账本、短中长期目标、交汇证据与停滞审计，不替代 Canon 状态账本。
 - [小说创作与质量审查标准](./docs/小说研发/小说创作与质量审查标准-V1.md)：小说专属规则，不套用剧本场次/镜头格式。
 
 ## 剧本研发与制作入口
