@@ -198,7 +198,7 @@
       "aspect_ratio_reference_blob_sha": "a333cc8d8f9cc4e1473952a06b32e815292ff661",
       "aspect_ratio_test_blob_sha": "b469fd68b63536f955437288ef3e1724f422e274",
       "skill_blob_sha": "8f8bb9216810755589c544069bfad71192f9298f",
-      "readme_blob_sha": "1af9f630781a507e19bcc9f312783789b5a8135a"
+      "readme_blob_sha": "876dcfb2b6aa3978354327a6be431bf76280be91"
     },
     "limits": "静态校验只证明结构规则；第二轮文档是仓库/README/许可研究，尚未本地安装或运行第三方模型和预演工具。 新增画幅/运镜 8 个文本回归样例尚未在本地校验器或目标模型上执行。",
     "integration_note": "已与 AIGC main 现有 V1 人物站位与场景调度规则建立联读关系；本技能通过 PR #3 提交，合入后由 main 维护。",
