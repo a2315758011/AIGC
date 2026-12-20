@@ -30,6 +30,10 @@
     {
       "path": "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md",
       "git_blob_sha": "df2b9be475f002de79687cd25d3d22c6d51a0195"
+    },
+    {
+      "path": "skills/skill-release-vfx-cn/tests/validate_skill_release_vfx.cjs",
+      "git_blob_sha": "d797bd777345231b96f438116389d78e27b6a4c8"
     }
   ],
   "external_research": "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md",
