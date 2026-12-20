@@ -91,6 +91,8 @@
 - [director-previs-cn](./director-previs-cn/) V1.4.6：导演意图、共享事实底稿、专业技能路由、画幅比例交接、跨域冲突消解和场面预演；不替代下游专业技能。
 - [camera-motion-director-cn](./camera-motion-director-cn/) V1.2.0：摄影机运动、画幅比例感知运镜、图生视频源画面可行性、运镜执行单、模型适配与审片。
 - [fight-impact-vfx-cn](./fight-impact-vfx-cn/)：打斗动作因果、受击反馈、打击节奏、命中特效、环境反馈、声画同步与特效审片。
+- [skill-release-vfx-cn](./skill-release-vfx-cn/) V1.0.0：技能释放、法术、奥术爆炸、冲击波脉冲、元素能量、体积纵深、环境/光照反馈和视频提示词编译；与 fight-impact-vfx-cn 分工，不重写打斗受力因果。
+- [技能释放与法术 VFX 权威规范](../docs/技能释放与法术VFX提示词规范-V1.md)；同行/开源/平台研究见 [专项研究](../docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md)。目标模型 A/B 仍 NOT_RUN。
 
 **说明：** 错误创建的跨领域 `ai-production-director-cn` 已撤回；不得在漫剧 Skill 中混入小游戏或通用软件工程规则。场景真实性是独立技能，与人物站位/运镜技能协作，不替代它们。
 
