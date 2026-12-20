@@ -118,8 +118,8 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 当用户要求导演整体方案，或任务跨越场景真实性、正式分镜、摄影机运镜、打斗特效中的两个及以上领域时，读取 [导演统筹与场面预演 Skill](./skills/director-previs-cn/SKILL.md)。
 
 - 单独场景图真实性、建筑拓扑、功能布局、透视/物理/光材质、俯视/全景：直接调用 `scene-realism-director-cn`。
-- 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`。
-- 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度和运镜审片：直接调用 `camera-motion-director-cn`。
+- 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`；画幅比例和多比例分镜必须读取其画幅专项规则。
+- 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度、画幅感知运镜和运镜审片：直接调用 `camera-motion-director-cn`；涉及画幅时必须读取其画幅比例与运镜决策参考。
 - 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：直接调用 `fight-impact-vfx-cn`。
 - **技能释放/法术/大招/奥术爆炸/冲击波/元素能量**：调用 `skills/skill-release-vfx-cn/SKILL.md`，并读取权威规范 `docs/技能释放与法术VFX提示词规范-V1.md`。本 Skill 负责技能视觉形态与提示词编译；命中/受击因果仍交 `fight-impact-vfx-cn`，摄影机轨迹交 `camera-motion-director-cn`，可编辑 UI/粒子实现交 `system-ui-vfx-cn`。只写剧本、纯 UI 或无独立技能特效的近身打击不触发。
 - 用户直接说“真人安全分镜”，或提出真人影视/仿实拍分镜、GPT 原生生图暴力视觉风险、真人风格漂移或单镜头安全修复：调用 `live-action-safety-storyboard-cn`；先锁定原剧情与镜头事实，再逐镜做合规非图像化转换。不得使用隐语或同义词隐藏不允许的内容，也不得承诺绕过审核。
@@ -143,9 +143,9 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 2. **完整**读取 [剧本转分镜指令](./剧本转分镜指令) 和 [剧本转分镜自检指令](./剧本转分镜自检指令)。绝不可只看摘要或文件名。
 3. 写分镜→按独立自检逐镜审核→默认修复 P0/P1→重写完整修订稿→从头复检。需要完整调度时读 [总控](./剧本转分镜总控-学员技能优先版-V3.0.md)。
 4. 涉及人物、三视图、场景或道具，再读 [AIGC人物资产指令](./AIGC人物资产指令)。
-5. 使用结构化镜头状态或高风险事件时间核查时，读取 [分镜导演 Skill](./skills/storyboard-director-cn/SKILL.md)、`references/`、`scripts/` 与 `tests/` 并运行对应校验；SCG 含 `generation_segments` 或人物 `attributes.facial_performance` 时，必须运行 `node skills/storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs`。
+5. 每镜必须记录用户/项目指定画幅；未知标记待定。生成或审核分镜时，读取 `skills/storyboard-director-cn/references/画幅比例与分镜脚本导演规则-V1.md`；多比例版本必须分别重新导演，不得只裁切。使用结构化镜头状态或高风险事件时间核查时，读取 [分镜导演 Skill](./skills/storyboard-director-cn/SKILL.md)、`references/`、`scripts/` 与 `tests/` 并运行对应校验；SCG 含 `generation_segments` 或人物 `attributes.facial_performance` 时，必须运行 `node skills/storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs`。
 6. 多人站位、场景调度、走位路径、摄影机轴线或双人近景，必须读取 `skills/storyboard-director-cn/references/人物站位与场景调度规则-V1.md`。
-7. **涉及摄影机运镜时**，读取 [中文运镜导演 Skill](./skills/camera-motion-director-cn/SKILL.md)，按需加载其 references；图生视频须先评估源画面景深、边缘余量、遮挡和隐藏表面。运镜设计不得改变分镜既定人物世界坐标、站位、距离、朝向、视线、轴线或道具状态。存在结构化运镜计划时运行 `skills/camera-motion-director-cn/scripts/validate_camera_move.py`。
+7. **涉及摄影机运镜时**，读取 [中文运镜导演 Skill](./skills/camera-motion-director-cn/SKILL.md)，涉及画幅时必须读取 `skills/camera-motion-director-cn/references/画幅比例与运镜决策-V1.md`，按需加载其他 references；图生视频须先评估源画面景深、边缘余量、遮挡和隐藏表面。运镜设计不得改变分镜既定人物世界坐标、站位、距离、朝向、视线、轴线或道具状态。存在结构化运镜计划时运行 `skills/camera-motion-director-cn/scripts/validate_camera_move.py`。
 8. 参考各平台主播/创作者的站位方法时，读取 `docs/平台创作者人物站位实战研究_20261101.md` 与 `docs/平台创作者人物站位实战研究_20261101_第二批.md` 与 `docs/平台创作者人物动态走位与导演预演研究_20261101_第三批.md` 与 `docs/AI漫剧动态预演控制与生成服从性验证研究_20261101_第四批.md` 与 `docs/多平台人物站位图方法与开源导演台代码审查_20261101_第五批.md` 与 `docs/结构化3D导演台与多视角角色一致性研究_20261101_第六批.md`；仅将有复现证据的方法升级为强制规则。
 9. 真人影视分镜或 GPT 生图安全视觉转换任务，读取 `skills/live-action-safety-storyboard-cn/SKILL.md` 及其两份 references；若涉及完整动作分镜，再按需联读 storyboard/fight/camera 技能。
 10. 不联网的学员使用 [完整双规则离线文件](./学员分镜双规则完整版.md) 或完整下载对应 Skill 文件夹。
@@ -174,7 +174,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 
 每次调用导演统筹或预演技能前，先比较 `SOURCE_LOCK.json` 中锁定的依赖与当前 `main` 权威文件，不得只依赖历史版本号。
 本次对照基线（本分支基于 main `6fab49ecddc1c09645c4547fcb60bfcc42025f09`；发布前仍以当前 main 和 SOURCE_LOCK 的 SHA 为准）：
-- `director-previs-cn` 本分支已同步为 V1.4.5；依赖 `scene-realism-director-cn` V1.15.0、`storyboard-director-cn` V1.3.10（source V2.10.9 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.1.1、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
+- `director-previs-cn` 本分支已同步为 V1.4.6；依赖 `scene-realism-director-cn` V1.15.0、`storyboard-director-cn` V1.3.11（source V2.10.9 / SCG V1.1）、站位规则 V1.9.0、`camera-motion-director-cn` V1.2.0、`live-action-safety-storyboard-cn` V1.0.1（其 SOURCE_LOCK 修订版 V1.0.2）。
 - `manju-director-cn` 本分支已同步为 V1.1.5，离线分镜/自检规则 V2.10.9，并加入空间先行 SOP；仍作为独立资产+分镜闭环，不进入 `director-previs-cn` 默认核心路由。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。
 - 结构化导演台/多视角身份锚点仅有源码与论文静态证据；目标工作站未安装运行，消费级视频模型支持情况未验证。
