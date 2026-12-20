@@ -58,7 +58,7 @@
 
 ## 分镜专项
 
-- [storyboard-director-cn](./storyboard-director-cn/)：分镜导演与独立自检技能，保留原有版本和程序校验资产。
+- [storyboard-director-cn](./storyboard-director-cn/) V1.3.11：分镜导演与独立自检，包含画幅比例专属分镜版式与多比例重导演规则。
 
 ## 系统 UI 与程序化特效专项
 
@@ -88,8 +88,8 @@
 
 ## 跨专业导演与制作能力
 
-- [director-previs-cn](./director-previs-cn/)：导演意图、共享事实底稿、专业技能路由、跨域冲突消解和场面预演；不替代下游专业技能。
-- [camera-motion-director-cn](./camera-motion-director-cn/)：摄影机运动、图生视频源画面可行性、运镜执行单、模型适配与审片。
+- [director-previs-cn](./director-previs-cn/) V1.4.6：导演意图、共享事实底稿、专业技能路由、画幅比例交接、跨域冲突消解和场面预演；不替代下游专业技能。
+- [camera-motion-director-cn](./camera-motion-director-cn/) V1.2.0：摄影机运动、画幅比例感知运镜、图生视频源画面可行性、运镜执行单、模型适配与审片。
 - [fight-impact-vfx-cn](./fight-impact-vfx-cn/)：打斗动作因果、受击反馈、打击节奏、命中特效、环境反馈、声画同步与特效审片。
 
 **说明：** 错误创建的跨领域 `ai-production-director-cn` 已撤回；不得在漫剧 Skill 中混入小游戏或通用软件工程规则。场景真实性是独立技能，与人物站位/运镜技能协作，不替代它们。
