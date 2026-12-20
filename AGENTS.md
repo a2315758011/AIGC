@@ -126,8 +126,8 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 - 单独场景图真实性、建筑拓扑、功能布局、透视/物理/光材质、俯视/全景：直接调用 `scene-realism-director-cn`。
 - 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`。
 - 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度和运镜审片：直接调用 `camera-motion-director-cn`。
-- 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：直接调用 `fight-impact-vfx-cn`。
-- **技能释放/法术/大招/奥术爆炸/冲击波/元素能量**：调用 `skills/skill-release-vfx-cn/SKILL.md`，并读取权威规范 `docs/技能释放与法术VFX提示词规范-V1.md`。本 Skill 负责技能视觉形态与提示词编译；命中/受击因果仍交 `fight-impact-vfx-cn`，摄影机轨迹交 `camera-motion-director-cn`，可编辑 UI/粒子实现交 `system-ui-vfx-cn`。只写剧本、纯 UI 或无独立技能特效的近身打击不触发。
+- 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：调用 `fight-impact-vfx-cn`。涉及兵器交锋时，读取候选权威规范 `docs/打斗与兵器交锋提示词规范-V1.md`，离线快照位于 `skills/fight-impact-vfx-cn/references/打斗与兵器交锋提示词规范-V1.md`；该规则在 SOURCE_LOCK 评审通过前保持候选状态。
+- **技能释放/法术/大招/奥术爆炸/冲击波/元素能量**：调用 `skills/skill-release-vfx-cn/SKILL.md`，并读取权威规范 `docs/技能释放与法术VFX提示词规范-V1.md`。纯技能释放由该 Skill 负责；当技能由兵器触发或与兵器交锋同镜时，同时调用 `fight-impact-vfx-cn`：前者只管技能能量/法术的来源、形态、传播、光照和尾态，后者只管实体兵器运动、接触与受力；双方共享同一事件 ID 和空间锚点，不重复编写同一轨迹。摄影机轨迹交 `camera-motion-director-cn`，镜头结构与站位交 `storyboard-director-cn`，可编辑 UI/粒子实现交 `system-ui-vfx-cn`。只写剧本、纯 UI 或无独立技能特效的近身打击不触发。
 - 用户直接说“真人安全分镜”，或提出真人影视/仿实拍分镜、GPT 原生生图暴力视觉风险、真人风格漂移或单镜头安全修复：调用 `live-action-safety-storyboard-cn`；先锁定原剧情与镜头事实，再逐镜做合规非图像化转换。不得使用隐语或同义词隐藏不允许的内容，也不得承诺绕过审核。
 - 跨域打斗任务按需调用：场景真实性→打斗动作因果/特效→正式分镜→摄影机运镜；不需要的技能跳过。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。
