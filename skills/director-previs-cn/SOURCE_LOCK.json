@@ -233,7 +233,7 @@
       "package": "director-eval-protocol",
       "version": "V1.0",
       "path": "skills/director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md",
-      "git_blob_sha": "d1dcc8ccb9850615c82c9215fff14bd281d91233",
+      "git_blob_sha": "e33e12ea60522c05ae299637e1197a3056398646",
       "authority": "导演统筹 A/B 实验变量隔离、执行顺序、当前专业技能版本与 NOT_RUN 边界"
     },
     {
@@ -393,7 +393,7 @@
     "storyboard-director-cn/references/画幅比例与分镜脚本导演规则-V1.md": "4e7367e05ef39b842b72f03d3dd9ad0a708065d2",
     "docs/Deepresearch/2026-12-20_画幅比例与运镜导演决策研究.md": "6d23432b5db049bf0f09c60a28c32928e64937d6",
     "storyboard-director-cn/SOURCE_LOCK.json": "08331f55890b4edac0610681b85552ce304c97b4",
-    "skills/director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "d1dcc8ccb9850615c82c9215fff14bd281d91233",
+    "skills/director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "e33e12ea60522c05ae299637e1197a3056398646",
     "skills/director-previs-cn/tests/fixtures/导演统筹A-B实验数据集-V1.json": "cbba8e7c4ed51cd7516533d5304a7aa8151ec8a4",
     "skills/director-previs-cn/tests/templates/导演统筹实验结果模板-V1.json": "912ace8822af9911737ac085b55380327cfd393e"
   },
