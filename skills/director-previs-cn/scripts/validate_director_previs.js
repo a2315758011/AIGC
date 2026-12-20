@@ -67,11 +67,11 @@ const routes = JSON.parse(read("skills/director-previs-cn/tests/fixtures/导演�
 const frontmatter = skillText.match(/^---\n([\s\S]*?)\n---/);
 check("frontmatter exists", Boolean(frontmatter));
 check("skill name is correct", Boolean(frontmatter && /^name:\s*director-previs-cn$/m.test(frontmatter[1])));
-check("skill version matches source lock", Boolean(frontmatter && /version:\s*"1\.4\.5"/.test(frontmatter[1])) && lock.version === "1.4.5" && lock.director_previs_version === lock.version);
+check("skill version matches source lock", Boolean(frontmatter && /version:\s*"1\.4\.6"/.test(frontmatter[1])) && lock.version === "1.4.6" && lock.director_previs_version === lock.version);
 check("source lock targets current branch", lock.branch === "main");
 check("source lock records a valid reviewed main commit", /^[0-9a-f]{40}$/.test(lock.verified_main_commit) && lock.branch === "main");
 const cameraFrontmatter = cameraSkillText.match(/^---\n([\s\S]*?)\n---/);
-check("camera skill metadata matches source lock 1.1.1", Boolean(cameraFrontmatter && /version:\s*"1\.1\.1"/.test(cameraFrontmatter[1])) && cameraLock.version === "1.1.1");
+check("camera skill metadata matches source lock 1.1.1", Boolean(cameraFrontmatter && /version:\s*"1\.2\.0"/.test(cameraFrontmatter[1])) && cameraLock.version === "1.2.0");
 const manjuFrontmatter = manjuSkillText.match(/^---\n([\s\S]*?)\n---/);
 check("manju skill and source lock versions align", Boolean(manjuFrontmatter && manjuFrontmatter[1].includes('version: "'+manjuLock.version+'"') && manjuFrontmatter[1].includes('source_version: "'+manjuLock.source_version+'"')));
 check("manju offline snapshot matches current main rule index", manjuLock.source_version === storyboardRuleIndex.source_version && manjuLock.source_version === storyboardLock.source_version);
@@ -116,7 +116,7 @@ check("storyboard facial preflight regression fixture is pinned", dependencyByNa
 check("storyboard facial preflight fixture has 21 cases", facialPreflightFixture.cases.length === 22);
 check("storyboard facial preflight is part of director CI", workflowText.includes("validate-facial-performance-continuity.cjs"));
 check("positioning rules are current", dependencyByName["storyboard-positioning-rules"]?.version === "1.9.0");
-check("camera motion dependency is current", dependencyByName["camera-motion-director-cn"]?.version === "1.1.1");
+check("camera motion dependency is current", dependencyByName["camera-motion-director-cn"]?.version === "1.2.0");
 check("sixth-batch structured previs research is pinned", dependencyByName["structured-previs-research-sixth-batch"]?.git_blob_sha === "d151b072b105bf31505504fb7a2972dab89e412f");
 check("single-domain task bypasses orchestrator", skillText.includes("单一专业任务直接调用对应技能"));
 check("cross-domain task uses orchestrator", skillText.includes("同时跨越两个或多个专业领域"));
@@ -128,13 +128,13 @@ check("root AGENTS routes fight specialist", rootAgents.includes("直接调用 `
 check("director skill flags fight skill review status", skillText.includes("authored_pending_review"));
 check("PR workflow watches fight skill", workflowText.includes("skills/fight-impact-vfx-cn/**"));
 check("skill README documents all specialists", specialists.every(name => readmeText.includes(name)));
-check("director README is version 1.4.5", readmeText.includes("V1.4.5"));
+check("director README is version 1.4.5", readmeText.includes("V1.4.6"));
 check("director handoff contract is documented", readmeText.includes("导演共享事实与SCG交接规范-V1.md"));
 check("director contract reuses authoritative SCG V1.1", handoffContract.includes("分镜SCG数据契约-V1.md") && scgContract.includes("shot") && scgContract.includes("entities") && scgContract.includes("V1.1 面部表演与生成段落连续性扩展"));
 check("director contract reuses event time contract", handoffContract.includes("分镜事件时间数据契约-V1.md") && eventTimeContract.includes("time_start_ms"));
 check("director Skill documents facial preflight boundary", skillText.includes("SCG 面部表演与生成段落预检") && skillText.includes("不判断表演是否符合剧本"));
 check("root AGENTS routes facial preflight for structured SCG", rootAgents.includes("validate-facial-performance-continuity.cjs"));
-check("root AGENTS records current director/storyboard versions", rootAgents.includes("director-previs-cn` 本分支已同步为 V1.4.5") && rootAgents.includes("storyboard-director-cn` V"+storyboardLock.version));
+check("root AGENTS records current director/storyboard versions", rootAgents.includes("director-previs-cn` 本分支已同步为 V1.4.6") && rootAgents.includes("storyboard-director-cn` V"+storyboardLock.version));
 check("director contract prohibits parallel schema", handoffContract.includes("不另造一套分镜 JSON"));
 check("director contract requires stable IDs and asset references", handoffContract.includes("稳定 ID") && handoffContract.includes("canonical_asset"));
 check("director contract preserves full world state across shots", handoffContract.includes("完整世界状态快照") && handoffContract.includes("出画、遮挡不等于实体消失"));
