@@ -34,3 +34,21 @@ test('没有回报不能报成零等待',()=>{
 })
 for(const patch of [{size:0},{also:['行动']},{links:[{from:'亲情',to:'行动',change:'无依据'}]},{rewards:['C9']},{evidence:''}])
   test('拒绝 '+JSON.stringify(patch),()=>assert.throws(()=>measure({unit:'秒',segments:[{...a.segments[0],...patch}]})))
+
+import { readFileSync } from 'node:fs'
+
+const pilot = JSON.parse(readFileSync(new URL('./story-mix.pilot.json', import.meta.url), 'utf8'))
+test('正版首章两例：复算分母及主导比例，不把缺失的追读拿去评分', () => {
+  assert.equal(pilot.status, 'PILOT')
+  assert.equal(pilot.works.length, 2)
+  const expected = [[1753, {行动:49.86, 关系:49.06, 信息:1.08}], [2145, {关系:43.64, 生活:15.8, 信息:40.56}]]
+  for (const [i, work] of pilot.works.entries()) {
+    const [total, shares] = expected[i]
+    const result = measure(work)
+    assert.equal(work.observedChapterFollowRate, null)
+    assert.equal(result.total, total)
+    assert.deepEqual(Object.fromEntries(Object.entries(result.lines).map(([key, stats]) => [key, stats.leadPct])), shares)
+    const windows = work.segments.map(x => x.captureLineRange)
+    assert.ok(windows.every(([start,end],j)=>start<=end && (!j || start===windows[j-1][1]+1)))
+  }
+})
