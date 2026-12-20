@@ -1,0 +1,20 @@
+name: Narrative Profile Regression
+on:
+  pull_request:
+    paths: ["AGENTS.md","README.md","docs/创作多线与节奏.md","docs/叙事设计/**","docs/剧本研发/story-mix.mjs","docs/剧本研发/story-mix.test.mjs","docs/知识体系/知识资产评级登记表-V1.json","skills/novel-development-cn/**","skills/screenplay-development-cn/**","skills/original-story-mentor-cn/**","tools/validate-genre-narrative-profiles.mjs","tools/validate-genre-narrative-profiles.test.mjs",".github/workflows/narrative-regression.yml"]
+  push:
+    branches: ["main","feat/genre-narrative-profiles-20261220"]
+    paths: ["AGENTS.md","README.md","docs/创作多线与节奏.md","docs/叙事设计/**","docs/剧本研发/story-mix.mjs","docs/剧本研发/story-mix.test.mjs","docs/知识体系/知识资产评级登记表-V1.json","skills/novel-development-cn/**","skills/screenplay-development-cn/**","skills/original-story-mentor-cn/**","tools/validate-genre-narrative-profiles.mjs","tools/validate-genre-narrative-profiles.test.mjs",".github/workflows/narrative-regression.yml"]
+permissions:
+  contents: read
+jobs:
+  narrative-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - run: node tools/validate-genre-narrative-profiles.mjs
+      - run: node --test tools/validate-genre-narrative-profiles.test.mjs
+      - run: node --test docs/剧本研发/story-mix.test.mjs
+      - run: node tools/validate-skill-handoffs.cjs
