@@ -1,7 +1,7 @@
 {
   "package": "camera-motion-director-cn",
-  "version": "1.1.1",
-  "date": "2026-10-31",
+  "version": "1.2.0",
+  "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "source_strategy": "独立编写与归纳，不复制未确认许可证的第三方技能文件",
@@ -155,6 +155,18 @@
       "url": "https://github.com/snap-research/ac3d",
       "use": "CogVideoX Plücker 条件 ControlNet 相机控制",
       "license_status": "Snap 非商业研究许可；禁止作为商业生产依赖"
+    },
+    {
+      "repository": "AustinZ21/cinematic-skills",
+      "url": "https://github.com/AustinZ21/cinematic-skills",
+      "use": "22种运镜、按情绪/场景任务选镜头、相似镜头辨析和失败检查；提炼原则，不复制正文",
+      "license_status": "MIT；仅归纳方法"
+    },
+    {
+      "repository": "jianghuancn/codex-video-skills",
+      "url": "https://github.com/jianghuancn/codex-video-skills",
+      "use": "故事板注释字段、按任务选择预演板/制作板/身份板/animatic、分镜注释与最终画面分离",
+      "license_status": "本次仅研究公开内容，未复制第三方正文"
     }
   ],
   "files": [
@@ -171,18 +183,20 @@
     "references/三维摄影机轨迹与预演工具.md",
     "references/可控视频生成技术路线.md",
     "Deepresearch/2026-10-31_运镜控制技能第二轮扩展研究.md",
-    "Deepresearch/2026-10-31_运镜控制技能第三轮研究与许可证审查.md"
+    "Deepresearch/2026-10-31_运镜控制技能第三轮研究与许可证审查.md",
+    "references/画幅比例与运镜决策-V1.md",
+    "tests/画幅运镜决策回归样例-V1.md"
   ],
   "validation": {
     "static_validator": "passed",
-    "regression_cases": 2,
-    "execution_status": "first_round_passed_second_round_docs_added",
+    "regression_cases": 8,
+    "execution_status": "aspect_ratio_cases_authored_static_review_pending",
     "evidence": {
       "validator_blob_sha": "59588e85643d4dfbb7a3ecd6efd1a1542426008e",
       "regression_fixture_blob_sha": "c8ce46765e5a9690102505e679d5e778bd0d9877",
       "local_run": "exit_code=0; valid_small_push passed; invalid_fake_orbit correctly rejected"
     },
-    "limits": "静态校验只证明结构规则；第二轮文档是仓库/README/许可研究，尚未本地安装或运行第三方模型和预演工具。",
+    "limits": "静态校验只证明结构规则；第二轮文档是仓库/README/许可研究，尚未本地安装或运行第三方模型和预演工具。 新增画幅/运镜 8 个文本回归样例尚未在本地校验器或目标模型上执行。",
     "integration_note": "已与 AIGC main 现有 V1 人物站位与场景调度规则建立联读关系；本技能通过 PR #3 提交，合入后由 main 维护。",
     "research_source_entries": 25,
     "note": "25 个唯一外部仓库/技能来源已登记；同一仓库只保留一条许可证状态较新的记录。"
