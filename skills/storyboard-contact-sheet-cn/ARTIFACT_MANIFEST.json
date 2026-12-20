@@ -1,6 +1,6 @@
 {
   "artifact": "storyboard-contact-sheet-cn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "beta",
   "created_at": "2026-11-02",
   "repository": "a2315758011/AIGC",
@@ -9,32 +9,32 @@
       "path": "SKILL.md",
       "purpose": "Skill入口与可执行流程",
       "required": true,
-      "bytes": 7887,
-      "sha256": "8468788140f86f017b53b2c8a61dcd2b533a61b9a18c6dc782fe7faa3b560163",
+      "bytes": 10825,
+      "sha256": "46fef32a32f552835910b4753cf08b1240aa16a6108ff3c11d1ae57bf10d8a84",
       "verify": "front matter、工作流章节、上游路由"
     },
     {
       "path": "README.md",
       "purpose": "中文使用说明",
       "required": true,
-      "bytes": 1860,
-      "sha256": "df88a68d6bcb587ab65cb6078629321c015866ea5f464419dda65ba345c5276f",
+      "bytes": 2565,
+      "sha256": "20267cd97986343e02bb024c09188357ade1d57435912ce91ce209e28763313d",
       "verify": "文件存在及内容审查"
     },
     {
       "path": "SOURCE_LOCK.json",
       "purpose": "上游技能与排版工具来源锁定",
       "required": true,
-      "bytes": 2170,
-      "sha256": "d96ba3bda8c9ad9065efdf7ac123c682c1505ed9017c7fbfe68880cb422fcc32",
+      "bytes": 2820,
+      "sha256": "dbb8b01ac4a479518190c2c6961f078f8196999de600d5e1aadb929bf2c41bd0",
       "verify": "JSON解析与来源路径检查"
     },
     {
       "path": "tests/test_skill_contract.py",
       "purpose": "技能结构、布局、来源及清单哈希回归",
       "required": true,
-      "bytes": 2244,
-      "sha256": "ea07cec6c6a8f4842cc54b8375fdadc17da2914507fbd327ed49c7d5844e5e1b",
+      "bytes": 3295,
+      "sha256": "963371cdbf73e488eb0480073dc8a2aa3fb6ba154625fde48a37d05d4bbb473a",
       "verify": "python -m unittest discover -s skills/storyboard-contact-sheet-cn/tests -v"
     }
   ],
@@ -66,11 +66,24 @@
     {
       "path": "tools/storyboard-vfx-overlay/",
       "purpose": "蒙版约束的非破坏式真人表面光效合成",
-      "required": true,
+      "required": false,
       "validation": "独立 GitHub Actions 回归"
+    },
+    {
+      "path": "skills/actor-performance-cn/",
+      "purpose": "角色表演定格与逐格审核",
+      "required": false,
+      "validation": "来源锁及路径回归"
+    },
+    {
+      "path": "skills/scene-realism-director-cn/",
+      "purpose": "场景空间与连续性检查",
+      "required": false,
+      "validation": "来源锁及路径回归"
     }
   ],
   "package_status": "directory_only_no_zip_yet",
-  "validation_status": "skill_contract_and_contact_sheet_ci_passed; staging_and_zip_not_run",
-  "manifest_self_hash": "omitted_to_avoid_self_reference"
+  "validation_status": "local_contract_test_only; visual_review_and_new_ci_not_run",
+  "manifest_self_hash": "omitted_to_avoid_self_reference",
+  "updated_at": "2026-12-20"
 }

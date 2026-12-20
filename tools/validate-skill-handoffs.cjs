@@ -1,0 +1,64 @@
+// 在 AIGC 根目录执行 node tools/validate-skill-handoffs.cjs。只检查可达性和文件合同。
+const fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto')
+const root=path.resolve(__dirname,'..')
+const read=p=>fs.readFileSync(path.join(root,p),'utf8')
+const json=p=>JSON.parse(read(p))
+const hash=p=>{
+  const b=fs.readFileSync(path.join(root,p))
+  return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')
+}
+let failures=0, checks=0
+function expect(ok,message){
+  checks++
+  if(!ok){failures++; console.error('FAIL',message)}
+}
+function contains(p,terms){
+  const s=read(p)
+  for(const x of terms) expect(s.includes(x),p+' 缺 '+x)
+}
+function dirs(p){return fs.readdirSync(path.join(root,p),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name)}
+const skills=dirs('skills').filter(n=>fs.existsSync(path.join(root,'skills',n,'SKILL.md')))
+const templates=dirs('skills/ai-manju-genre-templates').filter(n=>fs.existsSync(path.join(root,'skills/ai-manju-genre-templates',n,'SKILL.md')))
+for(const n of skills){
+  contains('AGENTS.md',[n])
+  const p='skills/'+n+'/SKILL.md'
+  for(const [,dst] of read(p).matchAll(/skills\/([a-z0-9-]+-cn)\/SKILL\.md/g)) expect(skills.includes(dst),p+' -> '+dst)
+}
+const genre=json('skills/ai-manju-genre-templates/SOURCE_LOCK.json').files
+for(const t of templates){
+  const p=t+'/SKILL.md'
+  expect(genre['skills/'+p]?.target_git_blob_sha===hash('skills/ai-manju-genre-templates/'+p),p)
+}
+const actor='skills/actor-performance-cn/SKILL.md'
+for(const p of ['AGENTS.md','剧本转分镜指令','剧本转分镜自检指令','AIGC人物资产指令','skills/storyboard-contact-sheet-cn/SKILL.md']){
+  contains(p,[actor,'无人空景','纯道具'])
+}
+contains('剧本转分镜指令',['单张分镜图','听者不提前反应','【表演】','【声音】'])
+contains('剧本转分镜自检指令',['相邻镜','仅重做受影响画格','只审不改'])
+contains('skills/storyboard-contact-sheet-cn/SKILL.md',['纯排版跳过表演','触发点','复查前后格','退回分镜自检'])
+contains('学员分镜双规则完整版.md',[read(actor),read('剧本转分镜指令'),read('剧本转分镜自检指令')].map((s,i)=>i?s:s.split('## 提示词写法')[0]))
+for(const n of ['screenplay-development','storyboard-director','manju-director','creative-writing-router','novel-development']){
+  const d='skills/'+n+'-cn/'
+  const l=json(d+'SOURCE_LOCK.json')
+  if(['screenplay-development','storyboard-director','manju-director'].includes(n)){
+    contains(d+'SKILL.md',[actor,'references/表演指导.md'])
+    const source=d+'references/表演指导.md'
+    expect(hash(source)===hash(actor),source)
+    for(const [,ref] of read(source).matchAll(/\]\(((?:references|tests)\/[^)]+)\)/g)){
+      expect(l.files.some(x=>x.package_path==='references/'+ref),source+' -> '+ref)
+    }
+  }
+  for(const e of l.files){
+    expect(hash(e.source_path)===e.git_blob_sha,e.source_path)
+    expect(hash(d+e.package_path)===e.git_blob_sha,d+e.package_path)
+  }
+}
+for(const n of ['director-previs','live-action-safety-storyboard','storyboard-contact-sheet']){
+  const j=json('skills/'+n+'-cn/SOURCE_LOCK.json')
+  for(const e of j.local_dependencies||j.upstream_sources){
+    expect(hash(e.path)===e.git_blob_sha,n+' -> '+e.path)
+    if(e.source_lock_path)expect(hash(e.source_lock_path)===e.source_lock_git_blob_sha,n+' -> '+e.source_lock_path)
+  }
+}
+console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
+if(failures)process.exitCode=1

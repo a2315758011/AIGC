@@ -1,7 +1,7 @@
 {
   "package": "manju-director-cn",
-  "version": "1.1.4",
-  "date": "2026-12-19",
+  "version": "1.1.5",
+  "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "AI漫剧制作、人物场景资产、分镜编写、独立自检、修复、完整终稿重写",
@@ -10,28 +10,52 @@
     {
       "package_path": "references/AIGC人物资产指令.md",
       "source_path": "AIGC人物资产指令",
-      "git_blob_sha": "03b09b80863a6e753f282feb8602fa902c72794c",
-      "characters": 12140
+      "git_blob_sha": "190295f220916aa297cfd13d4624e3502ef42d59",
+      "characters": 12317
     },
     {
       "package_path": "references/剧本转分镜指令.md",
       "source_path": "剧本转分镜指令",
-      "git_blob_sha": "f9677323ab10a1ab8f8e6b6fedc757bfb77887b5",
-      "characters": 38776
+      "git_blob_sha": "600903271c9421aa4b999769464e3a9ab590e805",
+      "characters": 39388
     },
     {
       "package_path": "references/剧本转分镜自检指令.md",
       "source_path": "剧本转分镜自检指令",
-      "git_blob_sha": "7569dacff1dfc89b9ffdaee2030b0330751e5538",
-      "characters": 23510
+      "git_blob_sha": "929fa3918f1a7906eab2f98c09ed756768bfb42c",
+      "characters": 24023
     },
     {
       "package_path": "references/漫剧资产与分镜生产SOP-空间先行-V1.md",
       "source_path": "docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md",
       "git_blob_sha": "5bce2f22f55980355950cd5556a3aecafd3c6d46",
       "characters": 3510
+    },
+    {
+      "package_path": "references/表演指导.md",
+      "source_path": "skills/actor-performance-cn/SKILL.md",
+      "git_blob_sha": "220bc059dd020ca1d814c0998f8c1d53bfa3ed53",
+      "characters": 1735
+    },
+    {
+      "package_path": "references/references/表情用途与写法.md",
+      "source_path": "skills/actor-performance-cn/references/表情用途与写法.md",
+      "git_blob_sha": "a93933c82b43c10b2a4b4800883265c876a1068c",
+      "characters": 2298
+    },
+    {
+      "package_path": "references/references/研究记录.md",
+      "source_path": "skills/actor-performance-cn/references/研究记录.md",
+      "git_blob_sha": "38b3900828d2eee226d0199a9e4c0a6236da14db",
+      "characters": 2950
+    },
+    {
+      "package_path": "references/tests/对照练习.md",
+      "source_path": "skills/actor-performance-cn/tests/对照练习.md",
+      "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4",
+      "characters": 963
     }
   ],
-  "source_rule_revision": "V2.10.8 先反推 → 再正推 → 双向验证，增加机械接口与装配专项，保留空间先行及表演连续性检查。资产指令 V5.3。",
-  "source_version": "V2.10.8"
+  "source_rule_revision": "V2.10.9 人物表演按需交接与逐镜复核，资产 V5.4。",
+  "source_version": "V2.10.9"
 }

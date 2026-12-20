@@ -73,8 +73,8 @@ check("source lock records a valid reviewed main commit", /^[0-9a-f]{40}$/.test(
 const cameraFrontmatter = cameraSkillText.match(/^---\n([\s\S]*?)\n---/);
 check("camera skill metadata matches source lock 1.1.1", Boolean(cameraFrontmatter && /version:\s*"1\.1\.1"/.test(cameraFrontmatter[1])) && cameraLock.version === "1.1.1");
 const manjuFrontmatter = manjuSkillText.match(/^---\n([\s\S]*?)\n---/);
-check("manju skill and source lock versions align", Boolean(manjuFrontmatter && /version:\s*"1\.1.2"/.test(manjuFrontmatter[1]) && /source_version:\s*"V2\.10\.6"/.test(manjuFrontmatter[1])) && manjuLock.version === "1.1.2");
-check("manju offline snapshot matches current main rule index", manjuLock.source_version === storyboardRuleIndex.source_version && manjuLock.source_version === "V2.10.6");
+check("manju skill and source lock versions align", Boolean(manjuFrontmatter && manjuFrontmatter[1].includes('version: "'+manjuLock.version+'"') && manjuFrontmatter[1].includes('source_version: "'+manjuLock.source_version+'"')));
+check("manju offline snapshot matches current main rule index", manjuLock.source_version === storyboardRuleIndex.source_version && manjuLock.source_version === storyboardLock.source_version);
 const writingSource = storyboardRuleIndex.rules.find(item => item.path === "剧本转分镜指令");
 const selfCheckSource = storyboardRuleIndex.rules.find(item => item.path === "剧本转分镜自检指令");
 check("manju writing snapshot SHA matches current main", Boolean(writingSource && manjuLock.files.some(item => item.package_path === "references/剧本转分镜指令.md" && item.git_blob_sha === writingSource.git_blob_sha)));
@@ -108,7 +108,7 @@ check("scene realism dependency is current", dependencyByName["scene-realism-dir
 check("scene realism skill blob is current", dependencyByName["scene-realism-director-cn"]?.git_blob_sha === sceneRealismLock.files?.["SKILL.md"]);
 check("scene realism source lock blob is current", dependencyByName["scene-realism-director-cn"]?.source_lock_version === sceneRealismLock.version && dependencyByName["scene-realism-director-cn"]?.source_lock_git_blob_sha === gitBlobSha(sceneRealismLockText));
 check("skeletal contact contract is pinned", Boolean(lock.cross_skill_refs?.["scene-realism-director-cn/references/SCG骨骼姿态与接触约束扩展契约-V1.md"]) && exists("skills/scene-realism-director-cn/references/SCG骨骼姿态与接触约束扩展契约-V1.md"));
-check("storyboard dependency is current", dependencyByName["storyboard-director-cn"]?.version === storyboardLock.version && storyboardLock.version === "1.3.7");
+check("storyboard dependency is current", dependencyByName["storyboard-director-cn"]?.version === storyboardLock.version && storyboardLock.version === storyboardRuleIndex.skill.version);
 check("storyboard source lock version and SHA are current", dependencyByName["storyboard-director-cn"]?.source_lock_version === storyboardLock.version && dependencyByName["storyboard-director-cn"]?.source_lock_git_blob_sha === gitBlobSha(storyboardLockText));
 check("storyboard SCG V1.1 contract is pinned", dependencyByName["storyboard-scg-data-contract"]?.version === "1.1.0" && dependencyByName["storyboard-scg-data-contract"]?.git_blob_sha === gitBlobSha(scgContract));
 check("storyboard facial preflight validator is pinned", dependencyByName["storyboard-facial-performance-preflight"]?.git_blob_sha === gitBlobSha(facialPreflightText) && lock.cross_skill_refs?.["storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs"] === gitBlobSha(facialPreflightText));
@@ -134,7 +134,7 @@ check("director contract reuses authoritative SCG V1.1", handoffContract.include
 check("director contract reuses event time contract", handoffContract.includes("分镜事件时间数据契约-V1.md") && eventTimeContract.includes("time_start_ms"));
 check("director Skill documents facial preflight boundary", skillText.includes("SCG 面部表演与生成段落预检") && skillText.includes("不判断表演是否符合剧本"));
 check("root AGENTS routes facial preflight for structured SCG", rootAgents.includes("validate-facial-performance-continuity.cjs"));
-check("root AGENTS records current director/storyboard versions", rootAgents.includes("director-previs-cn` 本分支已同步为 V1.4.5") && rootAgents.includes("storyboard-director-cn` V1.3.7"));
+check("root AGENTS records current director/storyboard versions", rootAgents.includes("director-previs-cn` 本分支已同步为 V1.4.5") && rootAgents.includes("storyboard-director-cn` V"+storyboardLock.version));
 check("director contract prohibits parallel schema", handoffContract.includes("不另造一套分镜 JSON"));
 check("director contract requires stable IDs and asset references", handoffContract.includes("稳定 ID") && handoffContract.includes("canonical_asset"));
 check("director contract preserves full world state across shots", handoffContract.includes("完整世界状态快照") && handoffContract.includes("出画、遮挡不等于实体消失"));
@@ -213,7 +213,7 @@ check("integration test contains controlled A/B", integrationText.includes("A组
 check("classroom integration skips non-applicable fight skill", integrationText.includes("fight-impact-vfx-cn` 明确跳过"));
 check("visual A/B is not falsely marked complete", lock.verification.real_image_video_ab === "not_run");
 check("fight impact dependency remains pending review", lock.verification.fight_impact_skill_status === "authored_pending_review");
-check("manju package is refreshed but kept standalone outside core route", Array.isArray(lock.excluded_candidates) && lock.excluded_candidates.some(item => item.package === "manju-director-cn" && item.version === "1.1.2" && item.source_version === "V2.10.6" && item.reason.includes("重复")));
+check("manju package is refreshed but kept standalone outside core route", Array.isArray(lock.excluded_candidates) && lock.excluded_candidates.some(item => item.package === "manju-director-cn" && item.version === manjuLock.version && item.source_version === manjuLock.source_version && item.reason.includes("重复")));
 check("manju source lock blob is current", Array.isArray(lock.excluded_candidates) && lock.excluded_candidates.some(item => item.package === "manju-director-cn" && item.source_lock_git_blob_sha === gitBlobSha(read("skills/manju-director-cn/SOURCE_LOCK.json"))));
 check("manual route dry run is 11/11 but not independent", lock.verification.manual_route_dry_run.status === "passed" && lock.verification.manual_route_dry_run.pass_count === 11 && lock.verification.independent_route_review === "not_run");
 check("workflow A/B and real image/video A/B remain unrun", lock.verification.workflow_integration_ab === "not_run" && lock.verification.real_image_video_ab === "not_run");

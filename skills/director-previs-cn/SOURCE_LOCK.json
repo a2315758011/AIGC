@@ -104,13 +104,13 @@
     },
     {
       "package": "storyboard-director-cn",
-      "version": "1.3.7",
-      "source_version": "V2.10.6",
+      "version": "1.3.10",
+      "source_version": "V2.10.9",
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "55573512271cc4e7e33438f3ec2cb7ef48f999dd",
+      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d",
       "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json",
-      "source_lock_version": "1.3.7",
-      "source_lock_git_blob_sha": "2e62cc7438d2a3d4057b91d6771725d998e0b5ec",
+      "source_lock_version": "1.3.10",
+      "source_lock_git_blob_sha": "5dff13a94b51f3e8fc22ff0b438492c7115d69ff",
       "authority": "正式分镜、人物站位/朝向/视线、根节点走位、路径时间、事件时长、跨镜面部表演与生成段落连续性"
     },
     {
@@ -179,13 +179,13 @@
     },
     {
       "package": "live-action-safety-storyboard-cn",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "path": "skills/live-action-safety-storyboard-cn/SKILL.md",
       "git_blob_sha": "899b08446c966890d74b46a4ec36081d61d9d67f",
       "source_lock_path": "skills/live-action-safety-storyboard-cn/SOURCE_LOCK.json",
       "authority": "真人影视实拍风格锁定、GPT原生生图虚构暴力风险诊断、合规非图像化视觉转换和逐镜修复",
       "source_lock_version": "1.0.2",
-      "source_lock_git_blob_sha": "8a9a6db1fac72d16269c1817d6ecbc6307c1f232"
+      "source_lock_git_blob_sha": "efe0d1224714cb18c34b26f53f328f74a3780a7f"
     },
     {
       "package": "storyboard-facial-performance-preflight",
@@ -205,10 +205,10 @@
   "excluded_candidates": [
     {
       "package": "manju-director-cn",
-      "version": "1.1.2",
-      "source_version": "V2.10.6",
-      "source_lock_git_blob_sha": "a9c5d81a801298cb2bdc7482333811e6d104a16a",
-      "reason": "离线快照已刷新到 main 的 V2.10.6 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
+      "version": "1.1.5",
+      "source_version": "V2.10.9",
+      "source_lock_git_blob_sha": "8c4722159c9774a08482f5f57d0afc2f23e6821d",
+      "reason": "离线快照已刷新到 main 的 V2.10.9 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
     }
   ],
   "verification": {
@@ -326,22 +326,23 @@
   },
   "note": "导演共享事实与SCG交接规范 V1.0.0 已加入；版本同步与回归断言已修复。GitHub Actions 运行 41293255055：185 PASS / 0 FAIL。真实工作流A/B及真实图片/视频A/B尚未执行。静态回归只证明仓库合同与测试通过，不代表模型真实生成质量已通过。 V1.4.1 final classroom correction: source image is 4 columns x 5 rows = 20 desks, not 4x6. Scene realism dependency is upgraded/pinned at V1.15.0; classroom integration fixture now matches the original image and user's story: teacher at podium, female lead sits at adjacent desk to male lead, female classmate 2 interrupts first and classmate 3 later. Male is row3 with exact column unresolved; female is adjacent with exact column/side unresolved. Regression script asserts these unresolved constraints rather than inventing a seat. GitHub Actions workflow label and classroom-specific test target are updated to 4x5. Follow-up CI repair: director-previs validator now expects version 1.4.1 and its README matches; scene-realism README/SKILL/source lock are V1.15.0, director README dependency label is V1.15.0. Workflow and source-lock hashes are synchronized. The 4x5 classroom fixture and test script were corrected; latest CI run had only two remaining failures caused by stale version assertions, now fixed. A/B protocol and result template are now pinned to director-previs 1.4.1 and scene-realism 1.15.0. The protocol's experiment status remains NOT_RUN; no model-level A/B result is claimed. Classroom continuation 2026-11-01: added CLASSROOM-CN-4X5-001/导演走位预演计划_V1.json with six source-grounded ordered events. It preserves unresolved character columns, exact paths, dimensions and timecodes; it is a symbolic blocking plan, not a completed SCG shot ledger or visual validation. CI repair 2026-11-01: latest main run 41313396815 exposed two stale pins only: scene-realism SOURCE_LOCK blob SHA and director dependency source_lock_git_blob_sha. Updated both to current scene-realism SOURCE_LOCK SHA c8c96cedfb7293d5197b2d595830b8d16b929e40; no skill logic or classroom facts changed. Awaiting rerun of GitHub Actions. Real image/video A/B remains NOT_RUN; current classroom baseline remains 4 columns x 5 rows = 20 desk-chair sets. V1.4.5 integration update: storyboard-director-cn 1.3.7 / source V2.10.6 and SCG contract 1.1.0 are pinned; the facial-performance preflight V1.1 and its 21-case fixture are now direct dependencies and run in director CI. The director A/B protocol and fixture now use current specialist versions and preserve the authoritative 4x5/20-desk classroom truth. Real workflow A/B and target-model image/video A/B remain NOT_RUN. CI verification 2026-11-03: director-previs-regression run 41664417630 passed (180 contract checks, 41 A/B protocol checks, 21 facial preflight cases); Storyboard Regression 41664417659, video-director-regression 41664417637, and video-director-package-contract 41664417532 also passed. No real target-model image/video A/B was run. Regression hardening: before_entry trigger events must be in an intermediate shot after the previous visible performance shot and before the current shot; current-shot events are only valid for within_shot. Added a negative fixture for this boundary and expanded the facial regression suite to 22 cases. CI revalidation pending. CI verification after before_entry boundary hardening: director-previs-regression run 41666575591 passed (180 contract checks, 41 A/B protocol checks, 22 facial preflight cases); Storyboard Regression 41666575898, video-director-regression 41666575686, and video-director-package-contract 41666575967 also passed. Real workflow A/B and target-model image/video A/B remain NOT_RUN.",
   "cross_skill_refs": {
-    "scene-realism-director-cn/references/SCG骨骼姿态与接触约束扩展契约-V1.md": "d85741572d8de2f0610394530ad99703ce5296f3",
+    "scene-realism-director-cn/references/SCG骨骼姿态与接触约束扩展契约-V1.md": "e6ae50e4b7348c8fd548127d641d27ba8c1fc531",
     "scene-realism-director-cn/references/教室空间权威布局基准-4列5排-V1.json": "956c70421c1d98dd18a9d77ef808fd7a43902dae",
     "scene-realism-director-cn/projects/漫剧场景数据库/CLASSROOM-CN-4X5-001/场景空间数据_V1.json": "d1bb09653a7af043471fb1047e04b73ca9a5db20",
     "scene-realism-director-cn/tests/validate-classroom-layout.cjs": "326d36535ea554661587514b513b16fddd2bb509",
     "scene-realism-director-cn/tests/evidence/CLASSROOM-CN-4X5-001-Windows-Node-Validation-20261101.json": "20b46c4ea202338c1f01af0ddb3da5a3d366d738",
     "director-previs-cn/tests/fixtures/教室跨技能导演统筹夹具.json": "061fbac218816168c44d1d3465956b2f28323d97",
-    "director-previs-cn/scripts/validate_director_previs.js": "253fa5524c4b023badf2893b6ab59687cbaf7964",
-    "director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "f0e5ea249dc196f1e87af4b3ef291164ca98dd4a",
-    "director-previs-cn/tests/templates/导演统筹实验结果模板-V1.json": "ccd00d646da539dc50d83830adb2754a107f6caa",
+    "director-previs-cn/scripts/validate_director_previs.js": "e4b5f6a5c150d88dcf48e320e0f0bb2f57b44aac",
+    "director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "9ed6d4c4d4ec71c0887f892a5d927a75fbaf4279",
+    "director-previs-cn/tests/templates/导演统筹实验结果模板-V1.json": "2eed3231647c56a08affb70b4ac6f7a09a6f7cde",
     "projects/漫剧场景数据库/CLASSROOM-CN-4X5-001/导演走位预演计划_V1.json": "0343d82c039b2466c147e4551df9005a46fd57d0",
     "storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs": "f16751969287acf39b20cdd53285dbe692acf61b",
     "storyboard-director-cn/tests/面部表演连续性回归样例-V1.json": "15c55246188cd8a9c612587dda1473b717be1480",
     "storyboard-director-cn/references/分镜SCG数据契约-V1.md": "9b0408693743133b780241177409a95acc1ff0d4"
   },
-  "storyboard_skill_version": "1.3.7",
+  "storyboard_skill_version": "1.3.10",
   "director_previs_version": "1.4.5",
   "storyboard_scg_contract_version": "1.1.0",
-  "storyboard_facial_preflight_version": "V1.1"
+  "storyboard_facial_preflight_version": "V1.1",
+  "dependency_review": "2026-12-20，更新依赖，旧验证记录仅对应原版本，未做实图测试。"
 }

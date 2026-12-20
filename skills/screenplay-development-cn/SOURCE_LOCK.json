@@ -1,7 +1,7 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.1.0",
-  "date": "2026-12-19",
+  "version": "1.1.1",
+  "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "剧本编写与审稿核心规则。项目事实和题材模板按需从仓库读取。",
@@ -9,14 +9,38 @@
     {
       "source_path": "docs/剧本研发/剧本质量审查标准-V1.md",
       "package_path": "references/剧本质量审查标准-V1.md",
-      "git_blob_sha": "13c02477315bce12b20ce3aa12cc222b7ae79248",
-      "characters": 3090
+      "git_blob_sha": "73f825dcb8a21087e5448cb5ba0e12dfccd0f96f",
+      "characters": 3263
     },
     {
       "source_path": "docs/剧本研发/漫剧从创意到成片生产总流程-V1.md",
       "package_path": "references/漫剧从创意到成片生产总流程-V1.md",
       "git_blob_sha": "e4c995315c10febc055014e235b47ee4bc858c26",
       "characters": 3558
+    },
+    {
+      "package_path": "references/表演指导.md",
+      "source_path": "skills/actor-performance-cn/SKILL.md",
+      "git_blob_sha": "220bc059dd020ca1d814c0998f8c1d53bfa3ed53",
+      "characters": 1735
+    },
+    {
+      "package_path": "references/references/表情用途与写法.md",
+      "source_path": "skills/actor-performance-cn/references/表情用途与写法.md",
+      "git_blob_sha": "a93933c82b43c10b2a4b4800883265c876a1068c",
+      "characters": 2298
+    },
+    {
+      "package_path": "references/references/研究记录.md",
+      "source_path": "skills/actor-performance-cn/references/研究记录.md",
+      "git_blob_sha": "38b3900828d2eee226d0199a9e4c0a6236da14db",
+      "characters": 2950
+    },
+    {
+      "package_path": "references/tests/对照练习.md",
+      "source_path": "skills/actor-performance-cn/tests/对照练习.md",
+      "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4",
+      "characters": 963
     }
   ]
 }

@@ -1,31 +1,31 @@
 {
   "skill": "storyboard-contact-sheet-cn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "beta",
   "repository": "a2315758011/AIGC",
   "upstream_sources": [
     {
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "version": "1.3.5",
-      "git_blob_sha": "61791f02b22de3a48d1ace442630b7b27d1e4c4f",
+      "version": "1.3.10",
+      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d",
       "role": "authoritative storyboard planning and independent QC"
     },
     {
       "path": "skills/storyboard-director-cn/references/剧本转分镜指令.md",
-      "version": "V2.10.5",
-      "git_blob_sha": "98feb1281d83aed5ee035bf9f70713598610588c",
+      "version": "V2.10.9",
+      "git_blob_sha": "600903271c9421aa4b999769464e3a9ab590e805",
       "role": "shot design rules"
     },
     {
       "path": "skills/storyboard-director-cn/references/剧本转分镜自检指令.md",
-      "version": "V2.10.5",
-      "git_blob_sha": "778c79dbab0705186cad159d22b1356cdbff0e2e",
+      "version": "V2.10.9",
+      "git_blob_sha": "929fa3918f1a7906eab2f98c09ed756768bfb42c",
       "role": "independent storyboard QC"
     },
     {
       "path": "skills/storyboard-director-cn/references/分镜SCG数据契约-V1.md",
-      "version": "V1",
-      "git_blob_sha": "016e8830ea1a6f5db590a4c591eb2912c6b126d0",
+      "version": "V1.1",
+      "git_blob_sha": "9b0408693743133b780241177409a95acc1ff0d4",
       "role": "cross-shot world-state contract"
     },
     {
@@ -37,7 +37,7 @@
     {
       "path": "skills/live-action-safety-storyboard-cn/SKILL.md",
       "version": "1.0.1",
-      "git_blob_sha": "a669b408f7d39c53cfead2ac508101399ba5dd4d",
+      "git_blob_sha": "899b08446c966890d74b46a4ec36081d61d9d67f",
       "role": "live-action visual medium lock and safe conversion"
     },
     {
@@ -51,6 +51,24 @@
       "version": "current main",
       "git_blob_sha": "44340a9ee8cb5a6e0a2ee5f79715fa6c746321a6",
       "role": "deterministic contact sheet renderer"
+    },
+    {
+      "path": "skills/actor-performance-cn/SKILL.md",
+      "role": "conditional expression selection and per-frame review",
+      "version": "content hash",
+      "git_blob_sha": "220bc059dd020ca1d814c0998f8c1d53bfa3ed53"
+    },
+    {
+      "path": "skills/scene-realism-director-cn/SKILL.md",
+      "role": "scene continuity",
+      "version": "1.15.0",
+      "git_blob_sha": "ba673c3c970fa20df2b7c1f271b680c84e353010"
+    },
+    {
+      "path": "tools/storyboard-vfx-overlay/overlay.py",
+      "role": "conditional effects overlay",
+      "version": "content hash",
+      "git_blob_sha": "f33a615dc6f877c7b5b67a4dbdcb9ea477de7c0c"
     }
   ],
   "note": "git_blob_sha values pin exact upstream Git objects (SHA-1); they are not SHA-256 artifact hashes. Revalidate current files before use."

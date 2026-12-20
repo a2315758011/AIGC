@@ -64,6 +64,6 @@ check("composite seating thumbnail is non-authoritative",dataset.classroom_asset
 check("reference assets remain outside public repository",dataset.classroom_assets.asset_storage.includes("Library")&&protocol.includes("不复制到公开仓库"));
 check("source lock records A/B as not run",lock.verification.workflow_integration_ab==="not_run"&&lock.verification.real_image_video_ab==="not_run");
 check("source lock records a valid verified main commit",/^[0-9a-f]{40}$/.test(lock.verified_main_commit) && lock.branch==="main");
-check("source lock records current scene and storyboard versions",lock.local_dependencies.some(x=>x.package==="scene-realism-director-cn"&&x.version===sceneRealismLock.version)&&lock.local_dependencies.some(x=>x.package==="storyboard-director-cn"&&x.version===storyboardLock.version)&&storyboardLock.version==="1.3.7");
+check("source lock records current scene and storyboard versions",lock.local_dependencies.some(x=>x.package==="scene-realism-director-cn"&&x.version===sceneRealismLock.version)&&lock.local_dependencies.some(x=>x.package==="storyboard-director-cn"&&x.version===storyboardLock.version)&&storyboardLock.version===lock.storyboard_skill_version);
 console.log("\n结果："+passed+" PASS / "+failed+" FAIL");
 if(failed) process.exitCode=1;
