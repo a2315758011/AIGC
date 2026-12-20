@@ -84,7 +84,7 @@
   },
   "routing": {
     "path": "AGENTS.md",
-    "git_blob_sha": "1d304e9064c09035416f9ae88588ad41dee28bd6"
+    "git_blob_sha": "3dd15d72d686be76acc078e850ec3e21143b8dbb"
   },
   "update_protocol": {
     "path": "skills/SKILL_UPDATE_PROTOCOL.md",
@@ -93,7 +93,7 @@
   "cross_skill_dependencies": [
     {
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d"
+      "git_blob_sha": "4fe9fe81f8b1f82ab73c5d2c5ce9a2873fb9553b"
     },
     {
       "path": "skills/storyboard-director-cn/references/分镜SCG数据契约-V1.md",
@@ -109,7 +109,7 @@
     },
     {
       "path": "skills/camera-motion-director-cn/SKILL.md",
-      "git_blob_sha": "d3ced489b27d991c97b54e469697191d9ccb102b"
+      "git_blob_sha": "8f8bb9216810755589c544069bfad71192f9298f"
     },
     {
       "path": "skills/scene-realism-director-cn/SKILL.md",

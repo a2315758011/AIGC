@@ -18,10 +18,10 @@
     "character_style_reference": "现代高中课堂剧照参考板.png",
     "asset_storage": "用户Library；不得复制到公开仓库",
     "authority_rules": [
-      "桌椅布局唯一真值只来自阳光洒落的整洁教室.png：4列×6排=24套",
+      "桌椅布局唯一真值只来自阳光洒落的整洁教室.png：4列×5排=20套",
       "教室俯视图与全景机位示意.png只用于建筑、门窗、估算尺寸、机位信息；其内嵌桌椅布局不得覆盖唯一真值",
       "现代高中课堂剧照参考板.png只用于角色/服装/风格/道具参考；拼图内嵌座位示意不得覆盖唯一真值或本次男主座位",
-      "男主座位由本次锁定事实指定为第4排第4列"
+      "男主座位由本次锁定事实指定为第3排，具体列号未知；女主坐男主相邻桌，具体列号/左右侧未知"
     ]
   },
   "cases": [
@@ -223,9 +223,9 @@
   ],
   "specialist_versions": {
     "scene-realism-director-cn": "1.15.0",
-    "storyboard-director-cn": "1.3.10",
+    "storyboard-director-cn": "1.3.11",
     "storyboard-positioning-rules": "1.9.0",
-    "camera-motion-director-cn": "1.1.1",
+    "camera-motion-director-cn": "1.2.0",
     "fight-impact-vfx-cn": "1.0.0 (authored_pending_review)",
     "storyboard-scg-data-contract": "1.1.0",
     "storyboard-facial-performance-preflight": "V1.1"
