@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "skill": "skill-release-vfx-cn",
+  "version": "1.0.0",
+  "repository": "a2315758011/AIGC",
+  "branch": "feat/skill-release-vfx-prompts-v1",
+  "updated": "2026-12-20",
+  "status": "research_supported_target_model_ab_not_run",
+  "source_authority": {
+    "path": "docs/技能释放与法术VFX提示词规范-V1.md",
+    "git_blob_sha": "267916fc5d36a6f308139d56afb64b5889a6b434"
+  },
+  "files": [
+    {
+      "path": "skills/skill-release-vfx-cn/SKILL.md",
+      "git_blob_sha": "f3103f49a0aca59de649a49e16ca328f532d6122"
+    },
+    {
+      "path": "skills/skill-release-vfx-cn/references/技能释放与法术VFX提示词规范-V1.md",
+      "git_blob_sha": "267916fc5d36a6f308139d56afb64b5889a6b434"
+    },
+    {
+      "path": "skills/skill-release-vfx-cn/tests/技能释放VFX回归样例-V1.md",
+      "git_blob_sha": "39eb9d28659be885be50ea92fdcc6fc7c47362f7"
+    },
+    {
+      "path": "docs/技能释放与法术VFX提示词规范-V1.md",
+      "git_blob_sha": "267916fc5d36a6f308139d56afb64b5889a6b434"
+    },
+    {
+      "path": "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md",
+      "git_blob_sha": "df2b9be475f002de79687cd25d3d22c6d51a0195"
+    },
+    {
+      "path": "skills/skill-release-vfx-cn/tests/validate_skill_release_vfx.cjs",
+      "git_blob_sha": "d797bd777345231b96f438116389d78e27b6a4c8"
+    }
+  ],
+  "external_research": "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md",
+  "validation": {
+    "skill_structure": "NOT_RUN",
+    "target_model_generation": "NOT_RUN",
+    "blind_ab": "NOT_RUN"
+  }
+}

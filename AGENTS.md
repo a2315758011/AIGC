@@ -121,6 +121,7 @@ MOONKEEP 或其他已有漫画项目进行去字、修复或排字时，必须�
 - 单独正式分镜、人物站位/朝向/视线、走位、轴线和连续性：直接调用 `storyboard-director-cn`。
 - 单独推拉摇移、跟拍、环绕、摄影机轨迹/速度和运镜审片：直接调用 `camera-motion-director-cn`。
 - 单独拳脚/兵器/能量战斗、命中/受击、打击节奏和特效：直接调用 `fight-impact-vfx-cn`。
+- **技能释放/法术/大招/奥术爆炸/冲击波/元素能量**：调用 `skills/skill-release-vfx-cn/SKILL.md`，并读取权威规范 `docs/技能释放与法术VFX提示词规范-V1.md`。本 Skill 负责技能视觉形态与提示词编译；命中/受击因果仍交 `fight-impact-vfx-cn`，摄影机轨迹交 `camera-motion-director-cn`，可编辑 UI/粒子实现交 `system-ui-vfx-cn`。只写剧本、纯 UI 或无独立技能特效的近身打击不触发。
 - 用户直接说“真人安全分镜”，或提出真人影视/仿实拍分镜、GPT 原生生图暴力视觉风险、真人风格漂移或单镜头安全修复：调用 `live-action-safety-storyboard-cn`；先锁定原剧情与镜头事实，再逐镜做合规非图像化转换。不得使用隐语或同义词隐藏不允许的内容，也不得承诺绕过审核。
 - 跨域打斗任务按需调用：场景真实性→打斗动作因果/特效→正式分镜→摄影机运镜；不需要的技能跳过。
 - `fight-impact-vfx-cn` 当前 SOURCE_LOCK 为 `authored_pending_review`，不得把规则设计说成真实视频验收通过。

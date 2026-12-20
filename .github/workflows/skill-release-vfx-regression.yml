@@ -1,0 +1,37 @@
+name: Skill Release VFX Regression
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "skills/README.md"
+      - "skills/skill-release-vfx-cn/**"
+      - "docs/技能释放与法术VFX提示词规范-V1.md"
+      - "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md"
+      - "docs/知识体系/知识资产评级登记表-V1.json"
+      - ".github/workflows/skill-release-vfx-regression.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "AGENTS.md"
+      - "skills/README.md"
+      - "skills/skill-release-vfx-cn/**"
+      - "docs/技能释放与法术VFX提示词规范-V1.md"
+      - "docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md"
+      - "docs/知识体系/知识资产评级登记表-V1.json"
+      - ".github/workflows/skill-release-vfx-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  skill-release-vfx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate skill, source lock, routing and research contracts
+        run: node skills/skill-release-vfx-cn/tests/validate_skill_release_vfx.cjs

@@ -69,6 +69,9 @@ jobs:
           print("PASS: authority, route, update protocol, cross-skill and upstream blob pins")
           PY
 
+      - name: Validate skill release VFX routing, source lock and prompt contracts
+        run: node skills/skill-release-vfx-cn/tests/validate_skill_release_vfx.cjs
+
       - name: Validate existing SCG regression contract
         run: node skills/storyboard-director-cn/scripts/分镜SCG校验器-V1.js skills/storyboard-director-cn/tests/分镜SCG回归样例-V1.json
 
