@@ -1,6 +1,6 @@
 {
   "package": "creative-writing-router-cn",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -9,8 +9,14 @@
     {
       "source_path": "docs/创作研发/创作模式与文体路由-V1.md",
       "package_path": "references/创作模式与文体路由-V1.md",
-      "git_blob_sha": "c4379c79b22cff8879e40651e5235f080d69476a",
-      "characters": 3657
+      "git_blob_sha": "84356c86e5a1e47da0a89eef330742cb9e9e0876",
+      "characters": 3863
+    },
+    {
+      "source_path": "docs/剧本研发/自主创作赛道推荐.md",
+      "package_path": "references/自主创作赛道推荐.md",
+      "git_blob_sha": "3e5057f8e9e161392b015867e777e5200ff65bb7",
+      "characters": 1405
     }
   ]
 }

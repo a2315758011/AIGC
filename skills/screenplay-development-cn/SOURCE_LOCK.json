@@ -1,6 +1,6 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "date": "2026-12-20",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -41,6 +41,12 @@
       "source_path": "skills/actor-performance-cn/tests/对照练习.md",
       "git_blob_sha": "2b485ff5f2b9fa4164cb85fa36032ec2e0a58cd4",
       "characters": 963
+    },
+    {
+      "source_path": "docs/剧本研发/自主创作赛道推荐.md",
+      "package_path": "references/自主创作赛道推荐.md",
+      "git_blob_sha": "3e5057f8e9e161392b015867e777e5200ff65bb7",
+      "characters": 1405
     }
   ]
 }
