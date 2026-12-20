@@ -1,0 +1,400 @@
+{
+  "project_id": "last_ferry_testimony",
+  "ledger_version": "1.0",
+  "canon_version": 1,
+  "measure_unit": "场景序号",
+  "time_scope": "single_work",
+  "threads": [
+    {
+      "thread_id": "T_ESCAPE",
+      "name": "送弟弟离开与安全作证",
+      "kind": "external_goal",
+      "status": "active",
+      "importance": "core",
+      "owner_ids": [
+        "sister",
+        "brother"
+      ],
+      "goal_horizons": {
+        "short": {
+          "goal": "在末班船离港前取得最后一张船票",
+          "target_window": "E01S01-E01S03",
+          "status": "active"
+        },
+        "medium": {
+          "goal": "让弟弟安全抵达法庭并完成作证",
+          "target_window": "第一阶段",
+          "status": "planned"
+        },
+        "long": {
+          "goal": "通过合法证据洗清父亲的罪名，同时不剥夺弟弟的选择权",
+          "target_window": "全篇结局",
+          "status": "planned"
+        }
+      },
+      "linked_state_refs": [
+        "K1",
+        "R1"
+      ],
+      "trajectory": {
+        "current_state": "姐姐认为只有自己控制行程才能保证弟弟安全",
+        "desired_state": "姐弟能够共同决定风险并分担后果",
+        "next_forcing_event": "末班船只剩最后一席",
+        "stakes": [
+          "弟弟的人身安全",
+          "证词能否提交"
+        ],
+        "counterforce": "证词持有人和追查者都可能改变行程"
+      },
+      "reader_contract": {
+        "question": "姐姐能否在保护弟弟的同时尊重他的决定？",
+        "promise": "两人的选择将影响证词能否公开",
+        "promise_status": "open",
+        "expected_reward_channels": [
+          "C1_outcome",
+          "C3_agency"
+        ]
+      },
+      "max_dormancy_units": 3
+    },
+    {
+      "thread_id": "T_SIBLING",
+      "name": "姐弟信任与自主权",
+      "kind": "relationship",
+      "status": "active",
+      "importance": "core",
+      "owner_ids": [
+        "sister",
+        "brother"
+      ],
+      "linked_state_refs": [
+        "REL_SIBLING"
+      ],
+      "trajectory": {
+        "current_state": "弟弟怀疑姐姐只把他当作翻案工具",
+        "desired_state": "弟弟确认姐姐愿意尊重他的独立选择",
+        "next_forcing_event": "弟弟直接询问即使他不作证姐姐是否仍会送他走",
+        "stakes": [
+          "信任",
+          "关系是否转为共同决策"
+        ],
+        "observable_test": "弟弟是否主动把证词交给律师"
+      },
+      "relationship_axis": {
+        "current_state": "姐姐控制路线，弟弟被动接受安排",
+        "desired_shift": "从保护/被保护转向共同承担决定",
+        "observable_test": "姐姐交出船票并允许弟弟自行选择",
+        "trust_or_intimacy_ref": "REL_SIBLING"
+      },
+      "reader_contract": {
+        "question": "姐弟能否从单向保护变成相互信任？",
+        "promise_status": "open",
+        "expected_reward_channels": [
+          "C2_relationship",
+          "C3_agency"
+        ]
+      },
+      "max_dormancy_units": 2
+    },
+    {
+      "thread_id": "T_TESTIMONY",
+      "name": "证词指向的真相",
+      "kind": "mystery_information",
+      "status": "active",
+      "importance": "supporting",
+      "owner_ids": [
+        "brother",
+        "lawyer",
+        "father"
+      ],
+      "trajectory": {
+        "current_state": "证词内容尚未向姐姐和读者完整公开",
+        "desired_state": "证词的真实指向改变观众对父亲案件的理解",
+        "next_forcing_event": "弟弟登船后把证词递给律师",
+        "stakes": [
+          "父亲案件的解释",
+          "弟弟与姐姐是否站在同一立场"
+        ]
+      },
+      "reader_contract": {
+        "question": "证词最终会指认谁？",
+        "promise": "证词内容将在关系选择之后揭晓",
+        "promise_status": "open",
+        "expected_reward_channels": [
+          "C4_meaning",
+          "C1_outcome"
+        ]
+      },
+      "max_dormancy_units": 4
+    },
+    {
+      "thread_id": "T_EMOTION",
+      "name": "姐姐的愧疚与控制欲",
+      "kind": "character_emotion",
+      "status": "active",
+      "importance": "supporting",
+      "owner_ids": [
+        "sister"
+      ],
+      "linked_state_refs": [
+        "ARC_SISTER"
+      ],
+      "trajectory": {
+        "current_state": "姐姐把弟弟的抗拒理解为不信任，试图通过控制路线压住自己的恐惧",
+        "desired_state": "姐姐承认自己害怕失去弟弟，但不再用控制代替保护",
+        "next_forcing_event": "弟弟问她即使不作证是否仍会送他走",
+        "stakes": [
+          "姐姐能否承受失控感",
+          "她是否会把弟弟当作独立的人"
+        ],
+        "observable_test": "姐姐是否把唯一船票交给弟弟并允许他自己决定"
+      },
+      "emotion_trajectory": {
+        "starting_feeling": "焦虑与内疚",
+        "trigger": "弟弟质疑她是否只在意翻案",
+        "defense_strategy": "强调自己安排周全，以控制掩饰恐惧",
+        "pressure_point": "弟弟要求确认即使不作证也会被送走",
+        "possible_shift": "从控制弟弟转向尊重弟弟的自主权",
+        "observable_behavior": "把船票交给弟弟，自己留下"
+      },
+      "reader_contract": {
+        "question": "姐姐能否在害怕失去弟弟时仍然尊重他的选择？",
+        "promise": "她的情绪变化最终会落实为一个有代价的行动",
+        "promise_status": "open",
+        "expected_reward_channels": [
+          "C3_agency",
+          "C4_meaning"
+        ]
+      },
+      "max_dormancy_units": 2
+    }
+  ],
+  "intersections": [
+    {
+      "intersection_id": "X_SIBLING_TO_ESCAPE",
+      "from_thread_id": "T_SIBLING",
+      "to_thread_id": "T_ESCAPE",
+      "mechanism": "forces_tradeoff",
+      "trigger": "弟弟询问即使不作证姐姐是否仍会送他走",
+      "changed_choice": "姐姐原本准备亲自陪同弟弟离开，最终把唯一船票交给弟弟，自己留下",
+      "consequence": "姐姐失去控制行程的机会，弟弟第一次主动承担后续决定",
+      "status": "planned",
+      "evidence_refs": [
+        "E01S03:姐姐把船票塞进弟弟手里"
+      ]
+    },
+    {
+      "intersection_id": "X_SIBLING_TO_TESTIMONY",
+      "from_thread_id": "T_SIBLING",
+      "to_thread_id": "T_TESTIMONY",
+      "mechanism": "enables",
+      "trigger": "姐姐用行动证明不以作证作为送弟弟离开的条件",
+      "changed_choice": "弟弟从被动持有证词改为主动把证词递给律师",
+      "consequence": "关系回报打开新的真相问题，证词由秘密变为即将公开",
+      "status": "planned",
+      "evidence_refs": [
+        "E01S04:弟弟主动递交证词"
+      ]
+    },
+    {
+      "intersection_id": "X_SIBLING_TO_EMOTION",
+      "from_thread_id": "T_SIBLING",
+      "to_thread_id": "T_EMOTION",
+      "mechanism": "reframes",
+      "trigger": "弟弟问姐姐即使自己不作证，她是否仍会送他走",
+      "changed_choice": "姐姐不再把弟弟的抗拒仅理解为不配合，而开始意识到他害怕成为翻案工具",
+      "consequence": "姐姐必须正视自己的控制欲与失去弟弟的恐惧",
+      "status": "planned",
+      "evidence_refs": [
+        "E01S02:弟弟提出关系条件"
+      ]
+    },
+    {
+      "intersection_id": "X_EMOTION_TO_SIBLING",
+      "from_thread_id": "T_EMOTION",
+      "to_thread_id": "T_SIBLING",
+      "mechanism": "enables",
+      "trigger": "姐姐承认自己无法替弟弟决定是否作证",
+      "changed_choice": "姐姐把船票交给弟弟，不再把送他离开与作证绑定",
+      "consequence": "弟弟第一次看到姐姐尊重他的选择，关系从单向保护转向共同承担",
+      "status": "planned",
+      "evidence_refs": [
+        "E01S03:姐姐把船票交给弟弟"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "unit_id": "E01S01",
+      "order": 1,
+      "size": 1,
+      "dominant_thread_id": "T_ESCAPE",
+      "touched_thread_ids": [
+        "T_ESCAPE"
+      ],
+      "advances": [
+        {
+          "thread_id": "T_ESCAPE",
+          "before_state": "姐姐尚未确认离开方式",
+          "after_state": "确定末班船只剩最后一席",
+          "evidence_ref": "E01S01:售票信息",
+          "changed_choice_or_consequence": "姐姐决定必须立即取得船票"
+        }
+      ],
+      "interaction_ids": [],
+      "rewards": [
+        {
+          "channel": "C1_outcome",
+          "magnitude": "L1",
+          "description": "明确最后一席的时间压力"
+        }
+      ],
+      "hook": {
+        "present": true,
+        "question": "姐姐能否拿到船票？"
+      },
+      "audience_intent": {
+        "target_effect": "anticipation",
+        "reason": "时间窗口缩短，行动方案受到限制",
+        "evidence_status": "hypothesis"
+      }
+    },
+    {
+      "unit_id": "E01S02",
+      "order": 2,
+      "size": 1,
+      "dominant_thread_id": "T_SIBLING",
+      "touched_thread_ids": [
+        "T_SIBLING",
+        "T_EMOTION"
+      ],
+      "advances": [
+        {
+          "thread_id": "T_EMOTION",
+          "before_state": "姐姐把弟弟的抗拒理解为不配合，继续控制行程",
+          "after_state": "姐姐意识到弟弟可能害怕成为翻案工具，自己的控制来自恐惧",
+          "evidence_ref": "E01S02:弟弟提出关系条件",
+          "changed_choice_or_consequence": "姐姐开始重新判断下一步该保护弟弟还是替他作决定"
+        }
+      ],
+      "interaction_ids": [
+        "X_SIBLING_TO_EMOTION"
+      ],
+      "rewards": [],
+      "hook": {
+        "present": false,
+        "question": null
+      },
+      "audience_intent": {
+        "target_effect": "empathy",
+        "reason": "让弟弟的自主权诉求被明确听见",
+        "evidence_status": "hypothesis"
+      },
+      "hold_reason": "保留人物消化关系压力的反应空间，尚未立刻交付行动结果。"
+    },
+    {
+      "unit_id": "E01S03",
+      "order": 3,
+      "size": 1,
+      "dominant_thread_id": "T_SIBLING",
+      "touched_thread_ids": [
+        "T_SIBLING",
+        "T_ESCAPE",
+        "T_EMOTION"
+      ],
+      "advances": [
+        {
+          "thread_id": "T_SIBLING",
+          "before_state": "弟弟怀疑姐姐只在意翻案",
+          "after_state": "弟弟看到姐姐愿意尊重他的选择",
+          "evidence_ref": "E01S03:姐姐交出票",
+          "changed_choice_or_consequence": "弟弟决定独自登船"
+        },
+        {
+          "thread_id": "T_ESCAPE",
+          "before_state": "姐姐准备亲自陪同弟弟乘船",
+          "after_state": "姐姐把唯一船票交给弟弟，自己留在原地",
+          "evidence_ref": "E01S03:姐姐交出票",
+          "changed_choice_or_consequence": "外部行动目标从亲自护送改成让弟弟独立离开，保护计划付出代价"
+        },
+        {
+          "thread_id": "T_EMOTION",
+          "before_state": "姐姐知道自己害怕失去弟弟，但仍倾向通过控制来保护他",
+          "after_state": "姐姐接受无法替弟弟做决定，并允许自己承担失去控制的代价",
+          "evidence_ref": "E01S03:姐姐交出票",
+          "changed_choice_or_consequence": "她把唯一船票交给弟弟，自己留下"
+        }
+      ],
+      "interaction_ids": [
+        "X_SIBLING_TO_ESCAPE",
+        "X_EMOTION_TO_SIBLING"
+      ],
+      "rewards": [
+        {
+          "channel": "C2_relationship",
+          "magnitude": "L2",
+          "description": "姐姐用行动兑现关系承诺"
+        },
+        {
+          "channel": "C3_agency",
+          "magnitude": "L2",
+          "description": "弟弟获得独立选择权"
+        }
+      ],
+      "hook": {
+        "present": false,
+        "question": null
+      },
+      "audience_intent": {
+        "target_effect": "relief",
+        "reason": "关系选择得到阶段性兑现，同时保留分离代价",
+        "evidence_status": "hypothesis"
+      }
+    },
+    {
+      "unit_id": "E01S04",
+      "order": 4,
+      "size": 1,
+      "dominant_thread_id": "T_TESTIMONY",
+      "touched_thread_ids": [
+        "T_TESTIMONY",
+        "T_SIBLING"
+      ],
+      "advances": [
+        {
+          "thread_id": "T_TESTIMONY",
+          "before_state": "证词由弟弟秘密持有",
+          "after_state": "弟弟主动将证词交给律师",
+          "evidence_ref": "E01S04:证词递交",
+          "changed_choice_or_consequence": "证词进入公开核验阶段"
+        },
+        {
+          "thread_id": "T_SIBLING",
+          "before_state": "弟弟仍怀疑姐姐把翻案放在自己之前",
+          "after_state": "弟弟开始相信姐姐会尊重他的决定，并主动承担证词责任",
+          "evidence_ref": "E01S04:弟弟递交证词",
+          "changed_choice_or_consequence": "弟弟由被动携带证词转为主动提交"
+        }
+      ],
+      "interaction_ids": [
+        "X_SIBLING_TO_TESTIMONY"
+      ],
+      "rewards": [
+        {
+          "channel": "C4_meaning",
+          "magnitude": "L1",
+          "description": "信息进入新的揭晓阶段"
+        }
+      ],
+      "hook": {
+        "present": true,
+        "question": "证词最终指向谁？"
+      },
+      "audience_intent": {
+        "target_effect": "curiosity",
+        "reason": "关系阶段性回报后打开更大的案件真相问题",
+        "evidence_status": "hypothesis"
+      }
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a2315758011/AIGC/blob/main/skills/narrative-weaving-cn/schemas/story_thread_ledger.schema.json",
+  "title": "Story Thread Ledger V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "ledger_version",
+    "canon_version",
+    "measure_unit",
+    "threads",
+    "intersections",
+    "beats"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ledger_version": {
+      "const": "1.0"
+    },
+    "canon_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "measure_unit": {
+      "enum": [
+        "小说字数",
+        "章节序号",
+        "剧本计划秒",
+        "成片秒数",
+        "场景序号",
+        "段落序号"
+      ]
+    },
+    "time_scope": {
+      "enum": [
+        "single_work",
+        "series",
+        "season",
+        "volume",
+        "episode",
+        "chapter_range"
+      ]
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "thread_id",
+          "name",
+          "kind",
+          "status",
+          "importance",
+          "owner_ids",
+          "trajectory",
+          "reader_contract"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "external_goal",
+              "relationship",
+              "character_emotion",
+              "character_arc",
+              "mystery_information",
+              "antagonist_counterplay",
+              "world_resource",
+              "theme"
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "dormant",
+              "resolved",
+              "abandoned"
+            ]
+          },
+          "importance": {
+            "enum": [
+              "core",
+              "supporting",
+              "texture"
+            ]
+          },
+          "owner_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "linked_state_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "goal_horizons": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "short",
+              "medium",
+              "long"
+            ],
+            "properties": {
+              "short": {
+                "$ref": "#/$defs/goal"
+              },
+              "medium": {
+                "$ref": "#/$defs/goal"
+              },
+              "long": {
+                "$ref": "#/$defs/goal"
+              }
+            }
+          },
+          "trajectory": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "current_state",
+              "desired_state",
+              "next_forcing_event",
+              "stakes"
+            ],
+            "properties": {
+              "current_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "desired_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "next_forcing_event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stakes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "counterforce": {
+                "type": "string"
+              },
+              "observable_test": {
+                "type": "string"
+              }
+            }
+          },
+          "relationship_axis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "current_state",
+              "desired_shift",
+              "observable_test"
+            ],
+            "properties": {
+              "current_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "desired_shift": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observable_test": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trust_or_intimacy_ref": {
+                "type": "string"
+              }
+            }
+          },
+          "emotion_trajectory": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "starting_feeling",
+              "trigger",
+              "defense_strategy",
+              "pressure_point",
+              "possible_shift",
+              "observable_behavior"
+            ],
+            "properties": {
+              "starting_feeling": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 1
+              },
+              "defense_strategy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pressure_point": {
+                "type": "string",
+                "minLength": 1
+              },
+              "possible_shift": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observable_behavior": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "reader_contract": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "promise_status",
+              "expected_reward_channels"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "promise": {
+                "type": "string"
+              },
+              "promise_status": {
+                "enum": [
+                  "open",
+                  "partially_paid",
+                  "paid",
+                  "abandoned"
+                ]
+              },
+              "expected_reward_channels": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/rewardChannel"
+                }
+              },
+              "expected_payoff_window": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "last_advanced_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_dormancy_units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "intersections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "intersection_id",
+          "from_thread_id",
+          "to_thread_id",
+          "mechanism",
+          "trigger",
+          "changed_choice",
+          "consequence",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "intersection_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from_thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mechanism": {
+            "enum": [
+              "enables",
+              "blocks",
+              "raises_cost",
+              "reveals",
+              "reframes",
+              "forces_tradeoff",
+              "collides",
+              "mirrors",
+              "contradicts"
+            ]
+          },
+          "trigger": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changed_choice": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "draft",
+              "canon",
+              "hypothesis"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "order",
+          "dominant_thread_id",
+          "touched_thread_ids",
+          "advances",
+          "interaction_ids",
+          "rewards",
+          "hook",
+          "audience_intent"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "size": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "dominant_thread_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "touched_thread_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "advances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "thread_id",
+                "before_state",
+                "after_state",
+                "evidence_ref",
+                "changed_choice_or_consequence"
+              ],
+              "properties": {
+                "thread_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "before_state": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "after_state": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "changed_choice_or_consequence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "interaction_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rewards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "channel",
+                "magnitude",
+                "description"
+              ],
+              "properties": {
+                "channel": {
+                  "$ref": "#/$defs/rewardChannel"
+                },
+                "magnitude": {
+                  "enum": [
+                    "L1",
+                    "L2",
+                    "L3"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "hook": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "present",
+              "question"
+            ],
+            "properties": {
+              "present": {
+                "type": "boolean"
+              },
+              "question": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "audience_intent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target_effect",
+              "reason",
+              "evidence_status"
+            ],
+            "properties": {
+              "target_effect": {
+                "enum": [
+                  "curiosity",
+                  "anticipation",
+                  "tension",
+                  "empathy",
+                  "surprise",
+                  "relief",
+                  "grief",
+                  "satisfaction",
+                  "dread",
+                  "confusion",
+                  "reflection"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_status": {
+                "enum": [
+                  "hypothesis",
+                  "reader_tested"
+                ]
+              },
+              "evidence_ref": {
+                "type": "string"
+              }
+            }
+          },
+          "hold_reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal",
+        "target_window",
+        "status"
+      ],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_window": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "active",
+            "partially_met",
+            "met",
+            "abandoned"
+          ]
+        }
+      }
+    },
+    "rewardChannel": {
+      "enum": [
+        "C1_outcome",
+        "C2_relationship",
+        "C3_agency",
+        "C4_meaning",
+        "C5_competence"
+      ]
+    }
+  }
+}
