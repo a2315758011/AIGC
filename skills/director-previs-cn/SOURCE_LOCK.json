@@ -140,12 +140,12 @@
     },
     {
       "package": "fight-impact-vfx-cn",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "skills/fight-impact-vfx-cn/SKILL.md",
-      "git_blob_sha": "45c06cb21597094a7a254412a2102494e395b460",
+      "git_blob_sha": "95046a9181b426a3f0fe30be601a7760a63fc611",
       "source_lock_path": "skills/fight-impact-vfx-cn/SOURCE_LOCK.json",
-      "source_lock_version": "1.0.0",
-      "source_lock_git_blob_sha": "0b71d6146e8940ca5d4a85cc663fc20724d755d8",
+      "source_lock_version": "1.1.0",
+      "source_lock_git_blob_sha": "491e6b1c35c4fd1b642a336ad406ea9273a0f2dd",
       "authority": "打斗动作因果、受力/接触、打击节奏、命中特效、环境反馈与声画同步",
       "status": "authored_pending_review"
     },
@@ -344,5 +344,5 @@
   "director_previs_version": "1.4.6",
   "storyboard_scg_contract_version": "1.1.0",
   "storyboard_facial_preflight_version": "V1.1",
-  "dependency_review": "2026-12-20，更新依赖，旧验证记录仅对应原版本，未做实图测试。"
+  "dependency_review": "2026-12-20：同步 fight-impact-vfx-cn 1.1.0 候选版本及来源锁；该依赖仍 authored_pending_review，目标模型实测未运行。"
 }
