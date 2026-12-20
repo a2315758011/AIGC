@@ -846,6 +846,90 @@
         "skills/camera-motion-director-cn/tests/framing.test.cjs"
       ],
       "usage": "分镜、运镜、施法提示词和画格构图按需读取。"
+    },
+    {
+      "id": "AIGC-WEAVE-001",
+      "name": "多线交汇复读",
+      "domain": "小说与剧本",
+      "claim": "用人物计划或判断的改变复核支线作用",
+      "rating": "中",
+      "evidence_level": "E2",
+      "basis": "作者访谈、原著举例与自拟对照，见创作多线与节奏。",
+      "sources": [
+        "docs/创作多线与节奏.md",
+        "docs/剧本研发/story-mix.mjs",
+        "docs/剧本研发/story-mix.test.mjs"
+      ],
+      "source_refs": [
+        {
+          "path": "docs/创作多线与节奏.md",
+          "git_blob_sha": "1005fd2fc6c2f7b86244f5d41dddce429d13c804"
+        },
+        {
+          "path": "docs/剧本研发/story-mix.mjs",
+          "git_blob_sha": "7b5425699fa1a50138777ba4d2cba4568d7fd192"
+        },
+        {
+          "path": "docs/剧本研发/story-mix.test.mjs",
+          "git_blob_sha": "f0cdb5287241fc7f37e0d36a85bd8a79e60c3086"
+        }
+      ],
+      "external_sources": [
+        "https://image.chinawriter.com.cn/n1/2022/0311/c441011-32372465.html",
+        "https://image.chinawriter.com.cn/n1/2026/0617/c404024-40742111.html",
+        "https://writingexcuses.com/12-37-subplots/",
+        "https://www.helpingwritersbecomeauthors.com/structuring-your-storys-scenes-pt-3/",
+        "https://zh.wikisource.org/wiki/三國演義/第050回",
+        "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm",
+        "https://sonar.rero.ch/global/documents/319990"
+      ],
+      "verified_scope": "文本拆解与标注算法测试",
+      "not_verified_scope": "真实追看和平台因果，观众样本为零",
+      "usage": "按任务取用，不作为比例门槛",
+      "reviewed": "2026-12-20",
+      "status": "TEXT_AND_FIXTURES_ONLY"
+    },
+    {
+      "id": "AIGC-WEAVE-002",
+      "name": "分阶段主导篇幅与回报间隔",
+      "domain": "小说与剧本",
+      "claim": "用标注比较不同剪裁的篇幅和回报位置，能否提高追看仍待测",
+      "rating": "低",
+      "evidence_level": "E1",
+      "basis": "作者访谈、原著举例与自拟对照，见创作多线与节奏。",
+      "sources": [
+        "docs/创作多线与节奏.md",
+        "docs/剧本研发/story-mix.mjs",
+        "docs/剧本研发/story-mix.test.mjs"
+      ],
+      "source_refs": [
+        {
+          "path": "docs/创作多线与节奏.md",
+          "git_blob_sha": "1005fd2fc6c2f7b86244f5d41dddce429d13c804"
+        },
+        {
+          "path": "docs/剧本研发/story-mix.mjs",
+          "git_blob_sha": "7b5425699fa1a50138777ba4d2cba4568d7fd192"
+        },
+        {
+          "path": "docs/剧本研发/story-mix.test.mjs",
+          "git_blob_sha": "f0cdb5287241fc7f37e0d36a85bd8a79e60c3086"
+        }
+      ],
+      "external_sources": [
+        "https://image.chinawriter.com.cn/n1/2022/0311/c441011-32372465.html",
+        "https://image.chinawriter.com.cn/n1/2026/0617/c404024-40742111.html",
+        "https://writingexcuses.com/12-37-subplots/",
+        "https://www.helpingwritersbecomeauthors.com/structuring-your-storys-scenes-pt-3/",
+        "https://zh.wikisource.org/wiki/三國演義/第050回",
+        "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm",
+        "https://sonar.rero.ch/global/documents/319990"
+      ],
+      "verified_scope": "文本拆解与标注算法测试",
+      "not_verified_scope": "真实追看和平台因果，观众样本为零",
+      "usage": "按任务取用，不作为比例门槛",
+      "reviewed": "2026-12-20",
+      "status": "TEXT_AND_FIXTURES_ONLY"
     }
   ],
   "audit_snapshot": {
