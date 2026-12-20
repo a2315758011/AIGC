@@ -288,3 +288,12 @@ test('仅明确硬限制时卡秒，不能超过与必须等于分开判断',()=
   assert.equal(result.status==='RECORD_OK',allowed)
  }
 })
+
+test('同一段文字不可重复充当兑现和后续悬念',()=>{
+ assert(experience(e=>e.payoffQuote=e.hookQuote).errors.includes('HOOK'))
+})
+test('重复字词不能掩盖悬念先于实际兑现',()=>{
+ const x=experience(e=>{e.responseQuote='他举手';e.payoffQuote='他';e.hookQuote='对方也举手'})
+ assert(x.errors.includes('HOOK'))
+ assert(!x.errors.includes('EXPERIENCE_SEQUENCE'))
+})

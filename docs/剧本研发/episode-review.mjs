@@ -89,16 +89,17 @@ function inspect(body,dossier,report,sample) {
     check([e.source,e.moment,e.feeling].every(filled),'EXPERIENCE')
     check(['author','interpreted'].includes(e.origin),'EXPERIENCE_ORIGIN')
     const closure=d.format?.structure==='单篇'||d.format?.episodes===1||filled(e.closedByAuthor)
-    if(!closure) {
-      check(filled(e.openQuestion) && filled(e.hookQuote) &&
-        d.format?.endingQuote?.includes(e.hookQuote) && body.lastIndexOf(e.hookQuote)>=body.indexOf(e.payoffQuote),'HOOK')
-    }
     const quotes=[e.obstacleQuote,e.responseQuote,e.payoffQuote]
     let pos=0
     for(const q of quotes){
       const start=filled(q)?body.indexOf(q,pos):-1
       check(start>=0,'EXPERIENCE_SEQUENCE')
       if(start>=0) pos=start+q.length
+    }
+    // Use the actual end of the matched payoff, not its first occurrence in the episode.
+    if(!closure) {
+      check(filled(e.openQuestion) && filled(e.hookQuote) &&
+        d.format?.endingQuote?.includes(e.hookQuote) && body.lastIndexOf(e.hookQuote)>=pos,'HOOK')
     }
     if(e.platforms!==undefined){
       check(Array.isArray(e.platforms) && e.platforms.length>0,'PLATFORMS')
