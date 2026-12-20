@@ -80,6 +80,7 @@
 - [中文运镜导演技能](./skills/camera-motion-director-cn/)：V1.2.0；摄影机运动设计、画幅比例感知运镜、图生视频运动可行性、模型提示词适配与运镜审片。
 - [画幅比例与运镜决策](./skills/camera-motion-director-cn/references/画幅比例与运镜决策-V1.md)：9:16、16:9、1:1、2.39:1 等画幅的导演运镜选择、动作高潮节拍和中英提示词。
 - [画幅比例与分镜脚本导演规则](./skills/storyboard-director-cn/references/画幅比例与分镜脚本导演规则-V1.md)：各画幅的分镜版式、镜头覆盖、脚本字段与多比例重新导演。
+- [画幅比例与运镜导演决策研究](./docs/Deepresearch/2026-12-20_画幅比例与运镜导演决策研究.md)：整合开源 Skills、火山引擎官方指南、B站创作者课程、WaytoAGI 与平台社区证据。
 - [真人影视安全分镜技能](./skills/live-action-safety-storyboard-cn/): GPT 原生生图真人实拍风格锁定、虚构暴力安全视觉转换、逐镜提示词和局部修复；快速调用词：真人安全分镜。
 - [打斗与打击感特效导演技能](./skills/fight-impact-vfx-cn/)：动作因果、受击反馈、冲击帧、速度表现、武器拖尾、冲击波、碎片、声音同步与特效审片。
 - [导演统筹与场面预演技能](./skills/director-previs-cn/SKILL.md)：跨场景真实性、正式分镜、摄影机运镜和打斗特效的导演意图、共享事实与专业技能交接；不重复专业规则。
