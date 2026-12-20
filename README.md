@@ -125,3 +125,10 @@ AIGC 现在是漫剧流程、Skills、项目模板与工具的唯一执行源。
 ### 检查跨技能协作
 
 查看[协作审计与复测方法](./docs/知识体系/跨技能协作审计.md)。更改专业入口或离线包后，在仓库根目录运行 `node tools/validate-skill-handoffs.cjs`。给学员的安装包见[学员使用入口](./学员使用入口.md)。
+
+
+## 技能释放与法术特效
+
+- [技能释放与法术 VFX 提示词规范](./docs/技能释放与法术VFX提示词规范-V1.md)
+- [技能释放与法术 VFX 专项研究](./docs/Deepresearch/2026-12-20_技能释放与法术VFX提示词专项研究.md)
+- [skill-release-vfx-cn](./skills/skill-release-vfx-cn/)
