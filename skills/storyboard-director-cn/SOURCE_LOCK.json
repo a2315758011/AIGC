@@ -87,8 +87,8 @@
     {
       "package_path": "README.md",
       "source_path": "skills/storyboard-director-cn/README.md",
-      "git_blob_sha": "a830676298dd473416189c47500ebfe2e0880f8c",
-      "characters": 2117
+      "git_blob_sha": "218e8e1afce92d22508bb9ad981a86875135d1e3",
+      "characters": 2111
     },
     {
       "package_path": "scripts/validate-facial-performance-continuity.cjs",
