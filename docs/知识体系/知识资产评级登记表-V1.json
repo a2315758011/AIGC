@@ -930,6 +930,35 @@
       "usage": "按任务取用，不作为比例门槛",
       "reviewed": "2026-12-20",
       "status": "TEXT_AND_FIXTURES_ONLY"
+    },
+    {
+      "id": "AIGC-WEAPON-001",
+      "name": "兵器类别动作签名与交锋提示词结构",
+      "domain": "动作/兵器交锋",
+      "rating": "中",
+      "evidence_level": "E2（官方提示指南、开源 Skill 与多位创作者资料交叉支持；目标模型实测未运行）",
+      "claim": "按兵器长度、重心、柔性、持有数量和发射方式选择可见动作签名，并通过接触—受力—反应—新状态链编译兵器交锋视频提示词。",
+      "basis": "2026-12-20 专项研究对开源 Fight Prompt Director、Fight Scene Director、官方 HappyWan 提示指南及 Flick/FredTalk/YouTube 创作者方法进行交叉整理；本仓库新增权威规则源、Skill 入口和规则级回归样例。",
+      "verified_scope": "公开来源与许可证边界审计；规则源和离线快照建立；12 类兵器与 6 类技能联动回归覆盖已定义；结构化静态合同测试已编写。",
+      "not_verified_scope": "目标模型的真实生成质量、跨模型/画幅稳定性、真实视频逐帧接触与物理质量、独立盲评和实际安装客户端效果。",
+      "sources": [
+        "docs/Deepresearch/2026-12-20_兵器交锋提示词专项研究.md",
+        "docs/打斗与兵器交锋提示词规范-V1.md",
+        "skills/fight-impact-vfx-cn/SOURCE_LOCK.json",
+        "skills/fight-impact-vfx-cn/tests/打击感回归样例.md"
+      ],
+      "usage": "用于虚构漫剧/动画的兵器攻防动作设计、提示词编译和跨镜检查；SOURCE_LOCK 评审通过前保持候选规则，不得将规则级静态通过表述为目标模型实测。",
+      "external_sources": [
+        "https://github.com/irenerachel/fight-prompt-director",
+        "https://github.com/ZzzAloong/fight-scene-director",
+        "https://github.com/yujianvip/H3-YJfight",
+        "https://www.alibabacloud.com/help/zh/model-studio/happywan-video-generation-prompt-guide",
+        "https://flick.art/zh/blog/how-to-choreograph-a-fight-scene-with-ai",
+        "https://www.fred-fu.com/videos/ai-fight-fenjue-prompts",
+        "https://www.youtube.com/watch?v=xdbBcrZy8jI",
+        "https://www.youtube.com/watch?v=6rkoiA8vRSA"
+      ],
+      "status": "AUTHORED_PENDING_REVIEW_NO_RUNTIME"
     }
   ],
   "audit_snapshot": {
