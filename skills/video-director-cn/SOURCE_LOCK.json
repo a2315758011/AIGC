@@ -93,7 +93,7 @@
   "cross_skill_dependencies": [
     {
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "55573512271cc4e7e33438f3ec2cb7ef48f999dd"
+      "git_blob_sha": "7ab182a66185ddf820a2a9e4056542c1c24b6e7d"
     },
     {
       "path": "skills/storyboard-director-cn/references/分镜SCG数据契约-V1.md",
