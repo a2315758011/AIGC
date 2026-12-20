@@ -167,6 +167,78 @@
       "url": "https://github.com/jianghuancn/codex-video-skills",
       "use": "故事板注释字段、按任务选择预演板/制作板/身份板/animatic、分镜注释与最终画面分离",
       "license_status": "本次仅研究公开内容，未复制第三方正文"
+    },
+    {
+      "repository": "nolanx-ai/nolanx.ai",
+      "url": "https://github.com/nolanx-ai/nolanx.ai/blob/main/skills/storyboard-shot-design/SKILL.md",
+      "use": "逐镜目的、覆盖、情绪功能、摄影机逻辑与连续性链接",
+      "license_status": "仅研究公开 Skill；未复制第三方正文，具体仓库许可未在本轮核实"
+    },
+    {
+      "repository": "jasonmarkppp/realshot-director",
+      "url": "https://github.com/jasonmarkppp/realshot-director",
+      "use": "AI视频提示词分层、画幅/时长输入与镜头执行字段",
+      "license_status": "仅研究公开内容；未复制代码或正文"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills/blob/main/skills/scenario-seedance-storyboard/SKILL.md",
+      "use": "动作状态/姿态链、首尾状态交接、先固定相机测试动作再测试运镜",
+      "license_status": "MIT；仅提炼方法，未复制文件"
+    },
+    {
+      "repository": "bytedance/agentkit-samples",
+      "url": "https://github.com/bytedance/agentkit-samples/blob/main/skills/byted-sol-seedance-prompt/SKILL.md",
+      "use": "Seedance时间戳分镜、固定参数与时间线分离、镜头提示词字段",
+      "license_status": "仅参考公开 Skill；未复制正文或代码"
+    },
+    {
+      "repository": "Volcengine Seedance 2.0 official prompt guide",
+      "url": "https://docs.volcengine.com/docs/ark/seedance-2-0-prompt-guide?lang=en",
+      "use": "官方运镜写法：镜头动作+方向/速度+主体；每镜尽量一种运镜，复杂运动按叙事拆镜",
+      "license_status": "官方文档引用；未复制文档正文"
+    },
+    {
+      "repository": "WaytoAGI AI video camera movement guide",
+      "url": "https://www.waytoagi.com/kb/columns/ai-skill",
+      "use": "镜头运动动机、推拉功能、起点/终点与镜间动势连续",
+      "license_status": "公开创作者文章；未复制全文"
+    },
+    {
+      "repository": "Bilibili BV1cqps6eEoZ AI director thinking tutorial",
+      "url": "https://www.bilibili.com/video/BV1cqps6eEoZ",
+      "use": "AI导演思维课程目录：分镜、镜头角度、运镜、构图、镜头语言和调度",
+      "license_status": "创作者视频；仅记录公开课程目录，不复制视频内容"
+    },
+    {
+      "repository": "Bilibili BV1gk396eEvk AI short drama tutorial",
+      "url": "https://www.bilibili.com/video/BV1gk396eEvk",
+      "use": "AI短剧全流程课程目录中的运镜篇、六种镜头用法和首尾帧",
+      "license_status": "创作者视频；仅记录公开课程目录，不复制视频内容"
+    },
+    {
+      "repository": "Bilibili BV1aWN76EEBy LibTV workflow tutorial",
+      "url": "https://www.bilibili.com/video/BV1aWN76EEBy",
+      "use": "分镜脚本、场景多角度、运镜/动作/表情提示词与剪辑流程",
+      "license_status": "创作者视频；仅记录公开课程目录，不复制视频内容"
+    },
+    {
+      "repository": "Reddit r/aivideomaking camera pacing discussion",
+      "url": "https://www.reddit.com/r/aivideomaking/comments/1xc5j08/cinematic_prompts_dont_make_your_ai_video/",
+      "use": "镜头节奏应随戏剧节拍变化，静止/慢推/快运动不应机械平均分配",
+      "license_status": "社区讨论；仅提炼观点并保留来源链接"
+    },
+    {
+      "repository": "Reddit r/PromptEngineering camera prompt discussion",
+      "url": "https://www.reddit.com/r/PromptEngineering/comments/1w50cht/a_practical_prompt_structure_for_more/",
+      "use": "单镜主导运动、先选画幅、短样片迭代与单变量修复的社区经验",
+      "license_status": "社区讨论；仅提炼观点并保留来源链接"
+    },
+    {
+      "repository": "Reddit r/reAPIOfficial motion state discussion",
+      "url": "https://www.reddit.com/r/reAPIOfficial/comments/1w1h4xx/ai_video_models_keep_improvising_motion_give_them/",
+      "use": "将动作拆成可见状态并先固定相机验证动作，再单独引入摄影机运动",
+      "license_status": "社区讨论；仅提炼观点并保留来源链接"
     }
   ],
   "files": [
@@ -200,10 +272,10 @@
       "skill_blob_sha": "8f8bb9216810755589c544069bfad71192f9298f",
       "readme_blob_sha": "876dcfb2b6aa3978354327a6be431bf76280be91"
     },
-    "limits": "静态校验只证明结构规则；第二轮文档是仓库/README/许可研究，尚未本地安装或运行第三方模型和预演工具。 新增画幅/运镜 8 个文本回归样例尚未在本地校验器或目标模型上执行。",
+    "limits": "静态校验只证明结构规则；第二轮文档是仓库/README/许可研究，尚未本地安装或运行第三方模型和预演工具。 新增画幅/运镜 8 个文本回归样例尚未在本地校验器或目标模型上执行。 新增的 B站/WaytoAGI/Reddit 材料属于公开课程目录或社区经验，未逐帧复核完整视频/课程，也不作为独立效果证明。",
     "integration_note": "已与 AIGC main 现有 V1 人物站位与场景调度规则建立联读关系；本技能通过 PR #3 提交，合入后由 main 维护。",
-    "research_source_entries": 27,
-    "note": "新增画幅比例与运镜研究来源及8个静态回归样例；尚未运行本地/目标模型测试。"
+    "research_source_entries": 39,
+    "note": "画幅研究纳入官方 Seedance 提示词指南、B站创作者课程、WaytoAGI、GitHub Skills 与 Reddit 社区讨论；第三方内容仅提炼方法，未复制正文/代码。"
   },
   "related_existing_rules": [
     {
