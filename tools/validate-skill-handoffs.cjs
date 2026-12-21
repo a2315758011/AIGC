@@ -70,5 +70,17 @@ const camera='skills/camera-motion-director-cn/'
 for(const e of json(camera+'SOURCE_LOCK.json').framing_sources)expect(hash(e.path)===e.git_blob_sha,e.path)
 for(const e of json('分镜规则清单.json').supplemental_references.filter(x=>x.git_blob_sha))expect(hash(e.path)===e.git_blob_sha,e.path)
 contains('学员分镜双规则完整版.md',[read(camera+'references/画幅与运镜.md'),read('docs/技能释放与法术VFX提示词规范-V1.md')])
+// 背景反推入口与交接合同。语义案例需按资产指令独立推演，实图另验。
+contains('AGENTS.md',['资产指令 §03.1','仅做分镜'])
+const assets=read('AIGC人物资产指令')
+const start=assets.indexOf('### 03.1｜')
+const end=assets.indexOf('## 04｜')
+expect(start>assets.indexOf('## 03｜') && end>start,'背景反推须在资产规格前')
+for(const term of ['时间线','反例','明确事实','高可信推断','美术补全','待确认设定','例外 ID','实际生效','受影响项']){
+  expect(assets.slice(start,end).includes(term),'背景反推缺 '+term)
+}
+contains('AIGC人物资产指令',['背景验收','无图不判通过'])
+contains('docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md',['§03.1','例外 ID'])
+contains('skills/storyboard-director-cn/SKILL.md',['references/AIGC人物资产指令.md','背景编号','例外 ID'])
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

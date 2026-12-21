@@ -69,7 +69,7 @@
     {
       "package_path": "SKILL.md",
       "source_path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "6afc3bae3da3e07edf0f792e6e3a128f2a4d4695",
+      "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade",
       "characters": 4043
     },
     {
@@ -111,8 +111,8 @@
     {
       "source_path": "AIGC人物资产指令",
       "package_path": "references/AIGC人物资产指令.md",
-      "git_blob_sha": "190295f220916aa297cfd13d4624e3502ef42d59",
-      "characters": 12317
+      "git_blob_sha": "3127e3987169a4812dfe07c7897dabfe6f8b7f0f",
+      "characters": 13923
     },
     {
       "package_path": "references/表演指导.md",

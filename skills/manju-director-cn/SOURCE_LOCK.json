@@ -10,8 +10,8 @@
     {
       "package_path": "references/AIGC人物资产指令.md",
       "source_path": "AIGC人物资产指令",
-      "git_blob_sha": "190295f220916aa297cfd13d4624e3502ef42d59",
-      "characters": 12317
+      "git_blob_sha": "3127e3987169a4812dfe07c7897dabfe6f8b7f0f",
+      "characters": 13923
     },
     {
       "package_path": "references/剧本转分镜指令.md",
@@ -28,8 +28,8 @@
     {
       "package_path": "references/漫剧资产与分镜生产SOP-空间先行-V1.md",
       "source_path": "docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md",
-      "git_blob_sha": "5bce2f22f55980355950cd5556a3aecafd3c6d46",
-      "characters": 3510
+      "git_blob_sha": "7179b02d425d955ebf2b4eb8277d9b978465f603",
+      "characters": 3618
     },
     {
       "package_path": "references/表演指导.md",
