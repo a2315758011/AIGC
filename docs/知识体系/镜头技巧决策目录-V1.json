@@ -1,0 +1,541 @@
+{
+  "version": "1.0",
+  "dimensions": [
+    "emotion",
+    "lighting",
+    "camera",
+    "performance",
+    "vfx",
+    "sound"
+  ],
+  "features": {
+    "dialogue": {
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "require": [
+        "performance",
+        "sound"
+      ],
+      "one_of": [
+        "dialogue_reaction",
+        "listener_hold"
+      ]
+    },
+    "emotion_change": {
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md"
+      ],
+      "require": [
+        "emotion",
+        "performance"
+      ]
+    },
+    "light_change": {
+      "routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "require": [
+        "lighting"
+      ],
+      "one_of": [
+        "motivated_light_change"
+      ]
+    },
+    "ordinary_motion": {
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md"
+      ],
+      "require": [
+        "performance"
+      ]
+    },
+    "combat": {
+      "routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md"
+      ],
+      "require": [
+        "performance"
+      ]
+    },
+    "magic": {
+      "routes": [
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ],
+      "require": [
+        "vfx"
+      ],
+      "one_of": [
+        "magic_release"
+      ]
+    },
+    "camera_motion": {
+      "routes": [
+        "skills/camera-motion-director-cn/SKILL.md"
+      ],
+      "require": [
+        "camera"
+      ],
+      "one_of": [
+        "motivated_motion",
+        "bullet_time"
+      ]
+    },
+    "timing_effect": {
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "require": [],
+      "one_of": [
+        "slow_or_ramp",
+        "bullet_time",
+        "hit_stop",
+        "frame_hold"
+      ]
+    },
+    "layered_vfx": {
+      "routes": [
+        "skills/system-ui-vfx-cn/SKILL.md"
+      ],
+      "require": [
+        "vfx"
+      ],
+      "one_of": [
+        "layered_effect"
+      ]
+    },
+    "sound_event": {
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "require": [
+        "sound"
+      ]
+    }
+  },
+  "methods": [
+    {
+      "id": "emotion_read",
+      "dimension": "emotion",
+      "requires": [],
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "light_focus",
+      "dimension": "lighting",
+      "requires": [],
+      "routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "motivated_light_change",
+      "dimension": "lighting",
+      "requires": [
+        "light_change"
+      ],
+      "routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "fixed_composition",
+      "dimension": "camera",
+      "requires": [],
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "reaction_framing",
+      "dimension": "camera",
+      "requires": [],
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md",
+        "skills/actor-performance-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "motivated_motion",
+      "dimension": "camera",
+      "requires": [
+        "camera_motion"
+      ],
+      "routes": [
+        "skills/camera-motion-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "slow_or_ramp",
+      "dimension": "camera",
+      "requires": [
+        "timing_effect"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "capabilities": [
+        "timeline_control"
+      ]
+    },
+    {
+      "id": "bullet_time",
+      "dimension": "camera",
+      "requires": [
+        "timing_effect",
+        "camera_motion"
+      ],
+      "routes": [
+        "skills/camera-motion-director-cn/SKILL.md",
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md",
+        "docs/知识体系/镜头导演专项决策-V1.md",
+        "skills/camera-motion-director-cn/references/可控视频生成技术路线.md"
+      ],
+      "capabilities": [
+        "timeline_control",
+        "new_view_evidence"
+      ]
+    },
+    {
+      "id": "dialogue_reaction",
+      "dimension": "performance",
+      "requires": [
+        "dialogue"
+      ],
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "visible_choice",
+      "dimension": "performance",
+      "requires": [],
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "skills/storyboard-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "action_result",
+      "dimension": "performance",
+      "requires": [],
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "magic_release",
+      "dimension": "vfx",
+      "requires": [
+        "magic"
+      ],
+      "routes": [
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "impact_frame",
+      "dimension": "vfx",
+      "requires": [
+        "emphasis"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    },
+    {
+      "id": "hit_feedback",
+      "dimension": "vfx",
+      "requires": [
+        "combat"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md"
+      ],
+      "outcomes": [
+        "hit"
+      ]
+    },
+    {
+      "id": "block_feedback",
+      "dimension": "vfx",
+      "requires": [
+        "combat"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md"
+      ],
+      "outcomes": [
+        "blocked",
+        "deflected"
+      ]
+    },
+    {
+      "id": "directional_speed",
+      "dimension": "vfx",
+      "requires": [
+        "ordinary_motion"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    },
+    {
+      "id": "hit_stop",
+      "dimension": "vfx",
+      "requires": [
+        "timing_effect",
+        "emphasis"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ],
+      "capabilities": [
+        "timeline_control"
+      ]
+    },
+    {
+      "id": "layered_effect",
+      "dimension": "vfx",
+      "requires": [
+        "layered_vfx"
+      ],
+      "routes": [
+        "skills/system-ui-vfx-cn/SKILL.md"
+      ],
+      "capabilities": [
+        "composite_control"
+      ]
+    },
+    {
+      "id": "dialogue_sound",
+      "dimension": "sound",
+      "requires": [
+        "dialogue"
+      ],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "source_sound",
+      "dimension": "sound",
+      "requires": [
+        "sound_event"
+      ],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "contact_sound",
+      "dimension": "sound",
+      "requires": [
+        "combat",
+        "sound_event"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "outcomes": [
+        "hit",
+        "blocked",
+        "deflected"
+      ]
+    },
+    {
+      "id": "room_tone",
+      "dimension": "sound",
+      "requires": [],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "intentional_silence",
+      "dimension": "sound",
+      "requires": [],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "listener_hold",
+      "dimension": "performance",
+      "requires": [
+        "dialogue"
+      ],
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "restrained_expression",
+      "dimension": "performance",
+      "requires": [
+        "emotion_change"
+      ],
+      "routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "two_shot_context",
+      "dimension": "camera",
+      "requires": [],
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "detail_insert",
+      "dimension": "camera",
+      "requires": [],
+      "routes": [
+        "skills/storyboard-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "focus_transfer",
+      "dimension": "camera",
+      "requires": [
+        "focus_planes"
+      ],
+      "routes": [
+        "skills/camera-motion-director-cn/SKILL.md"
+      ]
+    },
+    {
+      "id": "subject_separation",
+      "dimension": "lighting",
+      "requires": [
+        "known_light_source"
+      ],
+      "routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "silhouette",
+      "dimension": "lighting",
+      "requires": [
+        "known_light_source"
+      ],
+      "routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "forbids": [
+        "face_read"
+      ]
+    },
+    {
+      "id": "motion_blur",
+      "dimension": "vfx",
+      "requires": [
+        "motion_visible"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    },
+    {
+      "id": "smear",
+      "dimension": "vfx",
+      "requires": [
+        "motion_visible",
+        "stylized_animation"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    },
+    {
+      "id": "speed_lines",
+      "dimension": "vfx",
+      "requires": [
+        "motion_visible",
+        "stylized_animation"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    },
+    {
+      "id": "frame_hold",
+      "dimension": "camera",
+      "requires": [
+        "timing_effect"
+      ],
+      "routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "capabilities": [
+        "timeline_control"
+      ]
+    },
+    {
+      "id": "audio_bridge",
+      "dimension": "sound",
+      "requires": [
+        "sound_bridge"
+      ],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    },
+    {
+      "id": "music_bed",
+      "dimension": "sound",
+      "requires": [
+        "music_approved"
+      ],
+      "routes": [
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ]
+    }
+  ],
+  "declared_tags": [
+    "emphasis",
+    "face_read",
+    "stylized_animation",
+    "motion_visible",
+    "known_light_source",
+    "music_approved",
+    "sound_bridge",
+    "focus_planes"
+  ],
+  "declared_outcomes": [
+    "none",
+    "hit",
+    "blocked",
+    "deflected",
+    "miss",
+    "environment",
+    "unknown"
+  ],
+  "scopes": [
+    "script",
+    "assets",
+    "storyboard",
+    "storyboard_image",
+    "video",
+    "review"
+  ],
+  "notes": "features 由 AI 从批准剧本与可见证据提取，不由程序识别；methods 为初始非穷举技巧标签。choose 时允许 custom 方法，必须记录实际专业来源和人工复核状态。具体技巧和安全边界以专业规范为准。"
+}

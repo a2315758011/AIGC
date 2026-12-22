@@ -110,7 +110,7 @@
       "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade",
       "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json",
       "source_lock_version": "1.3.11",
-      "source_lock_git_blob_sha": "4beeb744dc6e3fa83be313aab32f5e6277f87133",
+      "source_lock_git_blob_sha": "b9f49c88c41bd74a9f62577c7fa932a49387319b",
       "authority": "正式分镜、人物站位/朝向/视线、根节点走位、路径时间、事件时长、跨镜面部表演与生成段落连续性"
     },
     {

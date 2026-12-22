@@ -82,5 +82,12 @@ for(const term of ['时间线','反例','明确事实','高可信推断','美术
 contains('AIGC人物资产指令',['背景验收','无图不判通过'])
 contains('docs/知识体系/漫剧资产与分镜生产SOP-空间先行-V1.md',['§03.1','例外 ID'])
 contains('skills/storyboard-director-cn/SKILL.md',['references/AIGC人物资产指令.md','背景编号','例外 ID'])
+// 已声明的镜头设计路由：检查入口、目录、实际可读规则与正反例。
+const catalog=json('docs/知识体系/镜头技巧决策目录-V1.json')
+const gate=require('./shot-design-gate.cjs')
+contains('AGENTS.md',['镜头导演专项决策-V1.md','tools/shot-design-gate.cjs'])
+contains('docs/知识体系/分镜后镜头设计与制作依赖-V1.md',['镜头技巧决策目录-V1.json','tools/shot-design-gate.cjs'])
+for(const p of new Set([...Object.values(catalog.features).flatMap(f=>f.routes),...catalog.methods.flatMap(m=>m.routes)]))expect(fs.existsSync(path.join(root,p)),'decision dependency '+p)
+for(const result of gate.runFixtures(json('tools/tests/shot-design-gate-fixtures.json'),catalog))expect(result.pass,'shot decision fixture '+result.id+' '+result.actual)
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

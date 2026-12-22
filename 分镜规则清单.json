@@ -77,6 +77,14 @@
       "tests": "skills/storyboard-director-cn/tests/面部表演连续性回归样例-V1.json",
       "schema": "skills/storyboard-director-cn/references/分镜SCG数据契约-V1.md",
       "limits": "校验模型时长上限证据结构、生成段落镜头归属/时码、逐镜面部状态、跨镜/跨段继承和剧情事件触发；不解析普通中文稿、不判断表演语义、不验证真实视频"
+    },
+    {
+      "path": "tools/shot-design-gate.cjs",
+      "version": "V1",
+      "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
+      "tests": "tools/tests/shot-design-gate-fixtures.json",
+      "schema": "docs/知识体系/镜头导演专项决策-V1.md",
+      "limits": "仅对已声明的语义索引、技术依赖和选择条件进行检查；不判断真实画面质量或自动解析剧本。该工具为在线仓库能力，既有离线包未自动升级。"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -99,6 +107,21 @@
       "path": "docs/技能释放与法术VFX提示词规范-V1.md",
       "required_when": "技能释放、法术、元素特效",
       "git_blob_sha": "53cd22ef29e0ea97c875300fa31137d4cb404c27"
+    },
+    {
+      "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
+      "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
+      "git_blob_sha": "bf4da3af670cc362fc732acff71d0845fa8398d4"
+    },
+    {
+      "path": "docs/知识体系/镜头导演专项决策-V1.md",
+      "required_when": "文戏、逐镜光影、声音或复杂镜头技巧比选",
+      "git_blob_sha": "f5c103ca36ffaf3a90fefcc5af48feb76ecbc7a9"
+    },
+    {
+      "path": "docs/知识体系/镜头技巧决策目录-V1.json",
+      "required_when": "复杂镜头、跨专业或结构化决策路由时",
+      "git_blob_sha": "de57d239233541829852a08a2e7aedf4ca649675"
     }
   ]
 }

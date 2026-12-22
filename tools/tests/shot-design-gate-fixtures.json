@@ -1,0 +1,2234 @@
+[
+  {
+    "id": "quiet_dialogue_no_fight",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "docs/知识体系/镜头导演专项决策-V1.md"
+      ],
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md",
+        "skills/camera-motion-director-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "reject_missing_dialogue_sound",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "na",
+              "reason": "忽略对白"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_REQUIRED_DESIGN"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_dialogue_magic_without_event",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_PREREQ"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "ordinary_running_not_combat",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "run",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#run",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "赶时间跑向房间，无对抗",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [],
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "non_combat_magic",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "sp",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#sp",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "虚构光点照亮墙上的图案，没有人物受击",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "magic"
+          ],
+          "outcome": "environment",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ],
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "fictional_miss_no_hit",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "miss",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#miss",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "magic"
+          ],
+          "outcome": "miss",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_hit_feedback_for_miss",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "miss",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#miss",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "magic"
+          ],
+          "outcome": "miss",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "hit_feedback",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_BRANCH"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_hit_sound_for_miss",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "miss",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#miss",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "magic",
+            "sound_event"
+          ],
+          "outcome": "miss",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "contact_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_BRANCH"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "impact_frame_on_explicit_emphasis",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "hit",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#hit",
+          "viewer_goal": "读懂虚构比试中角色的能力已被确认",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "emphasis"
+          ],
+          "outcome": "hit",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "hit_feedback",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "impact_frame",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_impact_frame_no_emphasis",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "hit",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#hit",
+          "viewer_goal": "读懂虚构比试中角色的能力已被确认",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat"
+          ],
+          "outcome": "hit",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "hit_feedback",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "impact_frame",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_PREREQ"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "verified_hit_stop",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "hit",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#hit",
+          "viewer_goal": "读懂虚构比试中角色的能力已被确认",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "emphasis",
+            "timing_effect"
+          ],
+          "outcome": "hit",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "hit_feedback",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "hit_stop",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          },
+          "capabilities": {
+            "timeline_control": {
+              "status": "verified",
+              "reference": "fixture://time-control-proof"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "hit_stop_without_timing_control",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "hit",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#hit",
+          "viewer_goal": "读懂虚构比试中角色的能力已被确认",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "emphasis",
+            "timing_effect"
+          ],
+          "outcome": "hit",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "hit_feedback",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "hit_stop",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "REVIEW",
+      "codes": [
+        "D_CAPABILITY"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "bullet_time_nonfight_verified_contract",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "cup",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#cup",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "悬空杯子的一刻与变化观察方向",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion",
+            "timing_effect",
+            "camera_motion"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "bullet_time",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          },
+          "capabilities": {
+            "timeline_control": {
+              "status": "verified",
+              "reference": "fixture://time"
+            },
+            "new_view_evidence": {
+              "status": "verified",
+              "reference": "fixture://multi-view"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/camera-motion-director-cn/SKILL.md"
+      ],
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "bullet_time_missing_new_view",
+    "plan": {
+      "scope": "video",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "cup",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#cup",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "悬空杯子的一刻与变化观察方向",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion",
+            "timing_effect",
+            "camera_motion"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "bullet_time",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          },
+          "capabilities": {
+            "timeline_control": {
+              "status": "verified",
+              "reference": "fixture://time"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "REVIEW",
+      "codes": [
+        "D_CAPABILITY"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_declared_dynamic_camera_with_fixed_technique",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "cup",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#cup",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "悬空杯子的一刻与变化观察方向",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion",
+            "timing_effect",
+            "camera_motion"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "fixed_composition",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          },
+          "capabilities": {
+            "timeline_control": {
+              "status": "verified",
+              "reference": "fixture://time"
+            },
+            "new_view_evidence": {
+              "status": "verified",
+              "reference": "fixture://multi-view"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_REQUIRED_METHOD"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "motivated_light_and_magic",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "light",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#light",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "magic",
+            "light_change"
+          ],
+          "outcome": "environment",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "motivated_light_change",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "codes": [],
+      "has_routes": [
+        "skills/scene-realism-director-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md"
+      ],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_unhandled_light_change",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "light",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#light",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "magic",
+            "light_change"
+          ],
+          "outcome": "environment",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "na",
+              "reason": "不处理光"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "magic_release",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_REQUIRED_DESIGN",
+        "D_REQUIRED_METHOD"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_missing_dimension",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_DESIGN"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_uncovered_shot",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01",
+        "S02"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_UNCOVERED_SHOT"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "reject_dangling_shot",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S99"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_SHOT_REFERENCE"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "script_only_no_more_routing",
+    "plan": {
+      "scope": "script"
+    },
+    "expect": {
+      "status": "NOT_APPLICABLE",
+      "codes": [],
+      "has_routes": [],
+      "no_routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md",
+        "skills/camera-motion-director-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "asset_only_no_more_routing",
+    "plan": {
+      "scope": "assets"
+    },
+    "expect": {
+      "status": "NOT_APPLICABLE",
+      "codes": [],
+      "has_routes": [],
+      "no_routes": [
+        "skills/actor-performance-cn/SKILL.md",
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/skill-release-vfx-cn/SKILL.md",
+        "skills/camera-motion-director-cn/SKILL.md"
+      ]
+    }
+  },
+  {
+    "id": "custom_not_auto_approved",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "custom:new",
+                  "reason": "新方式",
+                  "source": "candidate",
+                  "routes": [
+                    "skills/actor-performance-cn/SKILL.md"
+                  ],
+                  "covers": [
+                    "dialogue"
+                  ],
+                  "review_ref": "fixture://independent-review"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "REVIEW",
+      "codes": [
+        "D_CUSTOM_REVIEW"
+      ],
+      "has_routes": [],
+      "no_routes": []
+    }
+  },
+  {
+    "id": "route_dialogue_candidates",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none"
+        }
+      ]
+    },
+    "expect": {
+      "status": "ROUTE_CANDIDATES",
+      "has_candidates": [
+        "dialogue_reaction"
+      ],
+      "no_candidates": [
+        "magic_release",
+        "hit_feedback",
+        "bullet_time"
+      ]
+    },
+    "mode": "route"
+  },
+  {
+    "id": "route_miss_candidates",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "miss",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#miss",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "combat",
+          "features": [
+            "combat",
+            "magic"
+          ],
+          "outcome": "miss"
+        }
+      ]
+    },
+    "expect": {
+      "status": "ROUTE_CANDIDATES",
+      "has_candidates": [
+        "magic_release"
+      ],
+      "no_candidates": [
+        "hit_feedback",
+        "contact_sound"
+      ]
+    },
+    "mode": "route"
+  },
+  {
+    "id": "route_noncombat_time",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "cup",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#cup",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "悬空杯子的一刻与变化观察方向",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion",
+            "timing_effect",
+            "camera_motion"
+          ],
+          "outcome": "none",
+          "capabilities": {
+            "timeline_control": {
+              "status": "verified",
+              "reference": "fixture://time"
+            },
+            "new_view_evidence": {
+              "status": "verified",
+              "reference": "fixture://multi-view"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "ROUTE_CANDIDATES",
+      "has_candidates": [
+        "bullet_time"
+      ],
+      "no_candidates": [
+        "hit_feedback"
+      ]
+    },
+    "mode": "route"
+  },
+  {
+    "id": "same_fictional_event_recognition_not_spectacle",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "hit",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#hit",
+          "viewer_goal": "在同一次已发生的对抗结果后，观众读出角色认出对方的犹豫",
+          "observable_evidence": "以虚构案例原文行动和反应核对",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "保持原有动作结果，将表现重心改为人物选择，不加冲击图形",
+          "type": "mixed",
+          "features": [
+            "combat",
+            "emphasis",
+            "emotion_change"
+          ],
+          "outcome": "hit",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "读出认知变化",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "以可见反应承载"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "choose",
+              "reason": "给观众读懂反应的构图",
+              "methods": [
+                {
+                  "id": "reaction_framing",
+                  "reason": "反应是主观看任务"
+                }
+              ]
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "visible_choice",
+                  "reason": "已有选择后的可见结果"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "na",
+              "reason": "结果可由角色动作清楚交代，不需要额外特效"
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "CONTRACT_OK",
+      "has_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md",
+        "skills/actor-performance-cn/SKILL.md"
+      ],
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/references/动作节奏与剪辑打点.md"
+      ]
+    }
+  },
+  {
+    "id": "route_reject_misclassified_combat",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change",
+            "combat"
+          ],
+          "outcome": "none"
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "no_routes": [
+        "skills/fight-impact-vfx-cn/SKILL.md"
+      ]
+    },
+    "mode": "route"
+  },
+  {
+    "id": "reject_silhouette_hiding_required_face",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change",
+            "face_read",
+            "known_light_source"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "choose",
+              "reason": "以剪影表达",
+              "methods": [
+                {
+                  "id": "silhouette",
+                  "reason": "测试是否挡住明确要求的脸部证据"
+                }
+              ]
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_CONFLICT"
+      ]
+    }
+  },
+  {
+    "id": "reject_animation_lines_for_unconfirmed_style",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "run",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#run",
+          "viewer_goal": "读懂该节拍的结果",
+          "observable_evidence": "赶时间跑向房间，无对抗",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "functional",
+          "features": [
+            "ordinary_motion",
+            "motion_visible"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "action_result",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "choose",
+              "reason": "增强速度",
+              "methods": [
+                {
+                  "id": "speed_lines",
+                  "reason": "未证画风"
+                }
+              ]
+            },
+            "sound": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_PREREQ"
+      ]
+    }
+  },
+  {
+    "id": "reject_music_without_approval",
+    "plan": {
+      "scope": "storyboard",
+      "scope_ref": "fixture-only",
+      "script_version": "fixture-v1",
+      "shot_ids": [
+        "S01"
+      ],
+      "beats": [
+        {
+          "id": "quiet",
+          "shot_ids": [
+            "S01"
+          ],
+          "source_ref": "fixture://episode/scene#quiet",
+          "viewer_goal": "读出人物克制的拒绝",
+          "observable_evidence": "「我不用你等。」听者把原来要递出的信收回",
+          "plain_alternative": "固定构图保留必要行动与结果",
+          "selection_reason": "不增添无关技巧",
+          "type": "dialogue",
+          "features": [
+            "dialogue",
+            "emotion_change"
+          ],
+          "outcome": "none",
+          "designs": {
+            "emotion": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "emotion_read",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "lighting": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "camera": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "performance": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_reaction",
+                  "reason": "用于当前目的而非模板装饰"
+                }
+              ]
+            },
+            "vfx": {
+              "state": "keep",
+              "reason": "维持已确认场景/人物/声音，无独立变化"
+            },
+            "sound": {
+              "state": "choose",
+              "reason": "服务此段可见或可听证据",
+              "methods": [
+                {
+                  "id": "dialogue_sound",
+                  "reason": "用于当前目的而非模板装饰"
+                },
+                {
+                  "id": "music_bed",
+                  "reason": "额外配乐"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "status": "BLOCKED",
+      "codes": [
+        "D_PREREQ"
+      ]
+    }
+  }
+]
