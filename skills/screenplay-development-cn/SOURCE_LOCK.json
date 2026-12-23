@@ -1,6 +1,6 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "date": "2026-12-23",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -59,6 +59,12 @@
       "package_path": "references/文体规格与叙事驱动依赖-V1.md",
       "git_blob_sha": "2bc1f1e7d32a8cdd4ce80085646d8acb2f145132",
       "characters": 9094
+    },
+    {
+      "source_path": "docs/剧本研发/文武戏场次决策-V1.md",
+      "package_path": "references/文武戏场次决策-V1.md",
+      "git_blob_sha": "d555ad733b7bf65c45c0713b178721f9f99afbfd",
+      "characters": 5915
     }
   ]
 }
