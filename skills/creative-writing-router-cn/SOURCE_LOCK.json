@@ -1,6 +1,6 @@
 {
   "package": "creative-writing-router-cn",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "date": "2026-12-23",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -21,8 +21,8 @@
     {
       "source_path": "docs/创作研发/文体规格与叙事驱动依赖-V1.md",
       "package_path": "references/文体规格与叙事驱动依赖-V1.md",
-      "git_blob_sha": "ec6b3500b5966e680c06dfea47f2f33dc4bd1de2",
-      "characters": 5955
+      "git_blob_sha": "2bc1f1e7d32a8cdd4ce80085646d8acb2f145132",
+      "characters": 9094
     }
   ]
 }

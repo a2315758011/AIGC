@@ -31,7 +31,7 @@ jobs:
           node-version: 20
       - name: Check declared profile routes and writing regressions
         run: |
-          node --test tools/tests/writing-profile-route.test.cjs docs/剧本研发/episode-review.test.mjs docs/剧本研发/story-mix.test.mjs
+          node --test tools/tests/writing-profile-route.test.cjs tools/tests/writing-review-gate.test.cjs docs/剧本研发/episode-review.test.mjs docs/剧本研发/story-mix.test.mjs
           node scripts/test-autonomous-tracks.cjs
           node tools/validate-skill-handoffs.cjs
 
