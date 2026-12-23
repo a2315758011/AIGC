@@ -116,7 +116,7 @@ function exercise(plan,change=()=>{},suffix=''){
   d.format={mode:'adaptive',medium:'动态漫',genre:'科幻悬疑',structure:'连续',
     seconds:plan.seconds,episodes:12,endingQuote:plans[0].parts.at(-1)[2],
     segments:plan.parts.map(([seconds,purpose,quote])=>({seconds,purpose,quote}))}
-  change(d.format,d)
+  change(d.format,d,r)
   r.stamp=fingerprint(body,d)
   return audit(body,d,r)
 }
@@ -241,12 +241,12 @@ test('90秒首集只问观众体验，已有场面和情绪不再追问阻碍',(
  assert.equal(focusForRequest({task:'direct'}),null)
 })
 function experience(edit=()=>{},plan=plans[0]){
- return exercise(plan,(_,d)=>{
+ return exercise(plan,(_,d,r)=>{
    d.schema='2.3';d.format.timingPolicy='approx';d.interview='quick';d.scope='first'
    d.experience={source:'想看停机后反而心里一凉',moment:'机器停下',feeling:'松气后不安',origin:'author',
      design:'derived',goal:'停机',cause:'调度转移',change:'把认知落差移到装置',work:'甲',refTurn:'Q1',
      obstacleQuote:'隔壁的机械臂却接过货箱',responseQuote:'选中整批撤销',payoffQuote:'另一个自己',hookQuote:'对方没动',openQuestion:'为何不再同步？'}
-   edit(d.experience,d)
+   edit(d.experience,d,r)
  })
 }
 test('后台检索不增加一道学员题',()=>{
@@ -287,4 +287,44 @@ test('仅明确硬限制时卡秒，不能超过与必须等于分开判断',()=
   const result=experience((e,d)=>{d.format.timingPolicy=policy;d.format.segments[1].seconds+=delta})
   assert.equal(result.status==='RECORD_OK',allowed)
  }
+})
+
+function reversal(edit=()=>{}){
+ const body='长老命弟子押人。缚索反卷。外使供出交易。长老抢纸。弟子把纸交还师兄。师兄让长老按印。'
+ const {d,r}=setup({statement:'逐徒受阻',source:'测试',known:'弟子听见供词',shown:'交还',
+   need:'押人',forward:'旧令失效'},body)
+ d.schema='2.4'
+ d.reversals=[{id:'T',trigger:'缚索反卷',parties:['外使','长老','弟子']}]
+ r.reactions=[['外使','自保','被制','外使供出交易','暴露交易'],['长老','保名额','听到揭发','长老抢纸','争夺证据'],
+   ['弟子','免背锅','听见供词','弟子把纸交还师兄','旧令失效']].map(([party,stake,known,quote,effect])=>
+     ({id:'T',party,stake,known,quote,effect,mode:'shown',agree:true}))
+ edit(d,r)
+ r.stamp=fingerprint(body,d)
+ return audit(body,d,r,{sample:true})
+}
+test('宗门三方齐全仍仅为片段',()=>assert.equal(reversal().status,'SAMPLE_ONLY'))
+for(const [code,edit] of [
+ ['MISSING',(_,r)=>r.reactions.pop()],['MISSING',(_,r)=>r.reactions.shift()],
+ ['PARTY',(_,r)=>r.reactions[1]=r.reactions[0]],['ORDER',(_,r)=>r.reactions[1].quote='长老命弟子押人'],
+ ['EVIDENCE',(_,r)=>r.reactions[0].quote='众人震惊'],['EVIDENCE',(_,r)=>r.reactions[0].agree=false],
+ ['EXCEPTION',(_,r)=>r.reactions[2].mode='deferred'],['TURN',d=>d.reversals[0].trigger='亮剑'],
+ ['REVERSALS',d=>delete d.reversals],['TURN',d=>d.reversals[0].parties.push('长老')],
+ ['MISSING',d=>d.reversals.push({id:'T2',trigger:'长老抢纸',parties:['弟子']})]
+]) test('反转拦截 '+code+' '+String(edit),()=>{
+ const a=reversal(edit);assert.equal(a.status,'BLOCKED');assert(a.errors.some(x=>x.startsWith(code)))
+})
+test('允许有证据的延迟',()=>assert.equal(reversal((d,r)=>Object.assign(r.reactions[1],
+ {mode:'deferred',reason:'先抢纸保住证据，尚未答复',resume:'被要求按印时回应'})).status,'SAMPLE_ONLY'))
+test('2.4 普通场景保留原体验审核',()=>{
+ const change=(_,d)=>Object.assign(d,{schema:'2.4',reversals:[],noReversalReason:'独处无对手'})
+ assert(experience(change).errors.includes('REACTIONS'))
+ assert(experience((e,d)=>{change(e,d);delete d.experience}).errors.includes('EXPERIENCE'))
+})
+test('2.4 无群体事件的新卡可通过，空理由不得跳过',()=>{
+ const run=reason=>experience((e,d,r)=>{
+   Object.assign(d,{schema:'2.4',reversals:[],noReversalReason:reason})
+   r.reactions=[]
+ })
+ assert.equal(run('本人独处且不知对方能否看见').status,'RECORD_OK')
+ assert(run('').errors.includes('REVERSALS'))
 })
