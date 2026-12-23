@@ -104,13 +104,13 @@
     },
     {
       "package": "storyboard-director-cn",
-      "version": "1.3.12",
-      "source_version": "V2.10.11",
+      "version": "1.3.11",
+      "source_version": "V2.10.10",
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "a7f985a142868b99b6c1cce8bd590f17936d081d",
+      "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade",
       "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json",
-      "source_lock_version": "1.3.12",
-      "source_lock_git_blob_sha": "38155d30f457ec11c1fc280c667cbff215409abd",
+      "source_lock_version": "1.3.11",
+      "source_lock_git_blob_sha": "b9f49c88c41bd74a9f62577c7fa932a49387319b",
       "authority": "正式分镜、人物站位/朝向/视线、根节点走位、路径时间、事件时长、跨镜面部表演与生成段落连续性"
     },
     {
@@ -185,7 +185,7 @@
       "source_lock_path": "skills/live-action-safety-storyboard-cn/SOURCE_LOCK.json",
       "authority": "真人影视实拍风格锁定、GPT原生生图虚构暴力风险诊断、合规非图像化视觉转换和逐镜修复",
       "source_lock_version": "1.0.2",
-      "source_lock_git_blob_sha": "a26f62d11b7dd581683ad6a1bb699a4ebe8ee2ea"
+      "source_lock_git_blob_sha": "bf5248eeacdc7fb471ab9cf28e08d0f19abb382e"
     },
     {
       "package": "storyboard-facial-performance-preflight",
@@ -205,10 +205,10 @@
   "excluded_candidates": [
     {
       "package": "manju-director-cn",
-      "version": "1.1.7",
-      "source_version": "V2.10.11",
-      "source_lock_git_blob_sha": "42adaba6676a66a88d4f17ea0761d0543a81321f",
-      "reason": "离线快照已刷新到 main 的 V2.10.11 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
+      "version": "1.1.6",
+      "source_version": "V2.10.10",
+      "source_lock_git_blob_sha": "d5de33b231d07c19cf2a5b0f458b9f4f89192c2f",
+      "reason": "离线快照已刷新到 main 的 V2.10.10 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
     }
   ],
   "verification": {
@@ -340,7 +340,7 @@
     "storyboard-director-cn/tests/面部表演连续性回归样例-V1.json": "15c55246188cd8a9c612587dda1473b717be1480",
     "storyboard-director-cn/references/分镜SCG数据契约-V1.md": "9b0408693743133b780241177409a95acc1ff0d4"
   },
-  "storyboard_skill_version": "1.3.12",
+  "storyboard_skill_version": "1.3.11",
   "director_previs_version": "1.4.6",
   "storyboard_scg_contract_version": "1.1.0",
   "storyboard_facial_preflight_version": "V1.1",
