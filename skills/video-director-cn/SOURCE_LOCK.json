@@ -84,7 +84,7 @@
   },
   "routing": {
     "path": "AGENTS.md",
-    "git_blob_sha": "34a74c0390547f649efb86a529d7f912306b1e69"
+    "git_blob_sha": "14b6b45be0822694651c9fa0dc4fb124cff15a72"
   },
   "update_protocol": {
     "path": "skills/SKILL_UPDATE_PROTOCOL.md",
@@ -93,7 +93,7 @@
   "cross_skill_dependencies": [
     {
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "6afc3bae3da3e07edf0f792e6e3a128f2a4d4695"
+      "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade"
     },
     {
       "path": "skills/storyboard-director-cn/references/分镜SCG数据契约-V1.md",
