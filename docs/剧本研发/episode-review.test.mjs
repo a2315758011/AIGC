@@ -333,19 +333,20 @@ test('2.4 无群体事件的新卡可通过，空理由不得跳过',()=>{
 function sceneReview(edit=()=>{}){
  const body=readFileSync(new URL('./剧本质量审查标准-V1.md',import.meta.url),'utf8')
    .split('### 对照练习')[1].split('改稿：')[1].split('复核：')[0].trim()
- const {d,r}=setup({statement:'长老当众说明守夜',source:'测试',known:'师徒知情',
+ const {d,r}=setup({statement:'长老撤回亲见离开的说法',source:'测试',known:'师徒知情',
    shown:'当众作证',need:'长老知情',forward:'关系疏远'},body)
  d.schema='2.5'
  const lines=[
- ['求证','师兄','您替我说句话','趁势把他的拇指压向认罪书','师兄猛地扣回桌沿','盼师父作证','听见承认守夜又被逼按印','误以为得救，发现信任被利用','先求证仍想保住师徒关系，不能继续放手','拒绝认罪'],
+ ['求证','师兄','待会儿大人问起来，师父说','药一放下，人就走了','您是不是把日子记岔了','盼师父作证','先承认送药又否认守夜','仍想相信只是记错','不愿立刻指控师父，给他纠正的机会','追问后看见预签担保'],
  ['揭印','外使','谁敢动巡天司','索头反扣在自己胸前','属下不知是您','保住官位','看见倒缚','认出上级，威吓失效','再发号施令会得罪上级','转而推责'],
  ['揭印','长老','还伸着手想扶外使','深深低下了头','长老的手停在半空','保住靠山','亲见上级向徒弟低头','尚未弄清身份，先不敢再扶','继续示好可能站错队','先观察'],
  ['揭印','右师弟','把师兄的右手往前送','倒缚……掌印使','把刚才帮着按人的手藏到背后','避免牵连','听见称谓','怕被记住','不敢继续帮忙','退避'],
- ['护纸','左师弟','悄悄松了两指','纸裂了一声','刚才是我按着他的','不愿伤害师兄','眼见担保将毁','亲手逼供，无法再默认自愿','退开虽保自身却放任假话','承认参与']
+ ['护纸','左师弟','悄悄松了两指','纸裂了一声','刚才是我按着他的','不愿伤害师兄','眼见担保将毁','亲手逼供，无法再默认自愿','退开虽保自身却放任假话','承认参与'],
+ ['改口','长老','药一放下，人就走了','一起送巡天司复查','没看见。','降低假证风险','听到需签名复查','口头谎话要变成第二份书证','先推说时辰不准，仍被追问是否亲见','撤回亲见，未证实守夜']
  ]
- d.reversals=[{id:'求证',trigger:'趁势把他的拇指压向认罪书',parties:['师兄']},
+ d.reversals=[{id:'求证',trigger:'药一放下，人就走了',parties:['师兄']},
   {id:'揭印',trigger:'缚索反卷',parties:['外使','长老','右师弟']},
-  {id:'护纸',trigger:'纸裂了一声',parties:['左师弟']}]
+  {id:'护纸',trigger:'纸裂了一声',parties:['左师弟']},{id:'改口',trigger:'一起送巡天司复查',parties:['长老']}]
  r.reactions=lines.map(([id,party,before,cue,quote,stake,known,reading,alternative,effect])=>
    ({id,party,before,cue,quote,stake,known,reading,alternative,effect,mode:'shown',agree:true}))
  edit(r.reactions,d)
@@ -358,9 +359,9 @@ test('2.5 宗门练习只取正文，五人各有不同刺激',()=>{
 for(const [name,change,code] of [
  ['只写行为',rows=>delete rows[1].reading,'MOTIVE'],
  ['漏掉代价较低的选择',rows=>delete rows[4].alternative,'MOTIVE'],
- ['误取稿外说明',rows=>rows[0].before='一条私下的真话','MOTIVE'],
+ ['误取稿外说明',rows=>rows[0].before='守夜由徒弟说','MOTIVE'],
  ['主角缺失',rows=>rows.shift(),'MISSING'],
- ['个人刺激晚于反应',rows=>rows[2].cue='一整夜','CUE_ORDER'],
+ ['个人刺激晚于反应',rows=>rows[2].cue='不问时辰了','CUE_ORDER'],
  ['同一引文填满三处',rows=>rows[1].before=rows[1].cue=rows[1].quote,'SAME_ANCHOR']
 ]) test('2.5 阻断'+name,()=>assert(sceneReview(change).errors.some(x=>x.startsWith(code))))
 test('2.5 无重要心理变化时不加戏',()=>{
@@ -369,4 +370,18 @@ test('2.5 无重要心理变化时不加戏',()=>{
   r.reactions=[]
  })
  assert.equal(a.status,'RECORD_OK')
+})
+
+test('长老改口必须另验，揭印时的震惊不能代替之后的让步',()=>{
+ assert(sceneReview(rows=>rows.pop()).errors.includes('MISSING:["改口","长老"]'))
+ assert(sceneReview(rows=>rows.at(-1).quote='长老的手停在半空').errors.some(e=>e.startsWith('ORDER:')))
+})
+test('宗门例不能把徒弟的陈述当成长老的自认',()=>{
+ const body=readFileSync(new URL('./剧本质量审查标准-V1.md',import.meta.url),'utf8')
+   .split('### 对照练习')[1].split('改稿：')[1].split('复核：')[0]
+ assert.match(body,/师兄：“师父，库银丢的那晚，[^”]*守到天亮/)
+ assert.doesNotMatch(body,/长老[^。\n]*：“[^”]*(?:守了为师一夜|一整夜|守到天亮)/)
+ const anchors=['替他理了理','待会儿大人问起来','确实来给我送药了','师兄松了口气','药一放下，人就走了','记岔了','这就签好了','一起送巡天司复查','时辰怕是记不准了','没看见。']
+ let pos=-1
+ for(const phrase of anchors){pos=body.indexOf(phrase,pos+1);assert(pos>=0,phrase)}
 })
