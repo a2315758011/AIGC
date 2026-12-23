@@ -64,6 +64,7 @@ jobs:
         run: |
           node tools/validate-skill-handoffs.cjs
           node tools/shot-design-gate.cjs --self-test
+          node --test tools/tests/genre-shot-gate.test.cjs
           node skills/camera-motion-director-cn/tests/framing.test.cjs
           node skills/skill-release-vfx-cn/tests/validate_skill_release_vfx.cjs
       - name: Facial performance continuity contract
@@ -73,12 +74,12 @@ jobs:
       - name: SCG regression
         run: node skills/storyboard-director-cn/scripts/分镜SCG校验器-V1.js skills/storyboard-director-cn/tests/分镜SCG回归样例-V1.json
       - name: Build and verify offline Skill ZIP
-        run: node skills/storyboard-director-cn/scripts/package-offline-skill-regression.cjs --output "${RUNNER_TEMP}/storyboard-director-cn-1.3.11.zip"
+        run: node skills/storyboard-director-cn/scripts/package-offline-skill-regression.cjs --output "${RUNNER_TEMP}/storyboard-director-cn-1.3.12.zip"
       - name: Upload verified offline Skill ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: storyboard-director-cn-v1.3.11
-          path: ${{ runner.temp }}/storyboard-director-cn-1.3.11.zip
+          name: storyboard-director-cn-v1.3.12
+          path: ${{ runner.temp }}/storyboard-director-cn-1.3.12.zip
           if-no-files-found: error
           retention-days: 30
       - name: Event-time regression

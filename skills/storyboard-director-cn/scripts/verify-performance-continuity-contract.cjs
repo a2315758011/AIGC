@@ -81,26 +81,26 @@ if (qaMarkers.every((marker) => rootQa.includes(marker))) {
 }
 
 if (lock.package !== "storyboard-director-cn" ||
-    lock.version !== "1.3.11" ||
-    lock.source_version !== "V2.10.10") {
+    lock.version !== "1.3.12" ||
+    lock.source_version !== "V2.10.11") {
   fail("SOURCE_LOCK package/version/source_version is stale");
 } else {
   pass("SOURCE_LOCK release metadata is current");
 }
 
-if (!skill.includes('version: "1.3.11"') ||
-    !skill.includes('source_version: "V2.10.10"') ||
+if (!skill.includes('version: "1.3.12"') ||
+    !skill.includes('source_version: "V2.10.11"') ||
     !skill.includes("validate-facial-performance-continuity.cjs")) {
   fail("SKILL metadata or facial preflight execution contract is stale");
 } else {
   pass("SKILL metadata and facial preflight route are current");
 }
 
-if (!readme.includes("V1.3.11") ||
+if (!readme.includes("V1.3.12") ||
     !readme.includes("validate-facial-performance-continuity.cjs")) {
   fail("offline README is stale or missing the facial preflight command");
 } else {
-  pass("offline README matches Skill 1.3.11");
+  pass("offline README matches Skill 1.3.12");
 }
 
 if (!scg.includes("## 8. V1.1 面部表演与生成段落连续性扩展") ||
@@ -132,8 +132,8 @@ if (requiredEntries.every((packagePath) => entries.has(packagePath))) {
 const indexedValidator = (ruleIndex.structured_validators || []).find((entry) =>
   entry.path === "skills/storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs"
 );
-if (ruleIndex.source_version === "V2.10.10" &&
-    ruleIndex.skill?.version === "1.3.11" &&
+if (ruleIndex.source_version === "V2.10.11" &&
+    ruleIndex.skill?.version === "1.3.12" &&
     indexedValidator?.version === "V1.1" &&
     indexedValidator?.tests === "skills/storyboard-director-cn/tests/面部表演连续性回归样例-V1.json") {
   pass("root rule index routes structured facial SCG to the V1.1 validator");

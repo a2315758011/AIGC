@@ -1,6 +1,6 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "date": "2026-12-23",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -65,6 +65,12 @@
       "package_path": "references/文武戏场次决策-V1.md",
       "git_blob_sha": "d555ad733b7bf65c45c0713b178721f9f99afbfd",
       "characters": 5915
+    },
+    {
+      "source_path": "docs/知识体系/题材识别与镜头表现契约-V1.md",
+      "package_path": "references/题材识别与镜头表现契约-V1.md",
+      "git_blob_sha": "5982e9d448fc87bf712f45cdd785b4868a096849",
+      "characters": 4368
     }
   ]
 }
