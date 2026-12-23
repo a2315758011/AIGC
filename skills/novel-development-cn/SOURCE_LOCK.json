@@ -1,7 +1,7 @@
 {
   "package": "novel-development-cn",
-  "version": "1.0.1",
-  "date": "2026-12-21",
+  "version": "1.1.0",
+  "date": "2026-12-23",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "小说创作、续写、修订与文字质量审核；参与模式由统一创作入口传入。",
@@ -9,14 +9,20 @@
     {
       "source_path": "docs/小说研发/小说创作与质量审查标准-V1.md",
       "package_path": "references/小说创作与质量审查标准-V1.md",
-      "git_blob_sha": "c2ddb1d9a9f00099c5fb7f24de2a9e0a411d9b99",
-      "characters": 4456
+      "git_blob_sha": "b5fd95c96bb919a8a2b53aac154591a11eaef88e",
+      "characters": 4568
     },
     {
       "source_path": "docs/创作多线与节奏.md",
       "package_path": "references/创作多线与节奏.md",
       "git_blob_sha": "247bfbf32c7d7d55491b0d4040029d9c8d074977",
       "characters": 9271
+    },
+    {
+      "source_path": "docs/创作研发/文体规格与叙事驱动依赖-V1.md",
+      "package_path": "references/文体规格与叙事驱动依赖-V1.md",
+      "git_blob_sha": "ec6b3500b5966e680c06dfea47f2f33dc4bd1de2",
+      "characters": 5955
     }
   ]
 }

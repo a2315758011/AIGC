@@ -1,4 +1,4 @@
-# Creative Writing Router CN V1.0.0
+# Creative Writing Router CN V1.2.0
 
 AIGC 的统一创作入口。用于所有剧本/小说写作任务，先识别两个彼此独立的维度，再路由到专业 Skill：
 
@@ -26,3 +26,5 @@ AIGC 的统一创作入口。用于所有剧本/小说写作任务，先识别�
 - Git Blob SHA、版本与日期：`SOURCE_LOCK.json`
 - 当前是首版；跨模型、离线 ZIP、实际本地 Agent 自动路由尚未做端到端验收。
 - 仓库更新不会自动更新用户已下载的本地 Skill 快照。
+
+写作前读取 references/文体规格与叙事驱动依赖-V1.md。按实际文体和规格选择叙事驱动、正文表达与去水标准，不把微短剧首集约束套给所有作品。

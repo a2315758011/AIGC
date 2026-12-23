@@ -22,6 +22,19 @@ jobs:
       - name: Run project continuity regression tests
         run: node --test tools/manju-project-kit/工具测试/项目连续性校验.test.js tools/manju-project-kit/工具测试/连续性校验V12.test.js
 
+  writing-profile-routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check declared profile routes and writing regressions
+        run: |
+          node --test tools/tests/writing-profile-route.test.cjs docs/剧本研发/episode-review.test.mjs docs/剧本研发/story-mix.test.mjs
+          node scripts/test-autonomous-tracks.cjs
+          node tools/validate-skill-handoffs.cjs
+
   screenplay-state-engine-tests:
     runs-on: ubuntu-latest
     steps:
