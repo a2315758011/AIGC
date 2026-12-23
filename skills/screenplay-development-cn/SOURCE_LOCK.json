@@ -1,6 +1,6 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "date": "2026-12-23",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -9,8 +9,8 @@
     {
       "source_path": "docs/剧本研发/剧本质量审查标准-V1.md",
       "package_path": "references/剧本质量审查标准-V1.md",
-      "git_blob_sha": "6ffb6c1d0206c2f9096467e137991edc9f53b913",
-      "characters": 5671
+      "git_blob_sha": "414b03615f510ce0b873fd92de8cc852bb4e1d98",
+      "characters": 7983
     },
     {
       "source_path": "docs/剧本研发/漫剧从创意到成片生产总流程-V1.md",

@@ -30,8 +30,8 @@ function inspect(body,dossier,report,sample) {
   const facts = list(d.facts), turns = list(d.turns), checks = list(r.checks)
   const formatResult = sample ? null : checkFormat(body,count,d.format)
   if (!sample) {
-    if (['2.2','2.3','2.4'].includes(d.schema)) {
-      if(['2.3','2.4'].includes(d.schema) && d.format?.seconds!=null)
+    if (['2.2','2.3','2.4','2.5'].includes(d.schema)) {
+      if(['2.3','2.4','2.5'].includes(d.schema) && d.format?.seconds!=null)
         check(['exact','max','approx'].includes(d.format?.timingPolicy),'TIMING_POLICY')
       check(['quick','extended'].includes(d.interview),'INTERVIEW')
       if(d.interview==='quick') errors.push(...quickErrors(turns))
@@ -83,7 +83,7 @@ function inspect(body,dossier,report,sample) {
       unique(choices.map(o=>o.result)), 'OPTIONS:'+t.id)
     for (const o of choices) check(filled(o.basis) && refs.some(x=>x.work===o.work),'TRACE:'+t.id)
   }
-  const useExperience=!sample && ['2.3','2.4'].includes(d.schema) && first90({scope:d.scope,seconds:d.format?.seconds??null,interview:d.interview})
+  const useExperience=!sample && ['2.3','2.4','2.5'].includes(d.schema) && first90({scope:d.scope,seconds:d.format?.seconds??null,interview:d.interview})
   if(useExperience){
     const e=d.experience??{}
     check([e.source,e.moment,e.feeling].every(filled),'EXPERIENCE')
@@ -136,7 +136,7 @@ function inspect(body,dossier,report,sample) {
   for(const b of beats) check([b.truth,b.known,b.shown,b.need,b.forward,b.quote].every(filled) &&
     body.includes(b.quote) && b.agree===true, 'CAUSE:'+String(b.quote))
   // Match a declared turn against independent evidence, never infer the cast from prose.
-  if(d.schema==='2.4' || d.reversals!==undefined || r.reactions!==undefined){
+  if(['2.4','2.5'].includes(d.schema) || d.reversals!==undefined || r.reactions!==undefined){
     const events=list(d.reversals), rows=list(r.reactions)
     check(Array.isArray(d.reversals) && unique(events.map(e=>e.id)) &&
       (events.length>0 || filled(d.noReversalReason)), 'REVERSALS')
@@ -157,6 +157,16 @@ function inspect(body,dossier,report,sample) {
       const e=events.find(v=>v.id===x.id)
       check([x.stake,x.known,x.effect].every(filled) && exact(x.quote) && x.agree===true,
         'EVIDENCE:'+key)
+      if(d.schema==='2.5'){
+        // A character's cue can follow the public reveal. Use the character's own timeline.
+        check(exact(x.before) && exact(x.cue) && filled(x.reading) && filled(x.alternative),
+          'MOTIVE:'+key)
+        if(x.mode==='shown' && exact(x.before) && exact(x.cue) && exact(x.quote)){
+          const cue=body.indexOf(x.cue,body.indexOf(x.before))
+          check(cue>=0 && body.indexOf(x.quote,cue)>=0,'CUE_ORDER:'+key)
+          check(new Set([x.before,x.cue,x.quote]).size>1,'SAME_ANCHOR:'+key)
+        }
+      }
       if(x.mode==='shown'){
         // Same sentence can carry both stimulus and action. For repeated lines use longer quotes.
         const start=e && body.indexOf(e.trigger)
@@ -177,7 +187,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [file,log,report]=process.argv.slice(2)
   if (file==='--init') {
     const method={url:'',method:'',limit:'',change:''}
-    const draft={schema:'2.4',reversals:[],noReversalReason:'',scope:'first',interview:'quick',revision:'',writer:'',historyComplete:false,
+    const draft={schema:'2.5',reversals:[],noReversalReason:'',scope:'first',interview:'quick',revision:'',writer:'',historyComplete:false,
       format:{mode:'adaptive',medium:'漫剧',genre:'待定',structure:'待定',structureReason:'只写第一集，未锁定全季结构',episodes:null,seconds:DEFAULT_SECONDS,timingPolicy:'approx',
         pendingReason:'',segments:[],endingQuote:''},prep:{repoVersion:'',read:[],
       market:[{publisher:'',url:'',period:'',evidence:''}],author:method,project:method},
@@ -190,8 +200,8 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     const out=report ? audit(body,d,read(report)) : {status:'NOT_REVIEWED',count:countBody(body),stamp:fingerprint(body,d)}
     if (!report) out.template={stamp:out.stamp,reviewer:'',open:[],
       checks:list(d.facts).map(f=>({id:f.id,quote:'',reason:'',verdict:'pending'})),
-      ...(d.schema==='2.4'||d.reversals!==undefined ? {reactions:list(d.reversals).flatMap(e=>
-        list(e.parties).map(party=>({id:e.id,party,stake:'',known:'',quote:'',effect:'',mode:'shown',reason:'',resume:'',agree:false})))} : {}),
+      ...(['2.4','2.5'].includes(d.schema)||d.reversals!==undefined ? {reactions:list(d.reversals).flatMap(e=>
+        list(e.parties).map(party=>({id:e.id,party,...(d.schema==='2.5'?{before:'',cue:'',reading:'',alternative:''}:{}),stake:'',known:'',quote:'',effect:'',mode:'shown',reason:'',resume:'',agree:false})))} : {}),
       beats:[{truth:'',known:'',shown:'',need:'',forward:'',quote:'',agree:false}]}
     console.log(JSON.stringify(out,null,2))
     if(out.errors?.length) process.exitCode=1
