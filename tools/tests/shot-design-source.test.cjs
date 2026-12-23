@@ -33,6 +33,10 @@ b.designs.vfx.methods.push({id:'magic_release',reason:'呈现震荡传入角根'
 b.designs.sound={state:'choose',reason:'护臂损坏',methods:[{id:'source_sound',reason:'与壳体裂开同步'}]};
 test('缺反馈复审',p,'REVIEW','D_FEEDBACK');
 b.feedback={response:'头甲剥离，暴犀偏航',cost:'右臂离线',carry:'下一拍无法聚能',review:'偏航有侧向分量，护臂无复原'};
+b.source_read.relation='正面拦截';
+b.source_read.axis=['拳','角根'];b.feedback.axis=['拳','角根'];
+b.views=[{shot_id:'S01',relation:'正面拦截',camera:'公路侧向对准角根',frame:'侧面近景',facing:'主角朝左盯角根，暴犀向右',
+  screen:'右下至左上',start:'拳抵角根',end:'角向外偏',occlusion:'护臂低于角根',visible:['拳','角根'],required:['拳','角根'],offscreen:['脚']}];
 test('暴犀完整',p,'CONTRACT_OK');
 const next=structuredClone(b);
 next.id='after';next.type='functional';next.features=['ordinary_motion'];next.outcome='none';
@@ -78,6 +82,9 @@ blade.source_read={basis:blade.observable_evidence,world:'仙侠御剑',purpose:
   mechanism:'release',opposition:true,audible_event:false,result:'hit',balance:'尚未分胜负',
   target:'掌心',path:'剑尖沿剑身长轴直刺',axis:['飞剑.剑尖','法相.掌心']};
 blade.feedback={response:'掌心泛起波纹',cost:'尚未显露',carry:'剑尖受阻',review:'核对第一接触端'};
+blade.source_read.relation='直刺触掌';
+blade.views=[{shot_id:'S01',relation:'直刺触掌',camera:'剑路侧面',frame:'剑尖与掌面特写',facing:'掌心朝画左，剑尖向右',
+  screen:'左至右',start:'剑尖逼近',end:'触掌',occlusion:'波纹未盖剑尖',visible:blade.source_read.axis,required:blade.source_read.axis,offscreen:['剑柄']}];
 test('缺少可核方向',sword,'REVIEW','D_AXIS_REVIEW');
 blade.feedback.axis=['飞剑.剑柄','法相.掌心'];
 test('剑柄误作前端',sword,'BLOCKED','D_AXIS_CONFLICT');

@@ -92,5 +92,6 @@ for(const result of gate.runFixtures(json('tools/tests/shot-design-gate-fixtures
 for(const p of ['AGENTS.md','剧本转分镜自动调用指令','docs/知识体系/分镜后镜头设计与制作依赖-V1.md'])
   contains(p,['题材与战斗反馈复审-V1.md'])
 require('./tests/shot-design-source.test.cjs')
+require('./tests/shot-view.test.cjs')
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

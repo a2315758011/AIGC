@@ -80,13 +80,19 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1.1",
+      "version": "V1.2",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
       "limits": "核对独立取证、已声明语义和技术条件。文本线索仅提示复核，不能代替读稿或画面验收。仅在线。",
       "source_review": "docs/知识体系/题材与战斗反馈复审-V1.md",
-      "source_tests": "tools/tests/shot-design-source.test.cjs"
+      "source_tests": "tools/tests/shot-design-source.test.cjs",
+      "view_review": "docs/知识体系/机位可见性与动作衔接-V1.md",
+      "view_tests": "tools/tests/shot-view.test.cjs",
+      "view_dependencies": [
+        "tools/shot-view.cjs",
+        "skills/storyboard-director-cn/scripts/check-framing.cjs"
+      ]
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -113,7 +119,7 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "13d18293328b91527fcc15822afd4e18bea05607"
+      "git_blob_sha": "0929b013c7b9fb5f66697624ec18906c9f5d3d7f"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -129,6 +135,11 @@
       "path": "docs/知识体系/题材与战斗反馈复审-V1.md",
       "required_when": "在线分镜拆镜前、战斗设计与独立复审",
       "git_blob_sha": "9e56ed72b8c977862368c33a0fe79967d605a257"
+    },
+    {
+      "path": "docs/知识体系/机位可见性与动作衔接-V1.md",
+      "required_when": "在线分镜编写、深化、独立复审及局部修复",
+      "git_blob_sha": "d497c86c4a5d3942909d598344f7e2bd8a384ed8"
     }
   ]
 }

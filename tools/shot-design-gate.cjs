@@ -1,5 +1,6 @@
 'use strict';
 // Declared-evidence preflight only. Does not parse or score natural-language scripts.
+const {auditViews}=require('./shot-view.cjs');
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
 const strArray = x => Array.isArray(x) && x.every(nonempty);
@@ -77,7 +78,7 @@ function checkPlan(plan, catalog) {
   if (!strArray(plan.shot_ids) || !plan.shot_ids.length || !unique(plan.shot_ids)) err('plan','D_SHOTS','unique source shot_ids required');
   const shotIds = new Set(strArray(plan.shot_ids)?plan.shot_ids:[]);
   if (!Array.isArray(plan.beats) || plan.beats.length===0) err('plan','D_BEATS','no decision beats declared');
-  const ids = new Set(), covered = new Set(), states = new Map();
+  const ids = new Set(), covered = new Set(), states = new Map(), links = new Map();
   for (const [i,b] of (Array.isArray(plan.beats)?plan.beats:[]).entries()) {
     const where = 'beat:'+(nonempty(b?.id)?b.id:i);
     const selected = new Set(), selectedMethods = new Set(), chosen = new Set(), customFeatures = new Set();
@@ -91,6 +92,7 @@ function checkPlan(plan, catalog) {
     if (!catalog.declared_outcomes.includes(b.outcome)) err(where,'D_OUTCOME','unknown outcome');
     if (!strArray(b.features)||!unique(b.features)||b.features.some(x=>!tags.has(x))) err(where,'D_FEATURES','unknown or duplicate features');
     const fs = new Set(strArray(b.features)?b.features:[]);
+    auditViews(b,links,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
     auditSource(b,true,states,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
     // "combat" means a fictional combat beat; mixed is also a valid coexistence label.
     if (b.type==='combat'&&!fs.has('combat')) err(where,'D_TYPE_FEATURE','combat beat missing combat feature');
@@ -149,7 +151,10 @@ function checkPlan(plan, catalog) {
         if (!relevant.some(x=>designs[x]?.state==='blocked')) err(where,'D_REQUIRED_METHOD',f+' needs one matching expression or reviewed custom');
       }
     }
-    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort()});
+    const projection=Array.isArray(b.views)?b.views.map(v=>({
+      shot_id:v?.shot_id,geometry:v?.layout===undefined?'NOT_RUN':'SUBMITTED',
+    })):[];
+    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort(),projection});
   }
   for(const s of shotIds) if(!covered.has(s)) err('plan','D_UNCOVERED_SHOT',s);
   return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,routes:[...routes].sort(),beats:results};
