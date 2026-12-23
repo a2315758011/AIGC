@@ -4,6 +4,60 @@ const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
 const strArray = x => Array.isArray(x) && x.every(nonempty);
 const unique = x => new Set(x).size === x.length;
+// Read the approved scene separately from the proposed design. Cues can only
+// request review. They never assign a genre, create an event or pick an effect.
+function auditSource(b, final, states, err, wait) {
+  const f = new Set(strArray(b.features) ? b.features : []);
+  const a = b.source_read;
+  const text = [b.source_text, b.observable_evidence, a?.basis].filter(nonempty).join('\n');
+  const releaseCue = /御剑|虚空大手|灵力(?:涌|贯|灌|爆)|震荡(?:波|从)|法阵亮起|能量(?:贯|喷|汇聚)|护盾(?:碎|裂)/u.test(text);
+  const soundCue = /爆响|轰鸣|闷响|碎裂声|破空声/u.test(text);
+  const combatCue = /扑杀|轰飞|捏碎|撞飞|斩向|围杀|挥拳击中/u.test(text);
+  const fight = f.has('combat') || b.type==='combat' || ['hit','blocked','deflected','miss'].includes(b.outcome);
+  if (!plain(a)) {
+    if (fight || b.source_read!==undefined || combatCue || (releaseCue&&!f.has('magic')) || (soundCue&&!f.has('sound_event')))
+      wait('D_SOURCE_READ','re-read original scene and identify mechanism, opposition and sound');
+    return;
+  }
+  for (const key of ['basis','world','purpose'])
+    if (!nonempty(a[key])) err('D_SOURCE_FIELD',key);
+  if (a.mechanism==='uncertain') wait('D_MECHANISM','resolve only if competing interpretations change this beat');
+  else if (!['physical','release','other'].includes(a.mechanism)) err('D_SOURCE_FIELD','mechanism');
+  for (const [key,tag] of [['opposition','combat'],['audible_event','sound_event']]) {
+    if (typeof a[key]!=='boolean') err('D_SOURCE_FIELD',key);
+    else if (a[key]!==f.has(tag)) err('D_SOURCE_ROUTE',tag);
+  }
+  if (a.mechanism!=='uncertain' && (a.mechanism==='release')!==f.has('magic')) err('D_SOURCE_ROUTE','magic');
+  if ((releaseCue && !f.has('magic') || soundCue && !f.has('sound_event') || combatCue && !f.has('combat')) && !nonempty(a.exception))
+    wait('D_CUE_REVIEW','justify apparent mismatch against original, including quoted or negated events');
+  if (a.result!==b.outcome) err('D_SOURCE_RESULT','source result disagrees with design');
+  if (a.opposition || fight) {
+    for (const key of ['balance','target','path'])
+      if (!nonempty(a[key])) err('D_SOURCE_FIELD',key);
+    if (final) {
+      for (const key of ['response','cost','carry','review'])
+        if (!nonempty(b.feedback?.[key])) wait('D_FEEDBACK',key);
+    }
+  }
+  // Compare stable world anchors, never screen-left vs screen-right.
+  if (a.axis!==undefined || (final && b.feedback?.axis!==undefined)) {
+    const valid = x => strArray(x) && x.length===2 && x[0]!==x[1];
+    if (!valid(a.axis)) err('D_SOURCE_AXIS','expected [leading point, intended target]');
+    else if (final) {
+      const axis=b.feedback?.axis;
+      if (!valid(axis)) wait('D_AXIS_REVIEW','identify leading point and intended target from shot');
+      else if (axis.some((x,i)=>x!==a.axis[i])) err('D_AXIS_CONFLICT','leading point or target changed');
+    }
+  }
+  if (a.state!==undefined) {
+    if (!plain(a.state)||!Object.keys(a.state).length) err('D_STATE','expected state map');
+    else for (const [id,s] of Object.entries(a.state)) {
+      if (!nonempty(id)||!nonempty(s?.before)||!nonempty(s?.after)) {err('D_STATE',id);continue;}
+      if (states.has(id)&&states.get(id)!==s.before) err('D_STATE_RESET',id);
+      states.set(id,s.after);
+    }
+  }
+}
 function checkPlan(plan, catalog) {
   const errors = [], pending = [], routes = new Set(), results = [];
   const err = (where, code, detail) => errors.push({where,code,detail});
@@ -23,7 +77,7 @@ function checkPlan(plan, catalog) {
   if (!strArray(plan.shot_ids) || !plan.shot_ids.length || !unique(plan.shot_ids)) err('plan','D_SHOTS','unique source shot_ids required');
   const shotIds = new Set(strArray(plan.shot_ids)?plan.shot_ids:[]);
   if (!Array.isArray(plan.beats) || plan.beats.length===0) err('plan','D_BEATS','no decision beats declared');
-  const ids = new Set(), covered = new Set();
+  const ids = new Set(), covered = new Set(), states = new Map();
   for (const [i,b] of (Array.isArray(plan.beats)?plan.beats:[]).entries()) {
     const where = 'beat:'+(nonempty(b?.id)?b.id:i);
     const selected = new Set(), selectedMethods = new Set(), chosen = new Set(), customFeatures = new Set();
@@ -37,6 +91,7 @@ function checkPlan(plan, catalog) {
     if (!catalog.declared_outcomes.includes(b.outcome)) err(where,'D_OUTCOME','unknown outcome');
     if (!strArray(b.features)||!unique(b.features)||b.features.some(x=>!tags.has(x))) err(where,'D_FEATURES','unknown or duplicate features');
     const fs = new Set(strArray(b.features)?b.features:[]);
+    auditSource(b,true,states,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
     // "combat" means a fictional combat beat; mixed is also a valid coexistence label.
     if (b.type==='combat'&&!fs.has('combat')) err(where,'D_TYPE_FEATURE','combat beat missing combat feature');
     if (fs.has('combat')&&!['combat','mixed'].includes(b.type)) err(where,'D_TYPE_FEATURE','combat feature conflicts with type');
@@ -104,7 +159,7 @@ function checkPlan(plan, catalog) {
 function routeDraft(plan,catalog) {
   if(!plain(plan)||!catalog.scopes.includes(plan.scope))return {status:'BLOCKED',errors:['unknown scope'],routes:[],beats:[]};
   if(['script','assets'].includes(plan.scope))return {status:'NOT_APPLICABLE',errors:[],routes:[],beats:[]};
-  const routes=new Set(),errors=[],beats=[];
+  const routes=new Set(),errors=[],beats=[],pending=[],states=new Map();
   if(!nonempty(plan.script_version)||!nonempty(plan.scope_ref)||!Array.isArray(plan.beats)||!plan.beats.length)errors.push('missing script version/scope/beat evidence');
   const tags=new Set([...Object.keys(catalog.features),...catalog.declared_tags]);
   for(const b of Array.isArray(plan.beats)?plan.beats:[]){
@@ -113,11 +168,13 @@ function routeDraft(plan,catalog) {
     }
     const fs=new Set(b.features),refs=new Set(),required=new Set();
     if(!['dialogue','combat','functional','mixed','transition'].includes(b.type)||(b.type==='combat'&&!fs.has('combat'))||(fs.has('combat')&&!['combat','mixed'].includes(b.type))||(['hit','blocked','deflected','miss'].includes(b.outcome)&&!fs.has('combat')&&!fs.has('magic'))){errors.push('inconsistent declared type/outcome for '+b.id);continue;}
+    auditSource(b,false,states,(code,detail)=>errors.push({where:b.id,code,detail}),
+      (code,detail)=>pending.push({where:b.id,code,detail}));
     for(const feature of b.features){const rule=catalog.features[feature];if(!rule)continue;rule.routes.forEach(p=>{routes.add(p);refs.add(p);});rule.require.forEach(x=>required.add(x));}
     const candidate_methods=catalog.methods.filter(m=>m.requires.every(f=>fs.has(f))&&!(m.forbids||[]).some(f=>fs.has(f))&&(!m.outcomes||m.outcomes.includes(b.outcome))).map(m=>({id:m.id,dimension:m.dimension,capabilities_to_check:m.capabilities||[],read_if_selected:m.routes}));
     beats.push({beat_id:b.id,read_references:[...refs].sort(),required_designs:[...required],candidate_methods});
   }
-  return {status:errors.length?'BLOCKED':'ROUTE_CANDIDATES',errors,routes:[...routes].sort(),beats};
+  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,routes:[...routes].sort(),beats};
 }
 function runFixtures(fixtures,catalog) {
   return fixtures.map(f=>{
@@ -146,6 +203,7 @@ if(require.main===module) {
     const output=routeDraft(JSON.parse(fs.readFileSync(process.argv[3],'utf8')),catalog);
     console.log(JSON.stringify(output,null,2));
     if(output.status==='BLOCKED')process.exitCode=1;
+    else if(output.status==='REVIEW')process.exitCode=2;
   } else if(arg && !arg.startsWith('--')) {
     const output=checkPlan(JSON.parse(fs.readFileSync(arg,'utf8')),catalog);
     console.log(JSON.stringify(output,null,2));

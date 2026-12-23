@@ -454,6 +454,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "试炼光束擦肩而过",
+            "world": "光束直线传播",
+            "purpose": "读懂该节拍的结果",
+            "mechanism": "release",
+            "opposition": true,
+            "audible_event": false,
+            "result": "miss",
+            "balance": "双方尚能继续",
+            "target": "对手肩外侧空处",
+            "path": "发光点至肩外，继续远去"
+          },
+          "feedback": {
+            "response": "光束掠过，对手未遭撞击",
+            "cost": "未规定消耗",
+            "carry": "护具完好",
+            "review": "没有命中响应"
           }
         }
       ]
@@ -535,6 +553,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "试炼光束擦肩而过",
+            "world": "光束直线传播",
+            "purpose": "读懂该节拍的结果",
+            "mechanism": "release",
+            "opposition": true,
+            "audible_event": false,
+            "result": "miss",
+            "balance": "双方尚能继续",
+            "target": "对手肩外侧空处",
+            "path": "发光点至肩外，继续远去"
+          },
+          "feedback": {
+            "response": "光束掠过，对手未遭撞击",
+            "cost": "未规定消耗",
+            "carry": "护具完好",
+            "review": "没有命中响应"
           }
         }
       ]
@@ -618,6 +654,24 @@
                 }
               ]
             }
+          },
+          "source_read": {
+            "basis": "试炼光束擦肩而过",
+            "world": "光束直线传播",
+            "purpose": "读懂该节拍的结果",
+            "mechanism": "release",
+            "opposition": true,
+            "audible_event": true,
+            "result": "miss",
+            "balance": "双方尚能继续",
+            "target": "对手肩外侧空处",
+            "path": "发光点至肩外，继续远去"
+          },
+          "feedback": {
+            "response": "光束掠过，对手未遭撞击",
+            "cost": "未规定消耗",
+            "carry": "护具完好",
+            "review": "没有命中响应"
           }
         }
       ]
@@ -698,6 +752,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "比试中拳触护具，守方退步",
+            "world": "普通接触比试",
+            "purpose": "读懂虚构比试中角色的能力已被确认",
+            "mechanism": "physical",
+            "opposition": true,
+            "audible_event": false,
+            "result": "hit",
+            "balance": "双方尚能继续",
+            "target": "护具外层",
+            "path": "正面触及护具"
+          },
+          "feedback": {
+            "response": "守方退步",
+            "cost": "攻方收拳",
+            "carry": "保留后退位置",
+            "review": "后退前已有接触"
           }
         }
       ]
@@ -778,6 +850,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "比试中拳触护具，守方退步",
+            "world": "普通接触比试",
+            "purpose": "读懂虚构比试中角色的能力已被确认",
+            "mechanism": "physical",
+            "opposition": true,
+            "audible_event": false,
+            "result": "hit",
+            "balance": "双方尚能继续",
+            "target": "护具外层",
+            "path": "正面触及护具"
+          },
+          "feedback": {
+            "response": "守方退步",
+            "cost": "攻方收拳",
+            "carry": "保留后退位置",
+            "review": "后退前已有接触"
           }
         }
       ]
@@ -865,6 +955,24 @@
               "status": "verified",
               "reference": "fixture://time-control-proof"
             }
+          },
+          "source_read": {
+            "basis": "比试中拳触护具，守方退步",
+            "world": "普通接触比试",
+            "purpose": "读懂虚构比试中角色的能力已被确认",
+            "mechanism": "physical",
+            "opposition": true,
+            "audible_event": false,
+            "result": "hit",
+            "balance": "双方尚能继续",
+            "target": "护具外层",
+            "path": "正面触及护具"
+          },
+          "feedback": {
+            "response": "守方退步",
+            "cost": "攻方收拳",
+            "carry": "保留后退位置",
+            "review": "后退前已有接触"
           }
         }
       ]
@@ -946,6 +1054,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "比试中拳触护具，守方退步",
+            "world": "普通接触比试",
+            "purpose": "读懂虚构比试中角色的能力已被确认",
+            "mechanism": "physical",
+            "opposition": true,
+            "audible_event": false,
+            "result": "hit",
+            "balance": "双方尚能继续",
+            "target": "护具外层",
+            "path": "正面触及护具"
+          },
+          "feedback": {
+            "response": "守方退步",
+            "cost": "攻方收拳",
+            "carry": "保留后退位置",
+            "review": "后退前已有接触"
           }
         }
       ]
@@ -1795,7 +1921,19 @@
             "combat",
             "magic"
           ],
-          "outcome": "miss"
+          "outcome": "miss",
+          "source_read": {
+            "basis": "试炼光束擦肩而过",
+            "world": "光束直线传播",
+            "purpose": "读懂该节拍的结果",
+            "mechanism": "release",
+            "opposition": true,
+            "audible_event": false,
+            "result": "miss",
+            "balance": "双方尚能继续",
+            "target": "对手肩外侧空处",
+            "path": "发光点至肩外，继续远去"
+          }
         }
       ]
     },
@@ -1932,6 +2070,24 @@
               "state": "keep",
               "reason": "维持已确认场景/人物/声音，无独立变化"
             }
+          },
+          "source_read": {
+            "basis": "比试中拳触护具，守方退步",
+            "world": "普通接触比试",
+            "purpose": "在同一次已发生的对抗结果后，观众读出角色认出对方的犹豫",
+            "mechanism": "physical",
+            "opposition": true,
+            "audible_event": false,
+            "result": "hit",
+            "balance": "双方尚能继续",
+            "target": "护具外层",
+            "path": "正面触及护具"
+          },
+          "feedback": {
+            "response": "守方退步",
+            "cost": "攻方收拳",
+            "carry": "保留后退位置",
+            "review": "后退前已有接触"
           }
         }
       ]

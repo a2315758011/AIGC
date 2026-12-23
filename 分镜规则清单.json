@@ -80,11 +80,13 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1",
+      "version": "V1.1",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
-      "limits": "仅对已声明的语义索引、技术依赖和选择条件进行检查；不判断真实画面质量或自动解析剧本。该工具为在线仓库能力，既有离线包未自动升级。"
+      "limits": "核对独立取证、已声明语义和技术条件。文本线索仅提示复核，不能代替读稿或画面验收。仅在线。",
+      "source_review": "docs/知识体系/题材与战斗反馈复审-V1.md",
+      "source_tests": "tools/tests/shot-design-source.test.cjs"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -111,7 +113,7 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "bf4da3af670cc362fc732acff71d0845fa8398d4"
+      "git_blob_sha": "13d18293328b91527fcc15822afd4e18bea05607"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -122,6 +124,11 @@
       "path": "docs/知识体系/镜头技巧决策目录-V1.json",
       "required_when": "复杂镜头、跨专业或结构化决策路由时",
       "git_blob_sha": "de57d239233541829852a08a2e7aedf4ca649675"
+    },
+    {
+      "path": "docs/知识体系/题材与战斗反馈复审-V1.md",
+      "required_when": "在线分镜拆镜前、战斗设计与独立复审",
+      "git_blob_sha": "9e56ed72b8c977862368c33a0fe79967d605a257"
     }
   ]
 }
