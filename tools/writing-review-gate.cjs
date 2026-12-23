@@ -5,6 +5,19 @@ const filled=x=>typeof x==='string'&&x.trim().length>0;
 const modes=['independent','self_review'];
 const stages=['reverse','forward','compare','whole_read'];
 const severity=['P0','P1','P2','P3'];
+// Flag selected wording for review. Only a reader can decide what the scene proves.
+function checkQuantities(body,issues,prefix,need){
+ const pattern=/连\s*[零〇一二两三四五六七八九十百千万\d]+[\p{Script=Han}]{1,10}?(?:都|也)[\p{Script=Han}]{0,5}?(?:不起来|不了|不动|不住|不到|不开|不出|不行|不能|没法)|(?:最多只能|极限是|上限是)[\p{Script=Han}]{0,5}?[零〇一二两三四五六七八九十百千万\d]+(?:枚|个|柄|台|次|秒|米|斤|吨|人|件|把|只|张|发|支|块|颗)/gu;
+ for(const m of body.matchAll(pattern)){
+  const covered=issues.some(q=>{
+   const a=q.reverse?.anchor;
+   if(!filled(a)||!a.includes(m[0]))return false;
+   const start=body.indexOf(a);
+   return start>=0&&start===body.lastIndexOf(a)&&start<=m.index&&start+a.length>=m.index+m[0].length;
+  });
+  need(covered,prefix+':UNCHECKED_QUANTITY:'+m.index+':'+m[0]);
+ }
+}
 function audit(bundle){
  const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg);};
  if(!bundle||!filled(bundle.context)||!['write','review_only'].includes(bundle.mode)||!Array.isArray(bundle.rounds)||!bundle.rounds.length)return {status:'BLOCKED',errors:['FORMAT']};
@@ -30,6 +43,7 @@ function audit(bundle){
    need(filled(q.forward?.anchor)&&(r.body.includes(q.forward.anchor)||bundle.context.includes(q.forward.anchor))&&filled(q.forward?.observed),prefix+':FORWARD_EVIDENCE:'+q.id);
    need(['confirmed','dismissed','unresolved'].includes(q.verdict)&&filled(q.comparison),prefix+':COMPARE:'+q.id);
   }
+  checkQuantities(r.body,[...map.values()],prefix,need);
   if(i===0){need(r.repair==null,prefix+':EARLY_EDIT');continue;}
   const prev=rounds[i-1]||{}, old=Array.isArray(prev.issues)?prev.issues:[],rep=r.repair||{};
   need(r.body!==prev.body,prefix+':UNCHANGED_REPAIR');
