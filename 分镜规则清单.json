@@ -80,7 +80,7 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1.3",
+      "version": "V1.4",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -94,7 +94,9 @@
         "skills/storyboard-director-cn/scripts/check-framing.cjs"
       ],
       "visual_checker": "tools/visual-prompt.cjs",
-      "visual_tests": "tools/tests/visual-prompt.test.cjs"
+      "visual_tests": "tools/tests/visual-prompt.test.cjs",
+      "combat_cards": "tools/combat-cards.cjs",
+      "combat_card_tests": "tools/tests/combat-cards.test.cjs"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -136,12 +138,22 @@
     {
       "path": "docs/知识体系/题材与战斗反馈复审-V1.md",
       "required_when": "在线分镜拆镜前、战斗设计与独立复审",
-      "git_blob_sha": "9980b7d181fbcbc72ddddaefaf181bb7a0dfefdf"
+      "git_blob_sha": "ffe22092a13b3d5678c3b338ec8fb10daaf178a1"
     },
     {
       "path": "docs/知识体系/机位可见性与动作衔接-V1.md",
       "required_when": "在线分镜编写、深化、独立复审及局部修复及视频提示词编译、复核",
       "git_blob_sha": "fe814b2aefd8507a6851236df155ae2429997c5a"
+    },
+    {
+      "path": "docs/知识体系/交锋编排与按需取卡.md",
+      "required_when": "在线打戏编排、取卡与审核",
+      "git_blob_sha": "4129058243f0011d6920e43d3cad949c2961bae1"
+    },
+    {
+      "path": "docs/知识体系/动作卡/index.json",
+      "required_when": "在线打戏编排、取卡与审核",
+      "git_blob_sha": "8400fb07e143020f6d6e23d1dca8d995e07a5c2d"
     }
   ]
 }

@@ -9,8 +9,17 @@ const facts = x => record(x) && Object.keys(x).length > 0 &&
 function auditChain(plan, final, fail, review) {
   const c = plan.combat_chain;
   const beats = Array.isArray(plan.beats) ? plan.beats : [];
+  const opposing=beats.filter(b=>b?.type==='combat'||b?.confrontation===true||
+    b?.source_read?.opposition===true||Array.isArray(b?.features)&&b.features.includes('combat'));
   if (c === undefined) {
-    if (plan.require_chain || beats.some(b => b?.combat_steps !== undefined))
+    const scenes=new Set();
+    const multiple=opposing.some(b=>{
+      const key=b.scene_id??plan.scope_ref;
+      if(scenes.has(key))return true;
+      scenes.add(key);return false;
+    });
+    if (plan.require_chain || multiple || opposing.some(b=>b?.source_read?.cross_system===true ||
+        Array.isArray(b.events)&&b.events.filter(e=>e?.major_change===true).length>1) || beats.some(b => b?.combat_steps !== undefined))
       review('plan','C_MISSING','read the approved source before design');
     return;
   }
@@ -27,6 +36,12 @@ function auditChain(plan, final, fail, review) {
     if (s.rule === '?') review(s.id,'C_RULE','confirm the interaction before choosing effects');
   }
 
+  for(const b of opposing){
+    if(!Array.isArray(b.combat_steps)||!b.combat_steps.length){
+      if(!word(b.continuation_of)||!ids.has(b.continuation_of))
+        review(b.id,'C_UNBOUND','bind a decisive event or an existing continuation');
+    }
+  }
   // Regress the goal across the last writes. Intermediate conditions also
   // matter when their output is later overwritten (e.g. contact before release).
   const needed = new Map(Object.entries(c.goal));

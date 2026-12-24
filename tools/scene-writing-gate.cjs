@@ -18,6 +18,7 @@ function audit(plan){
  need(beats.length>0,'BEATS');
  auditChain(plan,true,(id,c,d)=>errors.push([id,c,d].join(':')),
    (id,c,d)=>pending.push([id,c,d].join(':')));
+ const actions=errors.length||pending.length?[]:require('./combat-cards.cjs').inspect(plan,true,(id,c,d)=>errors.push([id,c,d].join(':')),(id,c,d)=>pending.push([id,c,d].join(':')));
  const ids=new Set();
  for(const b of beats){
   const loc='BEAT:'+(b?.id||'?');
@@ -56,7 +57,17 @@ function audit(plan){
    }
   }
  }
- return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending};
+ return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,actions};
 }
-module.exports={audit,dimensions};
-if(require.main===module){const r=audit(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));console.log(JSON.stringify(r,null,2));if(r.status==='BLOCKED')process.exitCode=1;else if(r.status==='REVIEW')process.exitCode=2;}
+function prepare(plan,focus){
+ const errors=[],pending=[];
+ if(plan?.scope!=='screenplay')return {status:'NOT_APPLICABLE',errors,pending};
+ const err=(id,c,d)=>errors.push([id,c,d].join(':')),wait=(id,c,d)=>pending.push([id,c,d].join(':'));
+ if(!filled(plan.version))err('plan','VERSION','missing');
+ auditChain(plan,false,err,wait);
+ const actions=errors.length||pending.length?[]:require('./combat-cards.cjs').inspect(plan,false,err,wait,focus);
+ if(focus!==undefined&&!actions.length&&!errors.length&&!pending.length)errors.push('unknown or unplanned action');
+ return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,actions:errors.length||pending.length?[]:actions};
+}
+module.exports={audit,dimensions,prepare};
+if(require.main===module){const route=process.argv[2]==='--route';const input=JSON.parse(fs.readFileSync(process.argv[route?3:2],'utf8'));const r=route?prepare(input,process.argv[4]):audit(input);console.log(JSON.stringify(r,null,2));if(r.status==='BLOCKED')process.exitCode=1;else if(r.status==='REVIEW')process.exitCode=2;}
