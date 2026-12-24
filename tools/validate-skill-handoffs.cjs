@@ -95,5 +95,6 @@ contains('AGENTS.md',['tools/combat-chain.cjs','require_chain'])
 require('./tests/combat-chain.test.cjs')
 require('./tests/shot-design-source.test.cjs')
 require('./tests/shot-view.test.cjs')
+require('./tests/visual-prompt.test.cjs')
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

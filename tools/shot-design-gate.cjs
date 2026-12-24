@@ -1,6 +1,7 @@
 'use strict';
 const {auditChain}=require('./combat-chain.cjs');
 // Declared-evidence preflight only. Does not parse or score natural-language scripts.
+const {auditPrompt}=require('./visual-prompt.cjs');
 const {auditViews}=require('./shot-view.cjs');
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
@@ -156,7 +157,8 @@ function checkPlan(plan, catalog) {
     const projection=Array.isArray(b.views)?b.views.map(v=>({
       shot_id:v?.shot_id,geometry:v?.layout===undefined?'NOT_RUN':'SUBMITTED',
     })):[];
-    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort(),projection});
+    const visual_checks=auditPrompt(plan,b,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
+    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort(),projection,visual_checks});
   }
   for(const s of shotIds) if(!covered.has(s)) err('plan','D_UNCOVERED_SHOT',s);
   return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,routes:[...routes].sort(),beats:results};

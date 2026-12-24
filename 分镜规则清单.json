@@ -80,7 +80,7 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1.2",
+      "version": "V1.3",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -92,7 +92,9 @@
       "view_dependencies": [
         "tools/shot-view.cjs",
         "skills/storyboard-director-cn/scripts/check-framing.cjs"
-      ]
+      ],
+      "visual_checker": "tools/visual-prompt.cjs",
+      "visual_tests": "tools/tests/visual-prompt.test.cjs"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -138,8 +140,8 @@
     },
     {
       "path": "docs/知识体系/机位可见性与动作衔接-V1.md",
-      "required_when": "在线分镜编写、深化、独立复审及局部修复",
-      "git_blob_sha": "d497c86c4a5d3942909d598344f7e2bd8a384ed8"
+      "required_when": "在线分镜编写、深化、独立复审及局部修复及视频提示词编译、复核",
+      "git_blob_sha": "fe814b2aefd8507a6851236df155ae2429997c5a"
     }
   ]
 }
