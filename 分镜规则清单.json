@@ -134,7 +134,7 @@
     {
       "path": "docs/知识体系/题材与战斗反馈复审-V1.md",
       "required_when": "在线分镜拆镜前、战斗设计与独立复审",
-      "git_blob_sha": "9e56ed72b8c977862368c33a0fe79967d605a257"
+      "git_blob_sha": "9980b7d181fbcbc72ddddaefaf181bb7a0dfefdf"
     },
     {
       "path": "docs/知识体系/机位可见性与动作衔接-V1.md",

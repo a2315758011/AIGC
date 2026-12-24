@@ -1,4 +1,5 @@
 // Scene-level screenplay writing contract. Checks declarations, not story semantics or filming.
+const {auditChain}=require('./combat-chain.cjs');
 const fs=require('node:fs');
 const dimensions=['purpose','parties','rules','knowledge','space','choices','action','emotion','expression','outcome','timing','continuity'];
 const base=['purpose','timing','continuity'];
@@ -15,6 +16,8 @@ function audit(plan){
  need(filled(plan.version),'VERSION');
  const beats=Array.isArray(plan.beats)?plan.beats:[];
  need(beats.length>0,'BEATS');
+ auditChain(plan,true,(id,c,d)=>errors.push([id,c,d].join(':')),
+   (id,c,d)=>pending.push([id,c,d].join(':')));
  const ids=new Set();
  for(const b of beats){
   const loc='BEAT:'+(b?.id||'?');

@@ -1,4 +1,5 @@
 'use strict';
+const {auditChain}=require('./combat-chain.cjs');
 // Declared-evidence preflight only. Does not parse or score natural-language scripts.
 const {auditViews}=require('./shot-view.cjs');
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -69,6 +70,7 @@ function checkPlan(plan, catalog) {
   if (['script','assets'].includes(plan.scope)) {
     return {status:'NOT_APPLICABLE',errors,pending,routes:[],beats:[]};
   }
+  auditChain(plan,true,err,wait);
   const features = catalog.features, methods = new Map(catalog.methods.map(x=>[x.id,x]));
   const authorizedPaths = new Set([...Object.values(features).flatMap(x=>x.routes),...catalog.methods.flatMap(x=>x.routes)]);
   const types = ['dialogue','combat','functional','mixed','transition'];
@@ -166,6 +168,8 @@ function routeDraft(plan,catalog) {
   if(['script','assets'].includes(plan.scope))return {status:'NOT_APPLICABLE',errors:[],routes:[],beats:[]};
   const routes=new Set(),errors=[],beats=[],pending=[],states=new Map();
   if(!nonempty(plan.script_version)||!nonempty(plan.scope_ref)||!Array.isArray(plan.beats)||!plan.beats.length)errors.push('missing script version/scope/beat evidence');
+  auditChain(plan,false,(where,code,detail)=>errors.push({where,code,detail}),
+    (where,code,detail)=>pending.push({where,code,detail}));
   const tags=new Set([...Object.keys(catalog.features),...catalog.declared_tags]);
   for(const b of Array.isArray(plan.beats)?plan.beats:[]){
     if(!plain(b)||!nonempty(b.id)||!nonempty(b.source_ref)||!nonempty(b.viewer_goal)||!nonempty(b.observable_evidence)||!strArray(b.features)||!unique(b.features)||b.features.some(f=>!tags.has(f))||!catalog.declared_outcomes.includes(b.outcome)){
