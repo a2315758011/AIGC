@@ -80,7 +80,7 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1.4",
+      "version": "V1.5",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -96,7 +96,9 @@
       "visual_checker": "tools/visual-prompt.cjs",
       "visual_tests": "tools/tests/visual-prompt.test.cjs",
       "combat_cards": "tools/combat-cards.cjs",
-      "combat_card_tests": "tools/tests/combat-cards.test.cjs"
+      "combat_card_tests": "tools/tests/combat-cards.test.cjs",
+      "staging_checker": "tools/staging-performance.cjs",
+      "staging_tests": "tools/tests/staging-performance.test.cjs"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -123,7 +125,7 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "0929b013c7b9fb5f66697624ec18906c9f5d3d7f"
+      "git_blob_sha": "a2b632466c43ba4c82a73a961d5b4b71d64c41a2"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -148,12 +150,17 @@
     {
       "path": "docs/知识体系/交锋编排与按需取卡.md",
       "required_when": "在线打戏编排、取卡与审核",
-      "git_blob_sha": "4129058243f0011d6920e43d3cad949c2961bae1"
+      "git_blob_sha": "063c8324977e1d568fd398ec1668fb129e8afcd8"
     },
     {
       "path": "docs/知识体系/动作卡/index.json",
       "required_when": "在线打戏编排、取卡与审核",
       "git_blob_sha": "8400fb07e143020f6d6e23d1dca8d995e07a5c2d"
+    },
+    {
+      "path": "docs/知识体系/武戏跨镜演出与声画时序-V1.md",
+      "required_when": "在线复杂武戏跨镜同一事件、长镜多阶段、跨体系或多方反馈，取卡后深化前及终稿复审",
+      "git_blob_sha": "2989e0bb4da8a25e690c2978585229666fb3d6d4"
     }
   ]
 }
