@@ -10,7 +10,7 @@ function auditChain(plan, final, fail, review) {
   const c = plan.combat_chain;
   const beats = Array.isArray(plan.beats) ? plan.beats : [];
   if (c === undefined) {
-    if (plan.require_chain || beats.some(b => b?.combat_steps !== undefined))
+    if (plan.require_chain || plan.require_systems || beats.some(b => b?.combat_steps !== undefined))
       review('plan','C_MISSING','read the approved source before design');
     return;
   }
@@ -18,12 +18,36 @@ function auditChain(plan, final, fail, review) {
       !c.steps.length || !word(c.version)) return fail('plan','C_SCHEMA','version, initial, steps, goal');
   if (c.version !== (plan.scope === 'screenplay' ? plan.version : plan.script_version))
     fail('plan','C_VERSION','source version differs');
+  const trackUses = plan.require_systems || c.steps.some(s => s?.uses !== undefined) ||
+    beats.some(b => Array.isArray(b?.combat_steps) && b.combat_steps.some(x => x?.uses !== undefined));
+  function uses(step, side) {
+    const list = step.uses;
+    if (list === undefined || (Array.isArray(list) && !list.length)) {
+      review(step.id,'C_USES_MISSING',side);
+      return;
+    }
+    const keys = ['user','system','action','carrier'];
+    if (!Array.isArray(list) || !list.every(u => record(u) && keys.every(k => word(u[k])))) {
+      fail(step.id,'C_USES_SCHEMA',side);
+      return;
+    }
+    if (list.some(u => keys.some(k => u[k].trim() === '?'))) {
+      review(step.id,'C_USES_UNKNOWN',side);
+      return;
+    }
+    if (!list.some(u => u.user === step.actor)) fail(step.id,'C_USES_ACTOR',side);
+    const items = list.map(u => JSON.stringify(keys.map(k => u[k]))).sort();
+    if (new Set(items).size !== items.length) fail(step.id,'C_USES_DUPLICATE',side);
+    return JSON.stringify(items);
+  }
+  const expectedUses = new Map();
   const ids = new Set();
   for (const s of c.steps) {
     if (!record(s) || ![s.id,s.ref,s.actor,s.target,s.rule].every(word) ||
         !facts(s.requires) || !facts(s.changes) || ids.has(s.id))
       return fail('plan','C_STEP','unique id, ref, actor, target, rule, requires, changes');
     ids.add(s.id);
+    if (trackUses) expectedUses.set(s.id,uses(s,"source"));
     if (s.rule === '?') review(s.id,'C_RULE','confirm the interaction before choosing effects');
   }
 
@@ -62,6 +86,11 @@ function auditChain(plan, final, fail, review) {
       const s = c.steps[i++];
       if (!s || !record(actual) || s.id !== actual.id) {
         fail(b.id,'C_ORDER','expected '+(s?.id ?? 'end'));continue;
+      }
+      if (trackUses) {
+        const observed = uses(actual,'draft');
+        const expected = expectedUses.get(s.id);
+        if (expected && observed && expected !== observed) fail(s.id,'C_USES_CHANGED','user/system/action/carrier');
       }
       for (const key of ['actor','target','rule'])
         if (actual[key] !== s[key]) fail(s.id,'C_INTERACTION',key);

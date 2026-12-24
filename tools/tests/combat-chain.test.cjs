@@ -52,6 +52,30 @@ const mech={version:'v1',initial:{卡扣:'外露且可拨动'},goal:{卡扣:'打
 check(mech,()=>{});
 check(mech,p=>p.beats[0].combat_steps[0].rule='御剑',['C_INTERACTION']);
 check(mech,p=>p.beats[0].combat_steps[0].target='整台机甲',['C_INTERACTION']);
+const press={user:'林默',system:'超能',action:'念力下压',carrier:'按钮'};
+const launch={user:'发射器',system:'机械',action:'弹簧回弹',carrier:'钢针'};
+const steer={user:'林默',system:'超能',action:'念力转向',carrier:'钢针'};
+const dual={version:'v1',initial:{按钮:'弹起',针:'在轨'},goal:{针:'离轨转向'},steps:[
+  step('按下','林默','按钮','触发',{按钮:'弹起'},{按钮:'按下'}),
+  step('发射','发射器','钢针','弹射并控向',{按钮:'按下',针:'在轨'},{针:'离轨转向'})]};
+function bind(p){
+  p.require_systems=true;
+  [[press],[launch,steer]].forEach((list,i)=>{
+    p.combat_chain.steps[i].uses=structuredClone(list);
+    p.beats[i].combat_steps[0].uses=structuredClone(list);
+  });
+  return p.beats[1].combat_steps[0].uses;
+}
+check(dual,p=>bind(p).reverse());
+check(dual,p=>bind(p).pop(),['C_USES_CHANGED']);
+check(dual,p=>bind(p)[1].system='修仙',['C_USES_CHANGED']);
+check(dual,p=>bind(p)[0].user='林默',['C_USES_ACTOR']);
+check(dual,p=>bind(p)[1].action='?',['C_USES_UNKNOWN']);
+check(dual,p=>bind(p)[1].carrier='按钮',['C_USES_CHANGED']);
+check(dual,p=>bind(p).push(steer),['C_USES_DUPLICATE']);
+check(dual,p=>bind(p).push(null),['C_USES_SCHEMA']);
+check(dual,p=>p.require_systems=true,['C_USES_MISSING']);
+check(dual,p=>{bind(p);delete p.require_systems;delete p.combat_chain.steps[0].uses},['C_USES_MISSING']);
 const draft=structuredClone(fixtures.find(f=>f.id==='impact_frame_on_explicit_emphasis').plan);
 draft.require_chain=true;
 assert.equal(routeDraft(draft,catalog).status,'REVIEW');
@@ -67,4 +91,16 @@ assert.equal(checkPlan(draft,catalog).status,'REVIEW');
 draft.beats[0].combat_steps[0].rule='剑气';
 for(const fn of [routeDraft,checkPlan]) assert.equal(fn(draft,catalog).status,'BLOCKED');
 assert(audit({...draft,scope:'screenplay',version:'v1'}).errors.some(e=>e.includes('C_VERSION')));
-if(require.main===module)console.log(count+' chain cases + 8 gate assertions');
+const mixed=plan(dual);
+bind(mixed);
+mixed.beats[1].combat_steps[0].uses[1].system='魔法';
+assert(audit({...mixed,scope:'screenplay',version:'v1'}).errors.some(e=>e.includes('C_USES_CHANGED')));
+const hit={user:'攻方',system:'体术',action:'推击',carrier:'手掌'};
+draft.require_systems=true;
+draft.combat_chain.steps[0].uses=[hit];
+draft.beats[0].combat_steps[0]=structuredClone(spar.combat_chain.steps[0]);
+Object.assign(draft.beats[0].combat_steps[0],{after:{守方:'退步'},uses:[{...hit}]});
+assert.equal(checkPlan(draft,catalog).status,'CONTRACT_OK');
+draft.beats[0].combat_steps[0].uses[0].system='修仙';
+for(const fn of [routeDraft,checkPlan]) assert.equal(fn(draft,catalog).status,'BLOCKED');
+if(require.main===module)console.log(count+' chain cases + 12 gate assertions');
