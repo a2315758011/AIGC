@@ -80,7 +80,7 @@
     },
     {
       "path": "tools/shot-design-gate.cjs",
-      "version": "V1.5",
+      "version": "V1.6",
       "required_when": "已使用结构化技巧决策或复杂镜头的专业交接；普通文字稿按文本规则独立复查",
       "tests": "tools/tests/shot-design-gate-fixtures.json",
       "schema": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -98,7 +98,9 @@
       "combat_cards": "tools/combat-cards.cjs",
       "combat_card_tests": "tools/tests/combat-cards.test.cjs",
       "staging_checker": "tools/staging-performance.cjs",
-      "staging_tests": "tools/tests/staging-performance.test.cjs"
+      "staging_tests": "tools/tests/staging-performance.test.cjs",
+      "camera_choice_checker": "tools/camera-choice.cjs",
+      "camera_choice_tests": "tools/tests/camera-choice.test.cjs"
     }
   ],
   "offline_bundle_version": "V2.10.10",
@@ -125,7 +127,7 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "a2b632466c43ba4c82a73a961d5b4b71d64c41a2"
+      "git_blob_sha": "22bc77b2bbd2244c07becc6ba5b46cb33f85fb43"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
@@ -160,7 +162,17 @@
     {
       "path": "docs/知识体系/武戏跨镜演出与声画时序-V1.md",
       "required_when": "在线复杂武戏跨镜同一事件、长镜多阶段、跨体系或多方反馈，取卡后深化前及终稿复审",
-      "git_blob_sha": "2989e0bb4da8a25e690c2978585229666fb3d6d4"
+      "git_blob_sha": "03435578a04974aa50476d9256d95520b6b316d7"
+    },
+    {
+      "path": "docs/知识体系/武戏机位与构图决策-V1.md",
+      "required_when": "在线武戏镜头的机位与构图选择及独立复审",
+      "git_blob_sha": "75bdee4fa1fc8bece5c240f5547fc7cc7f6a005a"
+    },
+    {
+      "path": "docs/知识体系/武戏机位决策目录-V1.json",
+      "required_when": "在线武戏镜头的机位与构图选择及独立复审",
+      "git_blob_sha": "164ab5f90b047bb9c855d674a91bf116f541ccbb"
     }
   ]
 }

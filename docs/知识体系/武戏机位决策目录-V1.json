@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "evidence": "../Deepresearch/固定机位武戏与运动机位对照研究.md",
+  "modes": [
+    {"id":"locked","requires":["frame_clear"],"forbids":["mandatory_new_view"],"purpose":"保留同一取景，依画内事件与状态变化驱动注意","readback":"画内关键对象/状态、稳定世界地标和起落幅","sources":["U1","P2","P6","F4","A3"]},
+    {"id":"moving","requires":["motion_purpose","destination_clear","view_supported"],"forbids":[],"purpose":"有动机的跟随、空间揭示或主观变化；明确起终点","readback":"追随/揭示对象、路径、目的和末态","sources":["F2","F3","A1","A2"]},
+    {"id":"optical","requires":["optical_purpose","destination_clear","optical_supported"],"forbids":["mandatory_new_view"],"purpose":"通过焦点/取景变化强调，不宣称获得新透视","readback":"焦点或焦距前后、原机位、关键细节","sources":["P6","A4"]},
+    {"id":"cut_to_locked","requires":["cut_purpose","cut_allowed","destination_clear","continuity_supported"],"forbids":[],"purpose":"以另一个稳定取景接入新信息或反应；不是镜内藏切","readback":"剪辑理由、新镜起幅、原事件ID和连续性","sources":["F1","F5","A4","A6"]}
+  ],
+  "techniques": [
+    {"id":"relationship_read","requires":["relationship_needed"],"forbids":["critical_occluded"],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"建立关系和可读轮廓","readback":"双方及场景地标或明确画外关系，确认遮挡","sources":["U1","P2","P3","P6","F4","A6"]},
+    {"id":"pace_contrast","requires":["tempo_change"],"forbids":[],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"用停留和快慢差形成重音","readback":"具体时段及关键状态，不能套固定百分比","sources":["P1","P4","P5","U1"]},
+    {"id":"selective_motion_blur","requires":["brief_fast_motion","blur_supported","critical_pose_readable"],"forbids":["critical_occluded"],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"短暂速度表现，关键证据不被吞没","readback":"模糊作用对象、时间阶段、仍清楚的证据","sources":["U1","P5"]},
+    {"id":"frame_reference","requires":["stable_landmark","screen_displacement"],"forbids":["mandatory_new_view"],"modes":["locked"],"purpose":"以不变构图和地标显示相对位置变化","readback":"前后画面锚点及世界方向，非实际距离估算","sources":["U1","P2","P6"]},
+    {"id":"edge_exit","requires":["exit_in_script","exit_clear"],"forbids":["continuing_evidence_outside"],"modes":["locked","moving","cut_to_locked"],"purpose":"可读入画/离画；后续不可见状态有交代","readback":"出画方向、后续是否需跟拍或承接","sources":["U1","A3"]},
+    {"id":"prop_state_turn","requires":["prop_change_in_script","prop_consequence"],"forbids":["critical_occluded"],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"已存在的道具归属/状态改变作为叙事重音","readback":"前后归属和角色反应；不增加新事件","sources":["U1","P1","P6"]},
+    {"id":"reaction_anchor","requires":["reaction_in_script","reaction_cue"],"forbids":[],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"稳定观察或反应作为注意锚点；不凭静止暗示时间跳跃","readback":"知情刺激、表演证据和时间关系","sources":["U1","P1","P6","F3"]},
+    {"id":"continuous_pressure","requires":["continuous_change","critical_pose_readable","duration_supported"],"forbids":["critical_occluded"],"modes":["locked","moving","optical"],"purpose":"长镜以持续状态变化维持张力","readback":"关键节拍、起末状态和时长估算","sources":["U1","F4","F5","A4","A6"]},
+    {"id":"motivated_reveal","requires":["motion_purpose","view_supported","destination_clear"],"forbids":[],"modes":["moving"],"purpose":"移动镜头提供不可替代的新信息或主观效果","readback":"新信息、路径、终点和参考依据","sources":["F2","F3","A1","A2"]},
+    {"id":"detail_or_result_cut","requires":["cut_purpose","continuity_supported","cut_allowed","destination_clear"],"forbids":[],"modes":["cut_to_locked"],"purpose":"按信息或叙事重音切入，不靠切镜掩盖因果缺失","readback":"新信息、起落幅、事件ID及声音衔接","sources":["F1","F5","A4","A6"]},
+    {"id":"settle_payoff","requires":["result_in_script","critical_pose_readable"],"forbids":[],"modes":["locked","moving","optical","cut_to_locked"],"purpose":"结束姿态、真实结果或余波有可读时间","readback":"具体结果与继承，不承诺封面或完播","sources":["U1","P1","P4","P5"]}
+  ]
+}

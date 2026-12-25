@@ -1,6 +1,7 @@
 'use strict';
 const {auditChain}=require('./combat-chain.cjs');
 const stagingGate=require('./staging-performance.cjs');
+const cameraChoice=require('./camera-choice.cjs');
 // Declared-evidence preflight only. Does not parse or score natural-language scripts.
 const {auditPrompt}=require('./visual-prompt.cjs');
 const {auditViews}=require('./shot-view.cjs');
@@ -165,7 +166,9 @@ function checkPlan(plan, catalog) {
   for(const s of shotIds) if(!covered.has(s)) err('plan','D_UNCOVERED_SHOT',s);
   const staging=stagingGate.audit(plan,err,wait);
   if(stagingGate.active(plan))routes.add(stagingGate.ref);
-  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,actions,staging,routes:[...routes].sort(),beats:results};
+  const camera_choices=cameraChoice.audit(plan,true,err,wait);
+  if(cameraChoice.active(plan)){routes.add(cameraChoice.ref);routes.add(cameraChoice.dataRef);}
+  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,actions,staging,camera_choices,routes:[...routes].sort(),beats:results};
 }
 // First pass: select references and candidate methods from declared plot features.
 // This does not select a technique or authorize execution.
@@ -195,9 +198,11 @@ function routeDraft(plan,catalog,focus) {
   if(focus!==undefined&&!actions.length&&!errors.length&&!pending.length)errors.push('unknown or unplanned action');
   if(focus!==undefined&&(errors.length||pending.length))return {status:errors.length?'BLOCKED':'REVIEW',errors,pending,actions:[]};
   if(stagingGate.active(plan))routes.add(stagingGate.ref);
+  const camera_choices=cameraChoice.audit(plan,false,(where,code,detail)=>errors.push({where,code,detail}),(where,code,detail)=>pending.push({where,code,detail}));
+  if(cameraChoice.active(plan)){routes.add(cameraChoice.ref);routes.add(cameraChoice.dataRef);}
   const selected=focus===undefined?beats:beats.filter(b=>actions.some(a=>a.beat===b.beat_id));
-  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,actions,
-    routes:focus===undefined?[...routes].sort():[...new Set([...selected.flatMap(b=>b.read_references),...(stagingGate.active(plan)?[stagingGate.ref]:[])])],beats:selected};
+  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,actions,camera_choices:focus===undefined?camera_choices:camera_choices.filter(c=>selected.some(b=>b.beat_id===c.beat)),
+    routes:focus===undefined?[...routes].sort():[...new Set([...selected.flatMap(b=>b.read_references),...(stagingGate.active(plan)?[stagingGate.ref]:[]),...(cameraChoice.active(plan)?[cameraChoice.ref,cameraChoice.dataRef]:[])])],beats:selected};
 }
 function runFixtures(fixtures,catalog) {
   return fixtures.map(f=>{
