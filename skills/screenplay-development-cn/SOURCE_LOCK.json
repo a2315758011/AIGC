@@ -1,6 +1,6 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "date": "2026-12-25",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -65,6 +65,12 @@
       "package_path": "references/文武戏场次决策-V1.md",
       "git_blob_sha": "bd74276f8efc3bbfed34a6d4d863d52f24ac29c1",
       "characters": 6947
+    },
+    {
+      "source_path": "docs/剧本研发/内容文学-大众共鸣叙事底层模型/67_观众情绪牵引与危机编排方法-V1.0.md",
+      "package_path": "references/观众情绪牵引与危机编排方法-V1.0.md",
+      "git_blob_sha": "4dbc49f1ddfeb082f9366ad07b60cea003c197e1",
+      "characters": 10006
     }
   ]
 }
