@@ -1,7 +1,7 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.3",
-  "date": "2026-12-23",
+  "version": "1.2.4",
+  "date": "2026-12-25",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "剧本编写与审稿核心规则。项目事实和题材模板按需从仓库读取。",
