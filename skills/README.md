@@ -58,6 +58,10 @@
 
 - [多宫格视觉分镜联系表工具](../tools/storyboard-contact-sheet/README.md)：将已批准的独立画格按权威镜头顺序排成 2×2、3×3、3×4、4×3、5×5 联系表；不替代分镜导演或正式漫画页面制作。
 
+## 文戏导演专项
+
+- [wenxi-director-cn](./wenxi-director-cn/) 0.1.0 prototype：场面动力、话轮策略、表演可视化、听者反应、沉默、节奏和正式分镜交接。规则原文与离线快照均随包提供；真实模型生图/视频与学员端安装仍未验证。
+
 ## 分镜专项
 
 - [storyboard-director-cn](./storyboard-director-cn/)：分镜导演与独立自检技能，保留原有版本和程序校验资产。

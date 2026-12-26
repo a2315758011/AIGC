@@ -73,6 +73,7 @@
 - [欧美漫画平台规格与 AI 商业化规则](./docs/Deepresearch/2026-11-02_欧美漫画平台规格与AI商业化规则研究.md)：核对 Tapas、WEBTOON、GlobalComix、KDP 的上传规格、AI 披露、变现和提现限制。
 - [AI 生图/视频工具免费额度与订阅对比（2026 Q4）](./01-模型研究/免费额度与订阅对比.md)：模型工具层的订阅价格、免费额度/积分、水印门槛与商用授权；与上面的发行平台规则研究互补。
 - [文戏型 AI 漫剧制作方法研究（2026 Q4）](./02-导演专项/文戏型漫剧.md)：文戏分镜、情绪表演、双人对手戏、节奏控制与生图表现力证据；对照 V2.10.6 和 storyboard-director-cn，明确文戏专项 Skill 的增量边界。
+- [wenxi-director-cn 文戏导演 Skill（0.1.0 原型）](./skills/wenxi-director-cn/)：场面动力、话轮导演、听者反应、沉默设计与节奏编排；正式镜头仍交由 storyboard-director-cn。真实模型 A/B 与客户端安装尚未验证。
 - [平台导出配置登记表](./skills/comic-production-director-cn/references/平台导出配置登记表-V1.json)：机器可读的平台输出规格与政策状态，显式保留冲突和未验证字段。
 - [专业欧美漫画排字与页面阅读规则](./docs/专业欧美漫画排字与页面阅读规则-V1.md)：参考 Clip Studio Paint、Blambot 等专业资料，规范对白顺序、气泡尾巴、密度、字体与移动端阅读。
 
