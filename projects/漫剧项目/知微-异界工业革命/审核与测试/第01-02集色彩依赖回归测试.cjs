@@ -1,0 +1,2 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+for(const [ep,count] of [['01',25],['02',34]]){const s=fs.readFileSync(path.join(__dirname,'..','分镜脚本','第'+ep+'集分镜脚本-排版修订稿-V0.2.md'),'utf8');assert.equal((s.match(/^### \d{2}｜/gm)||[]).length,count);assert.equal((s.match(/^### CK\d+@V0\.1｜/gm)||[]).length,6);assert.equal((s.match(/^【色卡】/gm)||[]).length,0);console.log(ep,'PASS');}
