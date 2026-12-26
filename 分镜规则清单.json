@@ -30,26 +30,34 @@
       "分镜文本审核状态",
       "SCG结构校验状态",
       "事件时间账本校验状态",
-      "实际视频生成测试状态"
+      "实际视频生成测试状态",
+      "色彩设计文字审核状态",
+      "静态色彩参考审核状态",
+      "跨镜动态色彩验收状态",
+      "实际调色导出验证状态"
     ],
     "fail_closed_scope": "规则正文缺失、严重剧情问题或必需验证未完成，不因单次 GitHub fetch 失败自动禁止全部文本工作；离线来源与在线最新版核验分别标记。"
   },
   "delivery": {
     "online_mode": "默认按 main 最新清单动态加载 required 规则；支持 blob/raw/API/浏览器可用渠道",
-    "offline_mode": "学员无联网工具时上传完整离线规则包到聊天，模型确认读到两份全文即可做文本任务",
+    "offline_mode": "学员无联网工具时上传完整离线规则包到聊天，模型确认读到两份全文即可做文本任务；正式分镜还须读取色彩与光影专项全文，旧离线只有两份主规则仅可做提案/草案，不得称新色彩依赖通过。",
     "offline_bundle_path": "学员分镜双规则完整版.md",
-    "offline_provenance": "离线完整规则包原样包含两份规则全文；编写规则 Git blob SHA=cee71faa7be8aef9daea40b31b4b9380a4ebae51；自检规则 Git blob SHA=6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b。离线快照不等于在线最新版核验。",
+    "offline_provenance": "离线完整规则包原样包含两份规则全文；编写规则 Git blob SHA=cee71faa7be8aef9daea40b31b4b9380a4ebae51；自检规则 Git blob SHA=6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b。离线快照不等于在线最新版核验。 色彩与光影专项附录以源 SHA 锁定；旧包不得宣称当前色彩依赖已读。",
     "no_tools_policy": "无法读取外部 URL 不等于无效规则；有完整离线正文则允许执行已具备的文本任务；没有全文则阻断规则已加载/正式验收结论",
     "offline_bundle_version": "V2.10.10",
     "offline_bundle_rule_blob_sha": {
       "writing": "cee71faa7be8aef9daea40b31b4b9380a4ebae51",
       "self_check": "6f479d2ab5e5f3ccaf7d98f9bb16f248a9714d8b"
+    },
+    "offline_supplemental_rule_blob_sha": {
+      "docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md": "c34b1184593f1252324c12968b650e3ed50793ff",
+      "docs/知识体系/镜头导演专项决策-V1.md": "479ada93fdd7022c19506c1f39abdf3843b6a0cb"
     }
   },
   "source_version": "V2.10.10",
   "skill": {
     "path": "skills/storyboard-director-cn/SKILL.md",
-    "version": "1.3.11",
+    "version": "1.3.12",
     "source_version": "V2.10.10",
     "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json"
   },
@@ -127,12 +135,18 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "22bc77b2bbd2244c07becc6ba5b46cb33f85fb43"
+      "git_blob_sha": "102807e2824b88562b61dfd99fef9eb02092fb13"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
       "required_when": "文戏、逐镜光影、声音或复杂镜头技巧比选",
-      "git_blob_sha": "f5c103ca36ffaf3a90fefcc5af48feb76ecbc7a9"
+      "git_blob_sha": "479ada93fdd7022c19506c1f39abdf3843b6a0cb"
+    },
+    {
+      "path": "docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md",
+      "version": "V1.0",
+      "required_when": "正式分镜制作、终稿审核、跨场景视觉连续性审核；旧稿只审识别色彩依赖缺口；仅剧本、资产、纯排版不启动完整色彩链",
+      "git_blob_sha": "c34b1184593f1252324c12968b650e3ed50793ff"
     },
     {
       "path": "docs/知识体系/镜头技巧决策目录-V1.json",

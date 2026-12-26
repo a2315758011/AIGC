@@ -3,7 +3,7 @@ name: storyboard-director-cn
 description: 面向中文AI短剧、AI漫剧、真人短视频的分镜编写与独立质检。当用户要求生成、继续、修改、审核或修复分镜时调用。离线内含完整主指令与自检规则 V2.10.10。
 compatibility: 支持读取本技能目录及 references 文件的 AI 客户端；无需 GitHub、联网、MCP 或登录。Node.js 用于 SCG 结构校验、面部表演连续性预检，以及高风险动作时序的结构化事件校验。
 metadata:
-  version: "1.3.11"
+  version: "1.3.12"
   source_version: "V2.10.10"
   language: "zh-CN"
 ---
@@ -12,7 +12,7 @@ metadata:
 
 成片观看比例在拆镜前确认。默认推荐 9:16，未确认只问一次，用户明确指定或本版已确认直接沿用。双版共用剧情与站位，分开设计机位、景别、切点和时长。只做资产跳过，只审旧稿标明缺口。制作镜头先读 [画幅与运镜](references/画幅与运镜.md)，遇施法再读 [技能释放](references/技能释放与法术VFX提示词规范-V1.md) 第 6.1 节。两份均为本包快照。
 
-正式分镜制作、终稿审核或跨场景视觉连续性审核，必须读取仓库权威规范 [分镜色彩圣经与 Color Key 依赖](../../docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md)。先继承/建立项目 Color Bible 和场景 Color Key，再把逐镜 Shot Color/Lighting Notes 写回原镜头；同时遵守 [镜头导演专项决策 §2](../../docs/知识体系/镜头导演专项决策-V1.md) 的物理光源与逐镜光影规则。只审旧稿时报告缺失，不假称已补齐；只有文字设计不得报告图像或动态连续性通过。
+正式分镜制作、终稿审核或跨场景视觉连续性审核，必须读取仓库权威规范 [分镜色彩圣经与 Color Key 依赖](references/分镜色彩圣经与ColorKey依赖-V1.md)。先继承/建立项目 Color Bible 和场景 Color Key，再把逐镜 Shot Color/Lighting Notes 写回原镜头；同时遵守 [镜头导演专项决策 §2](references/镜头导演专项决策-V1.md) 的物理光源与逐镜光影规则。仓库运行核对同名权威源与 SOURCE_LOCK；离线包读取本地完整快照，不要求联网。只审旧稿时报告缺失，不假称已补齐；只有文字设计不得报告图像或动态连续性通过。
 
 ## 人物表演交接
 

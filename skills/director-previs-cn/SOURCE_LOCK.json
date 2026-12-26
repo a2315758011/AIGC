@@ -104,13 +104,13 @@
     },
     {
       "package": "storyboard-director-cn",
-      "version": "1.3.11",
+      "version": "1.3.12",
       "source_version": "V2.10.10",
       "path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade",
+      "git_blob_sha": "a132fa318c75a1fdb5ea9dc6b5be471080f485f2",
       "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json",
-      "source_lock_version": "1.3.11",
-      "source_lock_git_blob_sha": "b9f49c88c41bd74a9f62577c7fa932a49387319b",
+      "source_lock_version": "1.3.12",
+      "source_lock_git_blob_sha": "48208bc9bf269373b60a1e45d5379f8033425e91",
       "authority": "正式分镜、人物站位/朝向/视线、根节点走位、路径时间、事件时长、跨镜面部表演与生成段落连续性"
     },
     {
@@ -185,7 +185,7 @@
       "source_lock_path": "skills/live-action-safety-storyboard-cn/SOURCE_LOCK.json",
       "authority": "真人影视实拍风格锁定、GPT原生生图虚构暴力风险诊断、合规非图像化视觉转换和逐镜修复",
       "source_lock_version": "1.0.2",
-      "source_lock_git_blob_sha": "bf5248eeacdc7fb471ab9cf28e08d0f19abb382e"
+      "source_lock_git_blob_sha": "91e2775ecd5d65db7d44be32a8851d72a63bf329"
     },
     {
       "package": "storyboard-facial-performance-preflight",
@@ -205,9 +205,9 @@
   "excluded_candidates": [
     {
       "package": "manju-director-cn",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "source_version": "V2.10.10",
-      "source_lock_git_blob_sha": "d5de33b231d07c19cf2a5b0f458b9f4f89192c2f",
+      "source_lock_git_blob_sha": "4a249e4d8eee0d4f940de38cfb62dda9ea362280",
       "reason": "离线快照已刷新到 main 的 V2.10.10 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
     }
   ],
@@ -333,14 +333,14 @@
     "scene-realism-director-cn/tests/evidence/CLASSROOM-CN-4X5-001-Windows-Node-Validation-20261101.json": "20b46c4ea202338c1f01af0ddb3da5a3d366d738",
     "director-previs-cn/tests/fixtures/教室跨技能导演统筹夹具.json": "061fbac218816168c44d1d3465956b2f28323d97",
     "director-previs-cn/scripts/validate_director_previs.js": "2cb90e4526a53378720ba7714c6d643f0ac6d1f3",
-    "director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "fa4ff578bc736e474a9bb4131ed5a16e0fcd86d9",
-    "director-previs-cn/tests/templates/导演统筹实验结果模板-V1.json": "f6d742aade38769ebdd4364088cf8591b071cc68",
+    "director-previs-cn/tests/导演统筹工作流A-B实验协议-V1.md": "0f6144b4c6aefb89ef9343a37c10f43eb7f661ec",
+    "director-previs-cn/tests/templates/导演统筹实验结果模板-V1.json": "1e6a2224268c0186d2b3353f9f33d9d0509a1261",
     "projects/漫剧场景数据库/CLASSROOM-CN-4X5-001/导演走位预演计划_V1.json": "0343d82c039b2466c147e4551df9005a46fd57d0",
     "storyboard-director-cn/scripts/validate-facial-performance-continuity.cjs": "f16751969287acf39b20cdd53285dbe692acf61b",
     "storyboard-director-cn/tests/面部表演连续性回归样例-V1.json": "15c55246188cd8a9c612587dda1473b717be1480",
     "storyboard-director-cn/references/分镜SCG数据契约-V1.md": "9b0408693743133b780241177409a95acc1ff0d4"
   },
-  "storyboard_skill_version": "1.3.11",
+  "storyboard_skill_version": "1.3.12",
   "director_previs_version": "1.4.6",
   "storyboard_scg_contract_version": "1.1.0",
   "storyboard_facial_preflight_version": "V1.1",
