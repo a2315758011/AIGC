@@ -1,5 +1,10 @@
 'use strict';
+const {auditChain}=require('./combat-chain.cjs');
+const stagingGate=require('./staging-performance.cjs');
+const cameraChoice=require('./camera-choice.cjs');
 // Declared-evidence preflight only. Does not parse or score natural-language scripts.
+const {auditPrompt}=require('./visual-prompt.cjs');
+const {auditViews}=require('./shot-view.cjs');
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
 const strArray = x => Array.isArray(x) && x.every(nonempty);
@@ -68,6 +73,8 @@ function checkPlan(plan, catalog) {
   if (['script','assets'].includes(plan.scope)) {
     return {status:'NOT_APPLICABLE',errors,pending,routes:[],beats:[]};
   }
+  auditChain(plan,true,err,wait);
+  const actions=errors.length||pending.length?[]:require('./combat-cards.cjs').inspect(plan,true,err,wait);
   const features = catalog.features, methods = new Map(catalog.methods.map(x=>[x.id,x]));
   const authorizedPaths = new Set([...Object.values(features).flatMap(x=>x.routes),...catalog.methods.flatMap(x=>x.routes)]);
   const types = ['dialogue','combat','functional','mixed','transition'];
@@ -77,7 +84,7 @@ function checkPlan(plan, catalog) {
   if (!strArray(plan.shot_ids) || !plan.shot_ids.length || !unique(plan.shot_ids)) err('plan','D_SHOTS','unique source shot_ids required');
   const shotIds = new Set(strArray(plan.shot_ids)?plan.shot_ids:[]);
   if (!Array.isArray(plan.beats) || plan.beats.length===0) err('plan','D_BEATS','no decision beats declared');
-  const ids = new Set(), covered = new Set(), states = new Map();
+  const ids = new Set(), covered = new Set(), states = new Map(), links = new Map();
   for (const [i,b] of (Array.isArray(plan.beats)?plan.beats:[]).entries()) {
     const where = 'beat:'+(nonempty(b?.id)?b.id:i);
     const selected = new Set(), selectedMethods = new Set(), chosen = new Set(), customFeatures = new Set();
@@ -91,6 +98,7 @@ function checkPlan(plan, catalog) {
     if (!catalog.declared_outcomes.includes(b.outcome)) err(where,'D_OUTCOME','unknown outcome');
     if (!strArray(b.features)||!unique(b.features)||b.features.some(x=>!tags.has(x))) err(where,'D_FEATURES','unknown or duplicate features');
     const fs = new Set(strArray(b.features)?b.features:[]);
+    auditViews(b,links,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
     auditSource(b,true,states,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
     // "combat" means a fictional combat beat; mixed is also a valid coexistence label.
     if (b.type==='combat'&&!fs.has('combat')) err(where,'D_TYPE_FEATURE','combat beat missing combat feature');
@@ -149,18 +157,28 @@ function checkPlan(plan, catalog) {
         if (!relevant.some(x=>designs[x]?.state==='blocked')) err(where,'D_REQUIRED_METHOD',f+' needs one matching expression or reviewed custom');
       }
     }
-    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort()});
+    const projection=Array.isArray(b.views)?b.views.map(v=>({
+      shot_id:v?.shot_id,geometry:v?.layout===undefined?'NOT_RUN':'SUBMITTED',
+    })):[];
+    const visual_checks=auditPrompt(plan,b,(c,d)=>err(where,c,d),(c,d)=>wait(where,c,d));
+    results.push({beat_id:b.id,shot_ids:b.shot_ids,read_references:[...selected].sort(),projection,visual_checks});
   }
   for(const s of shotIds) if(!covered.has(s)) err('plan','D_UNCOVERED_SHOT',s);
-  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,routes:[...routes].sort(),beats:results};
+  const staging=stagingGate.audit(plan,err,wait);
+  if(stagingGate.active(plan))routes.add(stagingGate.ref);
+  const camera_choices=cameraChoice.audit(plan,true,err,wait);
+  if(cameraChoice.active(plan)){routes.add(cameraChoice.ref);routes.add(cameraChoice.dataRef);}
+  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'CONTRACT_OK',errors,pending,actions,staging,camera_choices,routes:[...routes].sort(),beats:results};
 }
 // First pass: select references and candidate methods from declared plot features.
 // This does not select a technique or authorize execution.
-function routeDraft(plan,catalog) {
+function routeDraft(plan,catalog,focus) {
   if(!plain(plan)||!catalog.scopes.includes(plan.scope))return {status:'BLOCKED',errors:['unknown scope'],routes:[],beats:[]};
   if(['script','assets'].includes(plan.scope))return {status:'NOT_APPLICABLE',errors:[],routes:[],beats:[]};
   const routes=new Set(),errors=[],beats=[],pending=[],states=new Map();
   if(!nonempty(plan.script_version)||!nonempty(plan.scope_ref)||!Array.isArray(plan.beats)||!plan.beats.length)errors.push('missing script version/scope/beat evidence');
+  auditChain(plan,false,(where,code,detail)=>errors.push({where,code,detail}),
+    (where,code,detail)=>pending.push({where,code,detail}));
   const tags=new Set([...Object.keys(catalog.features),...catalog.declared_tags]);
   for(const b of Array.isArray(plan.beats)?plan.beats:[]){
     if(!plain(b)||!nonempty(b.id)||!nonempty(b.source_ref)||!nonempty(b.viewer_goal)||!nonempty(b.observable_evidence)||!strArray(b.features)||!unique(b.features)||b.features.some(f=>!tags.has(f))||!catalog.declared_outcomes.includes(b.outcome)){
@@ -174,7 +192,17 @@ function routeDraft(plan,catalog) {
     const candidate_methods=catalog.methods.filter(m=>m.requires.every(f=>fs.has(f))&&!(m.forbids||[]).some(f=>fs.has(f))&&(!m.outcomes||m.outcomes.includes(b.outcome))).map(m=>({id:m.id,dimension:m.dimension,capabilities_to_check:m.capabilities||[],read_if_selected:m.routes}));
     beats.push({beat_id:b.id,read_references:[...refs].sort(),required_designs:[...required],candidate_methods});
   }
-  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,routes:[...routes].sort(),beats};
+  const actions=errors.length||pending.length?[]:require('./combat-cards.cjs').inspect(plan,false,
+    (where,code,detail)=>errors.push({where,code,detail}),
+    (where,code,detail)=>pending.push({where,code,detail}),focus);
+  if(focus!==undefined&&!actions.length&&!errors.length&&!pending.length)errors.push('unknown or unplanned action');
+  if(focus!==undefined&&(errors.length||pending.length))return {status:errors.length?'BLOCKED':'REVIEW',errors,pending,actions:[]};
+  if(stagingGate.active(plan))routes.add(stagingGate.ref);
+  const camera_choices=cameraChoice.audit(plan,false,(where,code,detail)=>errors.push({where,code,detail}),(where,code,detail)=>pending.push({where,code,detail}));
+  if(cameraChoice.active(plan)){routes.add(cameraChoice.ref);routes.add(cameraChoice.dataRef);}
+  const selected=focus===undefined?beats:beats.filter(b=>actions.some(a=>a.beat===b.beat_id));
+  return {status:errors.length?'BLOCKED':pending.length?'REVIEW':'ROUTE_CANDIDATES',errors,pending,actions,camera_choices:focus===undefined?camera_choices:camera_choices.filter(c=>selected.some(b=>b.beat_id===c.beat)),
+    routes:focus===undefined?[...routes].sort():[...new Set([...selected.flatMap(b=>b.read_references),...(stagingGate.active(plan)?[stagingGate.ref]:[]),...(cameraChoice.active(plan)?[cameraChoice.ref,cameraChoice.dataRef]:[])])],beats:selected};
 }
 function runFixtures(fixtures,catalog) {
   return fixtures.map(f=>{
@@ -200,7 +228,7 @@ if(require.main===module) {
     console.log(JSON.stringify({count:results.length,passed:results.filter(r=>r.pass).length,results},null,2));
     if(results.some(r=>!r.pass)) process.exitCode=1;
   } else if(arg==='--route' && process.argv[3]) {
-    const output=routeDraft(JSON.parse(fs.readFileSync(process.argv[3],'utf8')),catalog);
+    const output=routeDraft(JSON.parse(fs.readFileSync(process.argv[3],'utf8')),catalog,process.argv[4]);
     console.log(JSON.stringify(output,null,2));
     if(output.status==='BLOCKED')process.exitCode=1;
     else if(output.status==='REVIEW')process.exitCode=2;

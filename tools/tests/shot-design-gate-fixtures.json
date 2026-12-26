@@ -465,14 +465,39 @@
             "result": "miss",
             "balance": "双方尚能继续",
             "target": "对手肩外侧空处",
-            "path": "发光点至肩外，继续远去"
+            "path": "发光点至肩外，继续远去",
+            "relation": "擦过"
           },
           "feedback": {
             "response": "光束掠过，对手未遭撞击",
             "cost": "未规定消耗",
             "carry": "护具完好",
             "review": "没有命中响应"
-          }
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "擦过",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "肩部近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "光束入画",
+              "end": "掠过肩外",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "光束",
+                "肩缘"
+              ],
+              "required": [
+                "光束",
+                "肩缘"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -564,14 +589,39 @@
             "result": "miss",
             "balance": "双方尚能继续",
             "target": "对手肩外侧空处",
-            "path": "发光点至肩外，继续远去"
+            "path": "发光点至肩外，继续远去",
+            "relation": "擦过"
           },
           "feedback": {
             "response": "光束掠过，对手未遭撞击",
             "cost": "未规定消耗",
             "carry": "护具完好",
             "review": "没有命中响应"
-          }
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "擦过",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "肩部近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "光束入画",
+              "end": "掠过肩外",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "光束",
+                "肩缘"
+              ],
+              "required": [
+                "光束",
+                "肩缘"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -665,14 +715,39 @@
             "result": "miss",
             "balance": "双方尚能继续",
             "target": "对手肩外侧空处",
-            "path": "发光点至肩外，继续远去"
+            "path": "发光点至肩外，继续远去",
+            "relation": "擦过"
           },
           "feedback": {
             "response": "光束掠过，对手未遭撞击",
             "cost": "未规定消耗",
             "carry": "护具完好",
             "review": "没有命中响应"
-          }
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "擦过",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "肩部近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "光束入画",
+              "end": "掠过肩外",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "光束",
+                "肩缘"
+              ],
+              "required": [
+                "光束",
+                "肩缘"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -763,14 +838,47 @@
             "result": "hit",
             "balance": "双方尚能继续",
             "target": "护具外层",
-            "path": "正面触及护具"
+            "path": "正面触及护具",
+            "relation": "正面触甲",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
           },
           "feedback": {
             "response": "守方退步",
             "cost": "攻方收拳",
             "carry": "保留后退位置",
-            "review": "后退前已有接触"
-          }
+            "review": "后退前已有接触",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "正面触甲",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "侧面接触近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "拳甲尚未接触",
+              "end": "护具随守方后移",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "拳峰",
+                "护具"
+              ],
+              "required": [
+                "拳峰",
+                "护具"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -861,14 +969,47 @@
             "result": "hit",
             "balance": "双方尚能继续",
             "target": "护具外层",
-            "path": "正面触及护具"
+            "path": "正面触及护具",
+            "relation": "正面触甲",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
           },
           "feedback": {
             "response": "守方退步",
             "cost": "攻方收拳",
             "carry": "保留后退位置",
-            "review": "后退前已有接触"
-          }
+            "review": "后退前已有接触",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "正面触甲",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "侧面接触近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "拳甲尚未接触",
+              "end": "护具随守方后移",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "拳峰",
+                "护具"
+              ],
+              "required": [
+                "拳峰",
+                "护具"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -966,14 +1107,47 @@
             "result": "hit",
             "balance": "双方尚能继续",
             "target": "护具外层",
-            "path": "正面触及护具"
+            "path": "正面触及护具",
+            "relation": "正面触甲",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
           },
           "feedback": {
             "response": "守方退步",
             "cost": "攻方收拳",
             "carry": "保留后退位置",
-            "review": "后退前已有接触"
-          }
+            "review": "后退前已有接触",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "正面触甲",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "侧面接触近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "拳甲尚未接触",
+              "end": "护具随守方后移",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "拳峰",
+                "护具"
+              ],
+              "required": [
+                "拳峰",
+                "护具"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1065,14 +1239,47 @@
             "result": "hit",
             "balance": "双方尚能继续",
             "target": "护具外层",
-            "path": "正面触及护具"
+            "path": "正面触及护具",
+            "relation": "正面触甲",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
           },
           "feedback": {
             "response": "守方退步",
             "cost": "攻方收拳",
             "carry": "保留后退位置",
-            "review": "后退前已有接触"
-          }
+            "review": "后退前已有接触",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "正面触甲",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "侧面接触近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "拳甲尚未接触",
+              "end": "护具随守方后移",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "拳峰",
+                "护具"
+              ],
+              "required": [
+                "拳峰",
+                "护具"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2081,14 +2288,47 @@
             "result": "hit",
             "balance": "双方尚能继续",
             "target": "护具外层",
-            "path": "正面触及护具"
+            "path": "正面触及护具",
+            "relation": "正面触甲",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
           },
           "feedback": {
             "response": "守方退步",
             "cost": "攻方收拳",
             "carry": "保留后退位置",
-            "review": "后退前已有接触"
-          }
+            "review": "后退前已有接触",
+            "axis": [
+              "拳峰",
+              "护具"
+            ]
+          },
+          "views": [
+            {
+              "shot_id": "S01",
+              "relation": "正面触甲",
+              "camera": "动作轴侧面拍向守方肩线",
+              "frame": "侧面接触近景",
+              "facing": "守方面朝画左，注视来向",
+              "screen": "画左向右",
+              "start": "拳甲尚未接触",
+              "end": "护具随守方后移",
+              "occlusion": "轮廓分开，未遮挡",
+              "visible": [
+                "拳峰",
+                "护具"
+              ],
+              "required": [
+                "拳峰",
+                "护具"
+              ],
+              "offscreen": [
+                "脚"
+              ]
+            }
+          ]
         }
       ]
     },
