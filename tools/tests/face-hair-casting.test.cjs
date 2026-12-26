@@ -24,4 +24,41 @@ test('wrong selection',()=>bad((a,h)=>h.selected_id='3','FH_SELECTION'));
 test('not approved master',()=>bad((a,h)=>h.claimed_master=true,'FH_APPROVAL'));
 test('valid single candidate',()=>{const q=structuredClone(p),h=q.assets[0].face_hair;h.requested_count=1;h.profiles.pop();delete h.compare;assert.equal(audit(q,true).status,'CONTRACT_OK');});
 test('scene does not load casting',()=>assert(!resolve({kind:'environment',medium:'anime2d',signals:[]}).some(c=>c.id==='face_hair_casting')));
+// The observed image comparison is required only for multi-candidate image delivery.
+const imagePlan=(variation='both',count=2)=>{
+  const q=structuredClone(p),a=q.assets[0],h=a.face_hair;
+  q.delivery='image';
+  h.variation=variation;h.requested_count=count;
+  h.profiles=Array.from({length:count},(_,i)=>profile(String(i+1),variation==='hair_only'?'F':'F'+i,variation==='face_only'?'H':'H'+i));
+  a.image_review={status:'reviewed',ref:'board-v2',evidence:'actual board inspected'};
+  h.visual_compare={status:'reviewed',reviewer:'human/visual reviewer',board_ref:'board-v2',rows:h.profiles.map((x,i)=>({
+    id:x.id,image_ref:'board-v2#'+x.id,
+    face_group:variation==='hair_only'?'face-fixed':'face-'+i,
+    hair_group:variation==='face_only'?'hair-fixed':'hair-'+i,
+    face_evidence:'observed cheek and jaw '+i,hair_evidence:'observed part and silhouette '+i
+  }))};
+  return q;
+};
+const badImage=(q,edit,code)=>{
+  edit(q.assets[0],q.assets[0].face_hair,q.assets[0].face_hair.visual_compare);
+  const r=audit(q,true);
+  assert([...r.pending,...r.errors].some(x=>x.code===code),JSON.stringify(r));
+  assert.notEqual(r.status,'CONTRACT_OK');
+};
+test('actual both passes declared review',()=>assert.equal(audit(imagePlan(),true).status,'CONTRACT_OK'));
+test('actual review missing despite prompt difference',()=>badImage(imagePlan(),(a,h)=>delete h.visual_compare,'FH_ACTUAL_COMPARE'));
+test('actual wrong board revision',()=>badImage(imagePlan(),(a,h,v)=>v.board_ref='board-v1','FH_ACTUAL_COMPARE'));
+test('actual rows missing',()=>badImage(imagePlan(),(a,h,v)=>v.rows.pop(),'FH_ACTUAL_COMPARE'));
+test('actual evidence missing',()=>badImage(imagePlan(),(a,h,v)=>delete v.rows[0].hair_evidence,'FH_ACTUAL_ROW'));
+test('actual repeated cell',()=>badImage(imagePlan(),(a,h,v)=>v.rows[1].image_ref=v.rows[0].image_ref,'FH_ACTUAL_IMAGE_REPEAT'));
+test('actual repeated candidate ID',()=>badImage(imagePlan(),(a,h,v)=>v.rows[1].id=v.rows[0].id,'FH_ACTUAL_ROW'));
+test('actual face repeat despite distinct prompts',()=>badImage(imagePlan(),(a,h,v)=>v.rows[1].face_group=v.rows[0].face_group,'FH_ACTUAL_FACE_REPEAT'));
+test('actual four out of ten hair silhouettes collide',()=>badImage(imagePlan('both',10),(a,h,v)=>[0,2,5,9].forEach(i=>v.rows[i].hair_group='same wave and nape'),'FH_ACTUAL_HAIR_REPEAT'));
+test('user-reported repeated hair prevents false pass from model grouping',()=>badImage(imagePlan('both',10),(a,h,v)=>v.user_repeats=[{dimension:'hair',ids:['1','3','6','10'],evidence:'user inspected finished board'}],'FH_USER_REPEAT'));
+test('invalid user group cannot pass',()=>badImage(imagePlan(),(a,h,v)=>v.user_repeats=[{dimension:'hair',ids:['1','999'],evidence:'wrong candidate'}],'FH_FEEDBACK_FORMAT'));
+test('hair-only valid actual visual compare',()=>assert.equal(audit(imagePlan('hair_only'),true).status,'CONTRACT_OK'));
+test('hair-only actual face drift',()=>badImage(imagePlan('hair_only'),(a,h,v)=>v.rows[1].face_group='new face','FH_ACTUAL_FACE_DRIFT'));
+test('face-only valid actual visual compare',()=>assert.equal(audit(imagePlan('face_only'),true).status,'CONTRACT_OK'));
+test('face-only actual hair drift',()=>badImage(imagePlan('face_only'),(a,h,v)=>v.rows[1].hair_group='new hair','FH_ACTUAL_HAIR_DRIFT'));
+test('single image not forced into multi-candidate grouping',()=>{const q=imagePlan('both',1);delete q.assets[0].face_hair.visual_compare;delete q.assets[0].face_hair.compare;assert.equal(audit(q,true).status,'CONTRACT_OK');});
 console.log('Face/hair casting: '+n+'/'+n+' passed (declared profiles, no real image assessment)');

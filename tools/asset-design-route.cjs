@@ -41,7 +41,7 @@ function audit(plan,final=false){
   const chosen=resolve(a);
   const row={asset:a.id,source_ref:a.source_ref,cards:chosen.map(c=>({id:c.id,terms:c.terms,output:c.output,check:c.check,exclude:c.exclude,sources:c.sources,rating:c.rating,depends:c.depends,specialized_reference:c.specialized_reference,specialized_research:c.specialized_research})),read_only_source:D.source};
   items.push(row);
-  if(casting.applicable(a))row.face_hair=casting.audit(a,final,fail,wait);
+  if(casting.applicable(a))row.face_hair=casting.audit(a,final,fail,wait,plan.delivery);
   if(!final)continue;
   if(!Array.isArray(a.results)){wait(a.id,'A_RESULT','missing card readback');continue;}
   const remaining=new Set(chosen.map(c=>c.id));

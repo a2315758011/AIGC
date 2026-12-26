@@ -10,7 +10,7 @@ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>x.trim().replace(/\s+/g,'').toLowerCase();
 const signature=(x,keys)=>keys.map(k=>canon(x[k])).join('|');
 const applicable=a=>a.kind==='character'&&a.signals.some(s=>signals.includes(s));
-function audit(a,final,fail,wait){
+function audit(a,final,fail,wait,delivery){
   if(!applicable(a))return {status:'NOT_APPLICABLE'};
   const h=a.face_hair;let e=0,r=0;
   const err=(code,detail)=>{e++;fail(a.id,code,detail);},pending=(code,detail)=>{r++;wait(a.id,code,detail);};
@@ -46,6 +46,47 @@ function audit(a,final,fail,wait){
     if(!obj(cmp)||!['independent','existing_refs'].includes(cmp.method)||
        ['view','lighting','scale','wardrobe','expression'].some(k=>!word(cmp[k])))
       pending('FH_COMPARE','same-condition independent comparison required');
+  }
+  // Actual-art review records are separate from prompt labels. The caller must visually
+  // group the finished candidates, including duplicates reported by the user. No computer vision.
+  if(final&&delivery==='image'&&h.requested_count>1&&ids.size===h.requested_count){
+    const v=h.visual_compare;
+    if(!obj(v)||v.status!=='reviewed'||!word(v.reviewer)||!word(v.board_ref)||v.board_ref!==a.image_review?.ref||!Array.isArray(v.rows)||v.rows.length!==h.requested_count){
+      pending('FH_ACTUAL_COMPARE','review all actual images on the same version, not only prompt profiles');
+    }else{
+      const seen=new Set(), images=new Set(), groups={face:new Map(),hair:new Map()};
+      for(const row of v.rows){
+        if(!obj(row)||!ids.has(row.id)||seen.has(row.id)||!word(row.image_ref)||!word(row.face_group)||!word(row.hair_group)||!word(row.face_evidence)||!word(row.hair_evidence)){
+          err('FH_ACTUAL_ROW','each actual candidate needs an ID, image reference and evidence for both visual groups');continue;
+        }
+        if(images.has(row.image_ref))err('FH_ACTUAL_IMAGE_REPEAT','the same actual image/cell was recorded twice');
+        seen.add(row.id);images.add(row.image_ref);
+        for(const dim of ['face','hair']){
+          const g=canon(row[dim+'_group']);
+          if(!groups[dim].has(g))groups[dim].set(g,[]);
+          groups[dim].get(g).push(row.id);
+        }
+      }
+      if(seen.size===ids.size){
+        for(const dim of ['face','hair']){
+          const changed=h.variation==='both'||h.variation===dim+'_only';
+          if(changed){
+            const repeated=[...groups[dim].values()].filter(g=>g.length>1);
+            if(repeated.length)pending('FH_ACTUAL_'+dim.toUpperCase()+'_REPEAT',repeated.map(g=>g.join(',')).join('; ')+' visually repeat, return to the earliest design variable');
+          }else if(groups[dim].size!==1){
+            pending('FH_ACTUAL_'+dim.toUpperCase()+'_DRIFT','the preserved visual feature drifted in actual images');
+          }
+        }
+      }
+      if(v.user_repeats!==undefined){
+        if(!Array.isArray(v.user_repeats)||v.user_repeats.some(g=>!obj(g)||!['face','hair'].includes(g.dimension)||!Array.isArray(g.ids)||g.ids.length<2||new Set(g.ids).size!==g.ids.length||g.ids.some(id=>!ids.has(id))||!word(g.evidence))){
+          err('FH_FEEDBACK_FORMAT','user-reported repeats must reference this board and valid candidate IDs');
+        }else for(const g of v.user_repeats){
+          if(h.variation==='both'||h.variation===g.dimension+'_only')
+            pending('FH_USER_REPEAT',g.dimension+': '+g.ids.join(',')+' – confirmed user-observed similarity; cannot claim fully distinct');
+        }
+      }
+    }
   }
   if(h.selected_id!==undefined&&!ids.has(h.selected_id))err('FH_SELECTION','unknown selected candidate');
   if(h.claimed_master===true){
