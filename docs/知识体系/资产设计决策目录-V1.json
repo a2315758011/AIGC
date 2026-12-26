@@ -1,0 +1,1504 @@
+{
+  "version": "1.0",
+  "source": "docs/Deepresearch/漫剧资产设计术语与专业生产研究-V1.md",
+  "kinds": [
+    "character",
+    "creature",
+    "environment",
+    "prop",
+    "costume",
+    "effect",
+    "graphic",
+    "style"
+  ],
+  "media": [
+    "anime2d",
+    "stylized3d",
+    "live_action",
+    "mixed",
+    "other"
+  ],
+  "base_by_kind": {
+    "character": [
+      "character_design"
+    ],
+    "creature": [
+      "character_design"
+    ],
+    "environment": [
+      "environment_space",
+      "environment_look"
+    ],
+    "prop": [
+      "prop_design"
+    ],
+    "costume": [
+      "costume_design"
+    ],
+    "effect": [
+      "effects_asset"
+    ],
+    "graphic": [
+      "graphic_design"
+    ],
+    "style": []
+  },
+  "cards": [
+    {
+      "id": "art_direction",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic",
+        "style"
+      ],
+      "signals": [],
+      "depends": [],
+      "terms": [
+        {
+          "term": "视觉开发",
+          "alias": "Visual Development / VisDev",
+          "meaning": "把故事主题、时代和情绪变成可见的设计方向"
+        },
+        {
+          "term": "美术指导",
+          "alias": "Art Direction / 美術監督",
+          "meaning": "统一各类资产的风格、视觉取舍和审美"
+        },
+        {
+          "term": "概念设计",
+          "alias": "Concept Art",
+          "meaning": "探索角色、环境或物件方案，并不等于正式母版"
+        },
+        {
+          "term": "意象板",
+          "alias": "Mood Board / イメージボード",
+          "meaning": "用参考和抽象风格示意统一气氛"
+        },
+        {
+          "term": "风格指南",
+          "alias": "Style Guide / Art Bible",
+          "meaning": "记录要保持的线条、形体、材质和颜色规则"
+        },
+        {
+          "term": "视觉母题",
+          "alias": "Visual Motif",
+          "meaning": "反复出现并承载作品主题的视觉元素"
+        }
+      ],
+      "output": "批准的视觉目标、参考职责和不采用特征；从原剧本取用途与时代",
+      "check": "与世界、故事和媒介匹配；参考有依据，画风与题材分别锁定",
+      "exclude": "不强制多图；不以画家/作品名或8K替代可描述特征",
+      "sources": [
+        "D1",
+        "J1",
+        "J3",
+        "C3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "asset_identity",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic",
+        "style"
+      ],
+      "signals": [],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "资产ID",
+          "alias": "Asset ID",
+          "meaning": "同一可复用对象的稳定编号"
+        },
+        {
+          "term": "母版",
+          "alias": "Master Asset / Model",
+          "meaning": "后续变体或镜头引用的已批准基准"
+        },
+        {
+          "term": "设定包",
+          "alias": "Model Pack / 設定資料",
+          "meaning": "汇集已经认可的设计参考和依赖"
+        },
+        {
+          "term": "版本",
+          "alias": "Version",
+          "meaning": "记录设计变化与生效范围"
+        },
+        {
+          "term": "引用",
+          "alias": "Reference",
+          "meaning": "后续使用已经选中的同版资产"
+        },
+        {
+          "term": "覆盖修改",
+          "alias": "Override",
+          "meaning": "只修改允许变化的属性，不破坏原基准"
+        }
+      ],
+      "output": "原文定位、ID、版本、依赖及用途",
+      "check": "不混同同名异版、未经选择的候选或跨场景状态",
+      "exclude": "纯独立概念仍要区分设计候选与批准母版；不要求每次真实建库",
+      "sources": [
+        "T1",
+        "T2",
+        "U1",
+        "A1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "character_design",
+      "kinds": [
+        "character",
+        "creature"
+      ],
+      "signals": [],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "形状语言",
+          "alias": "Shape Language",
+          "meaning": "圆、方、尖等形状关系给予角色不同观感"
+        },
+        {
+          "term": "剪影",
+          "alias": "Silhouette",
+          "meaning": "即使没有细节也能辨认的总体轮廓"
+        },
+        {
+          "term": "比例",
+          "alias": "Proportion",
+          "meaning": "身体各部分相对尺寸；按角色、风格和年龄"
+        },
+        {
+          "term": "体块",
+          "alias": "Mass / Form",
+          "meaning": "主体由哪些大的体量和结构组成"
+        },
+        {
+          "term": "视觉层级",
+          "alias": "Visual Hierarchy",
+          "meaning": "哪些特征第一眼先看到，哪些退为次要"
+        },
+        {
+          "term": "辨识锚点",
+          "alias": "Identity Anchor（本库约定）",
+          "meaning": "稳定的脸形、发型、体态等识别证据"
+        },
+        {
+          "term": "角色吸引力",
+          "alias": "Appeal",
+          "meaning": "整体造型的观赏性和表达力，并非统一漂亮脸"
+        }
+      ],
+      "output": "身份、气质、形体/轮廓、主次特征与与其他主要角色的区别",
+      "check": "缩小观察轮廓；换装、侧背或光照变动后仍是同一角色；不刻板化",
+      "exclude": "无依据不改年龄身份；不把单一美型模板当万能；真实吸引力待盲评",
+      "sources": [
+        "D1",
+        "C1",
+        "C3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "model_sheet",
+      "kinds": [
+        "character",
+        "creature"
+      ],
+      "signals": [
+        "turnaround",
+        "main_character_pack"
+      ],
+      "depends": [
+        "character_design"
+      ],
+      "terms": [
+        {
+          "term": "角色设定表",
+          "alias": "Character Model Sheet / キャラクター設定",
+          "meaning": "统一绘制角色的标准资料"
+        },
+        {
+          "term": "转面",
+          "alias": "Turnaround",
+          "meaning": "相同对象的前、侧、后或斜角视图"
+        },
+        {
+          "term": "正交投影",
+          "alias": "Orthographic",
+          "meaning": "平行线不因远近收敛，用来比较比例"
+        },
+        {
+          "term": "三视图",
+          "alias": "Front/Side/Back Views",
+          "meaning": "角色三个主要方向的外观对应"
+        },
+        {
+          "term": "头部转面",
+          "alias": "Head Turnaround",
+          "meaning": "检查发际线和五官不同角度的关系"
+        },
+        {
+          "term": "比例基线",
+          "alias": "Alignment Guide",
+          "meaning": "同尺、同高度及对齐辅助线"
+        }
+      ],
+      "output": "按原指令标准三视图+头部；需要才补斜角或头转面",
+      "check": "头脚齐全且尺度对齐、发饰数量与归属一致、脸不变化",
+      "exclude": "同版母版无需重绘；弱透视不是精确工程正交",
+      "sources": [
+        "C1",
+        "C2",
+        "T2",
+        "B1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "expression_pose",
+      "kinds": [
+        "character",
+        "creature"
+      ],
+      "signals": [
+        "expression",
+        "pose"
+      ],
+      "depends": [
+        "character_design"
+      ],
+      "terms": [
+        {
+          "term": "表情表",
+          "alias": "Expression Sheet / 表情集",
+          "meaning": "同一脸的有代表性情绪外观"
+        },
+        {
+          "term": "姿势表",
+          "alias": "Pose Sheet",
+          "meaning": "角色典型的静态体态、手势或全身姿态"
+        },
+        {
+          "term": "标准姿势",
+          "alias": "Neutral Pose",
+          "meaning": "用于比较身份、造型和比例的中性外观"
+        },
+        {
+          "term": "动作范围",
+          "alias": "Range of Motion",
+          "meaning": "可动姿势的覆盖程度；静图不能证实真实绑定"
+        }
+      ],
+      "output": "以身份母版派生所需表情或静态姿态",
+      "check": "极端表情仍身份一致；服装/身体结构不变",
+      "exclude": "普通白底母版不必出表情集；不排连续剧情动作",
+      "sources": [
+        "C1",
+        "D5",
+        "T1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "cast_scale",
+      "kinds": [
+        "character",
+        "creature",
+        "costume",
+        "environment",
+        "prop"
+      ],
+      "signals": [
+        "scale_relation"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "角色阵容",
+          "alias": "Cast Lineup",
+          "meaning": "把多个设计并排比较"
+        },
+        {
+          "term": "身高对照表",
+          "alias": "Height Chart",
+          "meaning": "统一标尺和基线比较尺寸"
+        },
+        {
+          "term": "人体尺度",
+          "alias": "Human Scale",
+          "meaning": "以人体和常见物体衡量环境关系"
+        },
+        {
+          "term": "相对尺度",
+          "alias": "Relative Scale",
+          "meaning": "在无绝对数据时记录可信比例"
+        },
+        {
+          "term": "透视缩短",
+          "alias": "Foreshortening",
+          "meaning": "视线方向上的投影缩短，不表示物体变小"
+        }
+      ],
+      "output": "同基线同尺度关系参考或内部标尺",
+      "check": "区分世界大小与画面大小；已知值和估值分开",
+      "exclude": "不将标尺、水印烘进白底交付母版；无数值不虚报精度",
+      "sources": [
+        "C1",
+        "B1",
+        "J2"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "costume_design",
+      "kinds": [
+        "character",
+        "costume",
+        "creature"
+      ],
+      "signals": [
+        "wardrobe"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "服装设定",
+          "alias": "Costume Design / 衣装設定",
+          "meaning": "从身份、用途、时代设计服饰"
+        },
+        {
+          "term": "造型",
+          "alias": "Styling",
+          "meaning": "妆发、服装和饰品组合"
+        },
+        {
+          "term": "面料垂坠",
+          "alias": "Drape",
+          "meaning": "布料在静态支撑时的下垂形态"
+        },
+        {
+          "term": "裁片",
+          "alias": "Pattern Piece",
+          "meaning": "服装构成区域，概念图不代表可打版"
+        },
+        {
+          "term": "穿戴层次",
+          "alias": "Layering",
+          "meaning": "里外衣层和配件之间的关系"
+        },
+        {
+          "term": "饰件",
+          "alias": "Accessory",
+          "meaning": "可独立出现的佩戴物或标志"
+        }
+      ],
+      "output": "角色服装或服装单项示意、材质及层次、真实所需换装版本",
+      "check": "服饰与时代、社会角色、体型和动作区匹配；换装不换人",
+      "exclude": "不自行添加身份含义饰品；不声称可生产纸样",
+      "sources": [
+        "D2",
+        "D6",
+        "J4",
+        "C1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "environment_space",
+      "kinds": [
+        "environment"
+      ],
+      "signals": [],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "美术设定",
+          "alias": "Environment Design / 美術設定",
+          "meaning": "环境的用途、建筑结构与世界规则"
+        },
+        {
+          "term": "平面图",
+          "alias": "Floor Plan",
+          "meaning": "俯视的空间拓扑、门窗和家具位置"
+        },
+        {
+          "term": "立面图",
+          "alias": "Elevation",
+          "meaning": "指定方向观察的墙面或建筑面"
+        },
+        {
+          "term": "空间锚点",
+          "alias": "Spatial Anchor",
+          "meaning": "可在多视图中复核的固定物或方向"
+        },
+        {
+          "term": "灰盒/白模",
+          "alias": "Blockout / Greybox",
+          "meaning": "以简化形体验证尺度和通路"
+        },
+        {
+          "term": "消失点",
+          "alias": "Vanishing Point",
+          "meaning": "透视平行线的会聚方向"
+        },
+        {
+          "term": "视差",
+          "alias": "Parallax",
+          "meaning": "换观察点时前后物相对位移"
+        }
+      ],
+      "output": "场景功能、同一方向基线、必要全览和细节覆盖；核心场景仍按既有六宫格",
+      "check": "门窗和连接关系、地标与尺度一致，可支持剧情所需空间",
+      "exclude": "氛围图不代替空间基线；未证实视角留待查；不写镜头动作",
+      "sources": [
+        "J1",
+        "J2",
+        "J3",
+        "T3",
+        "B1",
+        "A3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "environment_look",
+      "kinds": [
+        "environment"
+      ],
+      "signals": [],
+      "depends": [
+        "environment_space"
+      ],
+      "terms": [
+        {
+          "term": "美术板",
+          "alias": "Art Board / 美術ボード",
+          "meaning": "表达场景视觉作风和氛围"
+        },
+        {
+          "term": "背景美术",
+          "alias": "Background Art / 背景美術",
+          "meaning": "供场景实际使用的背景图"
+        },
+        {
+          "term": "场景陈设",
+          "alias": "Set Dressing",
+          "meaning": "布置固定设施和有用途的环境细节"
+        },
+        {
+          "term": "视觉叙事",
+          "alias": "Environmental Storytelling",
+          "meaning": "环境的痕迹体现历史、使用、文明与变化"
+        },
+        {
+          "term": "大中小形",
+          "alias": "Big/Medium/Small Shapes",
+          "meaning": "先大体量，再次级结构和局部细节"
+        },
+        {
+          "term": "空间层次",
+          "alias": "Foreground/Midground/Background",
+          "meaning": "区分前景、中景、远景关系"
+        },
+        {
+          "term": "空气透视",
+          "alias": "Atmospheric Perspective",
+          "meaning": "距离引起的对比、颜色、清晰度变化"
+        }
+      ],
+      "output": "有依据的物件、结构、材料、损耗和层次描述；空景底图",
+      "check": "不要用随机装饰覆盖生活/工业功能；同地标与世界尺度",
+      "exclude": "不烘入人物或独立剧情动作；不以雾遮盖结构缺陷",
+      "sources": [
+        "D1",
+        "D2",
+        "D3",
+        "J2",
+        "J3",
+        "T3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "prop_design",
+      "kinds": [
+        "prop"
+      ],
+      "signals": [],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "道具设定",
+          "alias": "Prop Design / 小物設定",
+          "meaning": "可被人物使用或叙事强调的物件设计"
+        },
+        {
+          "term": "局部特写图",
+          "alias": "Detail Callout",
+          "meaning": "展示关键局部及识别细节"
+        },
+        {
+          "term": "结构线稿",
+          "alias": "Construction Drawing",
+          "meaning": "表示外廓和部件关系的视觉文档"
+        },
+        {
+          "term": "握持参照",
+          "alias": "Hand/Prop Scale Reference",
+          "meaning": "静态手物比例和接触位置"
+        },
+        {
+          "term": "装饰与功能",
+          "alias": "Form/Function",
+          "meaning": "区分构造必要性和造型表现"
+        }
+      ],
+      "output": "道具独立母版、功能、比例和必要细节视角",
+      "check": "同一物的形、色、部件与场景相合；可辨剧情所需状态",
+      "exclude": "普通固定陈设不单独生成；不提供现实武器功能设计",
+      "sources": [
+        "J2",
+        "C2",
+        "T1",
+        "D2"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "state_variant",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic"
+      ],
+      "signals": [
+        "state_change"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "状态卡",
+          "alias": "State Sheet（工作流称法）",
+          "meaning": "同一对象合法状态的并排静态参照"
+        },
+        {
+          "term": "变体",
+          "alias": "Variant",
+          "meaning": "母版上允许变化的表现版本"
+        },
+        {
+          "term": "破损状态",
+          "alias": "Damage State",
+          "meaning": "明确部位、程度及保留特征"
+        },
+        {
+          "term": "连续性",
+          "alias": "Continuity",
+          "meaning": "变化后不能无因回到旧状态"
+        },
+        {
+          "term": "不变项",
+          "alias": "Invariant",
+          "meaning": "无论变体如何仍必须保持的身份或结构"
+        }
+      ],
+      "output": "原剧本允许状态及前后不变项，状态编号和证据",
+      "check": "同尺度比较；损坏、开关、色指定等有来源",
+      "exclude": "不强制创造所有状态；不排成剧情动作连环画",
+      "sources": [
+        "U1",
+        "T1",
+        "D2"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "safe_mechanical_visual",
+      "kinds": [
+        "prop",
+        "environment"
+      ],
+      "signals": [
+        "ordinary_assembly"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "总成",
+          "alias": "Assembly",
+          "meaning": "普通非武器物件的视觉部件组合"
+        },
+        {
+          "term": "分解图",
+          "alias": "Exploded View",
+          "meaning": "分开显示零件关系的概念参考"
+        },
+        {
+          "term": "剖视图",
+          "alias": "Section View",
+          "meaning": "说明遮挡下局部内部空间的图"
+        },
+        {
+          "term": "接缝",
+          "alias": "Seam",
+          "meaning": "可见部件分界"
+        },
+        {
+          "term": "接口示意",
+          "alias": "Interface Callout",
+          "meaning": "普通产品或虚构道具的视觉连接位置"
+        }
+      ],
+      "output": "仅合法安全的普通道具或幻想视觉结构关系，按既有专项核约束",
+      "check": "母版、组件、状态匹配；无真实3D不称工程验证",
+      "exclude": "不得用于真实武器、导弹、攻击无人机或其功能相关设计；禁止从概念图承诺实际装配",
+      "sources": [
+        "D2",
+        "J2",
+        "C2"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "surface_look",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "style"
+      ],
+      "signals": [
+        "material_look"
+      ],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "材质开发",
+          "alias": "Look Development / LookDev",
+          "meaning": "依据形体定义表面在光线下的表现"
+        },
+        {
+          "term": "纹理",
+          "alias": "Texture",
+          "meaning": "表面的图案或细节"
+        },
+        {
+          "term": "固有色",
+          "alias": "Local Color / Base Color",
+          "meaning": "物体本身颜色，与场景照明分开"
+        },
+        {
+          "term": "粗糙度",
+          "alias": "Roughness",
+          "meaning": "表面反光的扩散程度"
+        },
+        {
+          "term": "金属度",
+          "alias": "Metallic",
+          "meaning": "PBR中描述是否呈现金属响应"
+        },
+        {
+          "term": "环境遮蔽",
+          "alias": "Ambient Occlusion / AO",
+          "meaning": "凹处等环境入光受遮挡的近似表现"
+        },
+        {
+          "term": "次表面散射",
+          "alias": "Subsurface Scattering / SSS",
+          "meaning": "光在半透明材料内传播形成的柔和效果"
+        },
+        {
+          "term": "透射",
+          "alias": "Transmission",
+          "meaning": "光通过材料的行为；不等于所有柔和高光"
+        }
+      ],
+      "output": "材料目标与适用媒介的外观说明/必要材质参考",
+      "check": "光泽、透明、粗糙程度与材料用途相符；平面图只验外观",
+      "exclude": "不把PBR术语灌进纯2D平涂；不把渲染图称实际材质通道",
+      "sources": [
+        "D3",
+        "M1",
+        "M2"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "style_2d",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "style"
+      ],
+      "signals": [
+        "render_language"
+      ],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "线稿",
+          "alias": "Line Art / 線画",
+          "meaning": "定义轮廓和必要结构线"
+        },
+        {
+          "term": "线条粗细",
+          "alias": "Line Weight",
+          "meaning": "用线宽区分轮廓、重叠及细节"
+        },
+        {
+          "term": "平涂",
+          "alias": "Flat Color / ベタ塗り",
+          "meaning": "明确无复杂渐变的颜色区域"
+        },
+        {
+          "term": "赛璐璐式上色",
+          "alias": "Cel Shading",
+          "meaning": "用清楚色块表现光影，可用于2D或3D非写实表现"
+        },
+        {
+          "term": "非写实渲染",
+          "alias": "NPR",
+          "meaning": "不以摄影级物理真实为唯一目标"
+        },
+        {
+          "term": "修线",
+          "alias": "Clean-up",
+          "meaning": "整理线条使之统一且保持角色设定"
+        }
+      ],
+      "output": "同风格线条、色块、阴影和细节密度规范",
+      "check": "人物/场景/道具风格一致且关键轮廓可读",
+      "exclude": "仅2D或明确混合风格触发；无需3D贴图/绑定；不复制第三方作品",
+      "sources": [
+        "J1",
+        "J5",
+        "T4",
+        "C3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "mixed"
+      ]
+    },
+    {
+      "id": "style_3d",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "style"
+      ],
+      "signals": [
+        "render_language"
+      ],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "形体建模",
+          "alias": "Modeling",
+          "meaning": "把设计转为真实三维几何"
+        },
+        {
+          "term": "物理基础渲染",
+          "alias": "PBR",
+          "meaning": "按物理材质参数表现光线与表面"
+        },
+        {
+          "term": "风格化渲染",
+          "alias": "Stylized Rendering",
+          "meaning": "按选定艺术语言保留或简化物理细节"
+        },
+        {
+          "term": "法线贴图",
+          "alias": "Normal Map",
+          "meaning": "用方向信息改变表面光照表现"
+        },
+        {
+          "term": "UV",
+          "alias": "UV Mapping",
+          "meaning": "把表面坐标映射到纹理"
+        },
+        {
+          "term": "材质球",
+          "alias": "Material Preview",
+          "meaning": "在标准光照下预览材质响应"
+        }
+      ],
+      "output": "风格化3D外观的形体与材质标准；只有明确真实3D需求才交实际资源",
+      "check": "标明图像模拟、模型文件与材质通道的实际区别",
+      "exclude": "真人摄影/2D不硬上真实模型；只出图片不宣称模型/UV已完成",
+      "sources": [
+        "D2",
+        "D3",
+        "M1",
+        "M2"
+      ],
+      "rating": "中",
+      "media": [
+        "stylized3d",
+        "mixed"
+      ]
+    },
+    {
+      "id": "color_asset",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic",
+        "style"
+      ],
+      "signals": [
+        "palette"
+      ],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "色彩模型",
+          "alias": "Color Model / カラーモデル",
+          "meaning": "统一角色、道具等固有色关系"
+        },
+        {
+          "term": "色板",
+          "alias": "Palette",
+          "meaning": "可复用的颜色组合"
+        },
+        {
+          "term": "明度",
+          "alias": "Value",
+          "meaning": "颜色的视觉明暗"
+        },
+        {
+          "term": "饱和度",
+          "alias": "Saturation",
+          "meaning": "颜色鲜艳程度"
+        },
+        {
+          "term": "主辅强调色",
+          "alias": "Dominant/Secondary/Accent Color",
+          "meaning": "视觉占比与注意力层级"
+        },
+        {
+          "term": "色彩圣经",
+          "alias": "Color Bible",
+          "meaning": "项目固有色与配色、材质、风格的统一基准"
+        },
+        {
+          "term": "色彩脚本",
+          "alias": "Color Script",
+          "meaning": "跨场景或全片按故事组织的色彩和情绪变化"
+        },
+        {
+          "term": "色指定",
+          "alias": "Color Specification / 色指定",
+          "meaning": "在具体场所、时间或照明下指定颜色"
+        }
+      ],
+      "output": "母版固有色和必要场景色指定，继承已有Color Bible",
+      "check": "日夜或换光不改变角色身份；明度和主次色可读",
+      "exclude": "不强制每张资产输出LUT；逐镜Color Key留既有分镜规则",
+      "sources": [
+        "T1",
+        "T2",
+        "J1",
+        "J4",
+        "J5",
+        "D4"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "lighting_look",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "style"
+      ],
+      "signals": [
+        "lighting",
+        "grade"
+      ],
+      "depends": [
+        "color_asset"
+      ],
+      "terms": [
+        {
+          "term": "主光",
+          "alias": "Key Light",
+          "meaning": "主要照明方向"
+        },
+        {
+          "term": "补光",
+          "alias": "Fill Light",
+          "meaning": "控制阴影对比的次级照明"
+        },
+        {
+          "term": "轮廓光",
+          "alias": "Rim Light",
+          "meaning": "强调轮廓的边缘光"
+        },
+        {
+          "term": "体积光",
+          "alias": "Volumetric Light",
+          "meaning": "光在介质中的可见传播效果"
+        },
+        {
+          "term": "接触阴影",
+          "alias": "Contact Shadow",
+          "meaning": "接触附近的暗部，帮助显示关系"
+        },
+        {
+          "term": "色温",
+          "alias": "Color Temperature",
+          "meaning": "光源表观冷暖性质"
+        },
+        {
+          "term": "调色",
+          "alias": "Color Grading",
+          "meaning": "调整既有图像的色调与明暗"
+        },
+        {
+          "term": "LUT",
+          "alias": "Look-up Table",
+          "meaning": "具体色值映射；有文件和适用色彩空间才算已交付"
+        }
+      ],
+      "output": "中性母版、必要场景布光/调色参考及适用范围",
+      "check": "主光世界方向、阴影、肤色材料及关键对象可辨；图像滤镜不替代结构修复",
+      "exclude": "不强制三点布光或体积光；无真实LUT文件不报完成",
+      "sources": [
+        "D4",
+        "J4",
+        "J5"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "effects_asset",
+      "kinds": [
+        "effect",
+        "prop",
+        "character",
+        "environment"
+      ],
+      "signals": [
+        "effect_state"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "视觉特效",
+          "alias": "VFX / Effects",
+          "meaning": "场景中的独立视觉效果"
+        },
+        {
+          "term": "发光",
+          "alias": "Emission / Emissive",
+          "meaning": "视觉材料自身发光"
+        },
+        {
+          "term": "光晕",
+          "alias": "Bloom",
+          "meaning": "亮部周围的扩散外观"
+        },
+        {
+          "term": "粒子",
+          "alias": "Particles",
+          "meaning": "大量小视觉元素的组织表现"
+        },
+        {
+          "term": "效果遮罩",
+          "alias": "Effect Mask",
+          "meaning": "限定效果可见范围的独立遮罩"
+        },
+        {
+          "term": "静态效果参考",
+          "alias": "VFX Reference Sheet",
+          "meaning": "表现来源、形态和允许状态而非成片动态"
+        }
+      ],
+      "output": "已设定能力/效果的静态样式、来源、颜色、可见状态和不变项",
+      "check": "效果独立于实体，来源和状态与世界设定相符；不能遮没关键特征",
+      "exclude": "不设计现实攻击功能；不做技能演出/冲击波时间轴，交下游",
+      "sources": [
+        "D4",
+        "D3",
+        "T1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "graphic_design",
+      "kinds": [
+        "graphic",
+        "prop",
+        "effect"
+      ],
+      "signals": [
+        "readable_graphics"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "图形道具",
+          "alias": "Graphic Prop",
+          "meaning": "叙事需要展示的文字或图形物件"
+        },
+        {
+          "term": "字体排版",
+          "alias": "Typography",
+          "meaning": "实际文字内容和视觉组织"
+        },
+        {
+          "term": "界面",
+          "alias": "UI / HUD",
+          "meaning": "信息可视化层，不等于实体发光"
+        },
+        {
+          "term": "安全区",
+          "alias": "Safe Area",
+          "meaning": "重要文字避开裁切或遮挡的区域"
+        }
+      ],
+      "output": "独立准确文字/图形层和实际外观参照",
+      "check": "逐字核对内容，检查字形、尺寸和实际可读性",
+      "exclude": "不可依赖图像模型写准确长文；无剧情需要不加屏幕HUD",
+      "sources": [
+        "T3",
+        "T4",
+        "A2"
+      ],
+      "rating": "低",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "layers_export",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic",
+        "style"
+      ],
+      "signals": [
+        "layered",
+        "transparent"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "前景遮挡层",
+          "alias": "Overlay",
+          "meaning": "独立放在主体前的元素"
+        },
+        {
+          "term": "底层",
+          "alias": "Underlay",
+          "meaning": "独立放在主体后的局部元素"
+        },
+        {
+          "term": "遮罩",
+          "alias": "Matte / Mask",
+          "meaning": "控制区域显示或隐藏"
+        },
+        {
+          "term": "透明通道",
+          "alias": "Alpha Channel",
+          "meaning": "文件像素的透明度信息"
+        },
+        {
+          "term": "独立层",
+          "alias": "Layer",
+          "meaning": "可单独编辑和复用的内容"
+        },
+        {
+          "term": "图层分离",
+          "alias": "Layer Separation",
+          "meaning": "把需要单独合成的对象分开"
+        }
+      ],
+      "output": "必要独立层与文件规格；仅确需透明时输出真实通道",
+      "check": "实际文件可读、无白边或漏扣、各层位置和尺寸一致",
+      "exclude": "白底不等于透明，拼图不等于独立文件；不强制所有资产分层",
+      "sources": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "reference_roles",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature",
+        "effect",
+        "graphic",
+        "style"
+      ],
+      "signals": [
+        "reference_images"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "身份参考",
+          "alias": "Character Reference",
+          "meaning": "限制同一人物身份与造型"
+        },
+        {
+          "term": "构图参考",
+          "alias": "Composition Reference",
+          "meaning": "提供画内分布，并不自动锁身份"
+        },
+        {
+          "term": "姿态参考",
+          "alias": "Pose Reference",
+          "meaning": "表达姿态而非方位或服饰默认"
+        },
+        {
+          "term": "场景参考",
+          "alias": "Environment Reference",
+          "meaning": "限定背景和结构"
+        },
+        {
+          "term": "风格参考",
+          "alias": "Style Reference",
+          "meaning": "借鉴抽象视觉特征，不复制独特作品"
+        },
+        {
+          "term": "参考职责",
+          "alias": "Reference Roles（本库约定）",
+          "meaning": "每张图明确负责哪项条件"
+        }
+      ],
+      "output": "参考来源/批准版本、每张图承担的条件及冲突解决",
+      "check": "禁止从姿态图引入另一个脸或从气氛图推断未知空间",
+      "exclude": "无需参考不强制上传；狭窄工具能力不作保证",
+      "sources": [
+        "A1",
+        "A2",
+        "T1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "real_3d_delivery",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "creature"
+      ],
+      "signals": [
+        "actual_3d"
+      ],
+      "depends": [
+        "asset_identity"
+      ],
+      "terms": [
+        {
+          "term": "拓扑",
+          "alias": "Topology",
+          "meaning": "实际网格连接结构"
+        },
+        {
+          "term": "绑定",
+          "alias": "Rigging",
+          "meaning": "模型的可控制骨骼或形变结构"
+        },
+        {
+          "term": "权重",
+          "alias": "Skin Weights",
+          "meaning": "骨骼对几何的影响分配"
+        },
+        {
+          "term": "材质贴图",
+          "alias": "Texture Maps",
+          "meaning": "渲染器使用的实际通道文件"
+        },
+        {
+          "term": "代理模型",
+          "alias": "Proxy",
+          "meaning": "用简化几何代替细节模型做预演"
+        }
+      ],
+      "output": "仅明确要求的实际非武器模型/贴图/可动结构及格式",
+      "check": "文件真实可加载、必要层/控制可用；不只看概念图",
+      "exclude": "没有生成工具则待核；静态AI图片不等于文件或绑定；不参与武器功能",
+      "sources": [
+        "D2",
+        "D5",
+        "D6",
+        "M1",
+        "B1"
+      ],
+      "rating": "中",
+      "media": [
+        "stylized3d",
+        "mixed",
+        "other"
+      ]
+    },
+    {
+      "id": "style_live",
+      "kinds": [
+        "character",
+        "environment",
+        "prop",
+        "costume",
+        "style"
+      ],
+      "signals": [
+        "render_language"
+      ],
+      "depends": [
+        "art_direction"
+      ],
+      "terms": [
+        {
+          "term": "真人定妆",
+          "alias": "Screen Test / Wardrobe Look",
+          "meaning": "按真实人物、年龄和角色需要确定可复用造型"
+        },
+        {
+          "term": "实景美术",
+          "alias": "Production Design",
+          "meaning": "用真实场景、陈设、材质表达世界与身份"
+        },
+        {
+          "term": "皮肤微表面",
+          "alias": "Skin Texture",
+          "meaning": "保留符合角色的自然皮肤外观和质感"
+        },
+        {
+          "term": "中性照明",
+          "alias": "Neutral Lighting",
+          "meaning": "尽量避免强烈环境色污染身份材质基准"
+        }
+      ],
+      "output": "真人造型、皮肤/面料/建筑材质的中性参照和真实环境风格",
+      "check": "人物身份、自然比例与时代保留，避免过度磨皮、通用网红脸和重复模板",
+      "exclude": "不必把真实摄影效果硬套纯2D；中性参照不等于成片机位布光",
+      "sources": [
+        "D1",
+        "D3",
+        "J2",
+        "A1"
+      ],
+      "rating": "低",
+      "media": [
+        "live_action",
+        "mixed"
+      ]
+    }
+  ]
+}

@@ -135,7 +135,7 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "102807e2824b88562b61dfd99fef9eb02092fb13"
+      "git_blob_sha": "dcb1762e22b14f4af113afa5d1cb589b44a53a93"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
