@@ -49,11 +49,11 @@ function runNode(root, scriptPath, fixturePath) {
 
 function main() {
   if (lock.package !== "storyboard-director-cn" ||
-      lock.version !== "1.3.11" ||
+      lock.version !== "1.3.12" ||
       lock.source_version !== "V2.10.10" ||
       !Array.isArray(lock.files) ||
       lock.files.length === 0) {
-    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.11 / V2.10.10");
+    fail("SOURCE_LOCK must pin storyboard-director-cn 1.3.12 / V2.10.10");
   }
 
   const outputIndex = process.argv.indexOf("--output");
@@ -95,12 +95,15 @@ function main() {
     }
     sourceEntries.push({ package_path: entry.package_path, bytes });
   }
+  for (const required of ["references/分镜色彩圣经与ColorKey依赖-V1.md","references/镜头导演专项决策-V1.md"]) {
+    if (!seenPaths.has(required)) fail("offline color/lighting rule missing: " + required);
+  }
   console.log("PASS source package pins: " + sourceEntries.length);
 
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.11-"));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "storyboard-skill-1.3.12-"));
   const stagingRoot = path.join(tempRoot, "storyboard-director-cn");
   const extractRoot = path.join(tempRoot, "extracted");
-  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.11.zip");
+  const tempZip = path.join(tempRoot, "storyboard-director-cn-1.3.12.zip");
   let outputCopied = false;
 
   try {

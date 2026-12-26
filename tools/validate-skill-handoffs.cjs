@@ -70,6 +70,24 @@ const camera='skills/camera-motion-director-cn/'
 for(const e of json(camera+'SOURCE_LOCK.json').framing_sources)expect(hash(e.path)===e.git_blob_sha,e.path)
 for(const e of json('分镜规则清单.json').supplemental_references.filter(x=>x.git_blob_sha))expect(hash(e.path)===e.git_blob_sha,e.path)
 contains('学员分镜双规则完整版.md',[read(camera+'references/画幅与运镜.md'),read('docs/技能释放与法术VFX提示词规范-V1.md')])
+// 色彩/光影依赖的在线及离线可达性合同；不判断生成影像的美学质量。
+const colorPath='docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md'
+const lightingPath='docs/知识体系/镜头导演专项决策-V1.md'
+const colorRoute=json('分镜规则清单.json').supplemental_references.find(e=>e.path===colorPath)
+expect(Boolean(colorRoute && colorRoute.git_blob_sha===hash(colorPath) && colorRoute.required_when.includes('正式分镜')), '色彩动态清单强制入口与源SHA')
+for(const p of ['AGENTS.md','剧本转分镜自动调用指令','剧本转分镜总控-学员技能优先版-V3.0.md','docs/知识体系/分镜后镜头设计与制作依赖-V1.md','docs/知识体系/AIGC知识结构总图与跨技能调用规范-V1.md'])
+  contains(p,['分镜色彩圣经与ColorKey依赖-V1.md'])
+for(const n of ['storyboard-director-cn','manju-director-cn']){
+  const d='skills/'+n+'/'
+  const lock=json(d+'SOURCE_LOCK.json')
+  for(const source of [colorPath,lightingPath]){
+    const local='references/'+path.basename(source)
+    contains(d+'SKILL.md',[local])
+    expect(lock.files.some(e=>e.source_path===source&&e.package_path===local&&e.git_blob_sha===hash(source)),n+' 色彩/光影来源锁 '+local)
+    expect(hash(d+local)===hash(source),n+' 色彩/光影离线原文 '+local)
+  }
+}
+contains('学员分镜双规则完整版.md',[read(colorPath),read(lightingPath),'【正式分镜色彩依赖附录开始】','【正式分镜色彩依赖附录结束】'])
 // 背景反推入口与交接合同。语义案例需按资产指令独立推演，实图另验。
 contains('AGENTS.md',['资产指令 §03.1','仅做分镜'])
 const assets=read('AIGC人物资产指令')

@@ -1,7 +1,7 @@
 {
   "package": "storyboard-director-cn",
-  "date": "2026-12-20",
-  "version": "1.3.11",
+  "date": "2026-12-26",
+  "version": "1.3.12",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "source_version": "V2.10.10",
@@ -69,8 +69,8 @@
     {
       "package_path": "SKILL.md",
       "source_path": "skills/storyboard-director-cn/SKILL.md",
-      "git_blob_sha": "32ffdde21ccd07dba00e51587e9efc0f4c44dade",
-      "characters": 4198
+      "git_blob_sha": "a132fa318c75a1fdb5ea9dc6b5be471080f485f2",
+      "characters": 4634
     },
     {
       "package_path": "references/SCG骨骼姿态与接触约束扩展契约-V1.md",
@@ -81,14 +81,14 @@
     {
       "package_path": "scripts/verify-performance-continuity-contract.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/verify-performance-continuity-contract.cjs",
-      "git_blob_sha": "3e276711849d7f29fc67237962bacdd4ba69b7bd",
+      "git_blob_sha": "971758718f4f618035a8ca2f60d309ff4811666f",
       "characters": 6065
     },
     {
       "package_path": "README.md",
       "source_path": "skills/storyboard-director-cn/README.md",
-      "git_blob_sha": "bd366e912330ccb70c13163db6e163908d14dbfc",
-      "characters": 2086
+      "git_blob_sha": "a0fb33dc175b6863d896efec3111c3fb90a5304c",
+      "characters": 2274
     },
     {
       "package_path": "scripts/validate-facial-performance-continuity.cjs",
@@ -105,8 +105,8 @@
     {
       "package_path": "scripts/package-offline-skill-regression.cjs",
       "source_path": "skills/storyboard-director-cn/scripts/package-offline-skill-regression.cjs",
-      "git_blob_sha": "c70ec1dff79ddf6ca4455db0d39f3979ef077080",
-      "characters": 7589
+      "git_blob_sha": "ceb6d78dbb8b6b106e64c90204c19686ae16e278",
+      "characters": 7780
     },
     {
       "source_path": "AIGC人物资产指令",
@@ -165,9 +165,21 @@
     {
       "source_path": "剧本转分镜总控-学员技能优先版-V3.0.md",
       "package_path": "references/剧本转分镜总控-学员技能优先版-V3.0.md",
-      "git_blob_sha": "e5b50fa5eb18e7b3bc7807f06c5ab242f8b3e9c1",
-      "characters": 5282
+      "git_blob_sha": "06f46507f4a21f31d862fa674cbff1c6cc26a7fd",
+      "characters": 5609
+    },
+    {
+      "package_path": "references/分镜色彩圣经与ColorKey依赖-V1.md",
+      "source_path": "docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md",
+      "git_blob_sha": "c34b1184593f1252324c12968b650e3ed50793ff",
+      "characters": 4042
+    },
+    {
+      "package_path": "references/镜头导演专项决策-V1.md",
+      "source_path": "docs/知识体系/镜头导演专项决策-V1.md",
+      "git_blob_sha": "479ada93fdd7022c19506c1f39abdf3843b6a0cb",
+      "characters": 3608
     }
   ],
-  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法"
+  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法；色彩依赖 V1.0 / 光影专项全文"
 }

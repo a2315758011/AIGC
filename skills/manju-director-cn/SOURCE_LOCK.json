@@ -1,7 +1,7 @@
 {
   "package": "manju-director-cn",
-  "version": "1.1.6",
-  "date": "2026-12-20",
+  "version": "1.1.7",
+  "date": "2026-12-26",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "AI漫剧制作、人物场景资产、分镜编写、独立自检、修复、完整终稿重写",
@@ -78,8 +78,20 @@
       "package_path": "tests/framing.test.cjs",
       "git_blob_sha": "e49ef1de37fb25b625e9388a17c3ffc84a9931b9",
       "characters": 1991
+    },
+    {
+      "package_path": "references/分镜色彩圣经与ColorKey依赖-V1.md",
+      "source_path": "docs/知识体系/分镜色彩圣经与ColorKey依赖-V1.md",
+      "git_blob_sha": "c34b1184593f1252324c12968b650e3ed50793ff",
+      "characters": 4042
+    },
+    {
+      "package_path": "references/镜头导演专项决策-V1.md",
+      "source_path": "docs/知识体系/镜头导演专项决策-V1.md",
+      "git_blob_sha": "479ada93fdd7022c19506c1f39abdf3843b6a0cb",
+      "characters": 3608
     }
   ],
-  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法",
+  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法；色彩依赖 V1.0 / 光影专项全文",
   "source_version": "V2.10.10"
 }
