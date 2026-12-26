@@ -1,7 +1,7 @@
 // Project-only regression fixture: structural comparison and reference integrity.
 // Does not parse cinematic quality, check world-space lighting, or certify video.
 const fs=require('node:fs'),path=require('node:path');
-const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8');
+const read=n=>fs.readFileSync(path.join(__dirname,'..',n.includes('ColorBible')?'视觉设计':'分镜脚本',n),'utf8');
 const cases=[
  {ep:1,original:'第01集分镜脚本草案-V0.2.md',draft:'第01集分镜脚本-光影色彩测试稿-V0.1.md',nums:25,shots:25,duration:120,map:i=>i<=4?1:i<=7?2:i<=11?3:i<=15?4:i<=21?5:6},
  {ep:2,original:'第02集-山里的蘑菇-分镜脚本-V1.0.md',draft:'第02集分镜脚本-光影色彩测试稿-V0.1.md',nums:34,shots:33,duration:160,map:i=>i<=11?7:i<=17?8:i<=21?9:i<=24?10:i<=30?11:12}
