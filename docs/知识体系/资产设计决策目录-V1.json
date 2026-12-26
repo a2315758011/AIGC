@@ -1579,6 +1579,73 @@
       ],
       "specialized_reference": "docs/知识体系/人物脸型发型与美型选角依赖-V1.md",
       "specialized_research": "docs/Deepresearch/女频人物脸型与发型设计及观众反馈研究-V1.md"
+    },
+    {
+      "id": "costume_palette",
+      "kinds": [
+        "character",
+        "costume",
+        "creature"
+      ],
+      "signals": [
+        "costume_palette"
+      ],
+      "depends": [
+        "costume_design",
+        "color_asset"
+      ],
+      "terms": [
+        {
+          "term": "服装固有色",
+          "alias": "Costume Local Color",
+          "meaning": "中性光条件下各衣物区域的颜色，不是镜头滤镜"
+        },
+        {
+          "term": "分区色卡",
+          "alias": "Zone-based Color Model",
+          "meaning": "逐区绑定外衣、内搭、下装、鞋与必要边饰的颜色和材质"
+        },
+        {
+          "term": "服装色彩层级",
+          "alias": "Costume Color Hierarchy",
+          "meaning": "主辅强调色的面积与明度关系，保护面部与剧情焦点"
+        },
+        {
+          "term": "配色对照",
+          "alias": "Costume Colorway Comparison",
+          "meaning": "保持既定身份、衣型和光线，先比较色彩方案，避免换装换脸"
+        },
+        {
+          "term": "背景分离",
+          "alias": "Figure–Ground Separation",
+          "meaning": "在实际环境与灰度缩略下检查人物与背景读图关系"
+        },
+        {
+          "term": "场景色指定",
+          "alias": "Contextual Color Model",
+          "meaning": "继承同一固有色后按已知物理光源、时段、材质状态指定明暗和偏色"
+        }
+      ],
+      "output": "职业与使用环境依据、衣型身份约束、分区固有色和材质色卡；按请求提供同身同款的配色候选或同版色指定",
+      "check": "职责和场景决定服装；主次面积与明度、面部焦点、配色一致性和实际背景可读性；色值仅设计目标不冒充生成像素",
+      "exclude": "不因职业标签自动套统一制服；不将日夜光照或LUT当成换装；不重新选脸、不强制特效或分镜",
+      "sources": [
+        "D2",
+        "T1",
+        "T2",
+        "J4",
+        "D4"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ],
+      "specialized_reference": "docs/知识体系/服装设计与分区色彩依赖-V1.md",
+      "specialized_research": "docs/知识体系/服装设计与分区色彩依赖-V1.md"
     }
   ]
 }

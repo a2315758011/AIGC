@@ -41,4 +41,13 @@ test('extra card fails',()=>{const a=asset();a.results=[{id:'real_3d_delivery',e
 test('valid prompt contract not image proof',()=>{const a=asset('prop');a.results=ids(a).map(id=>({id,evidence:'设计记录',output_ref:'PROP1'}));const r=audit(plan(a),true);assert.equal(r.status,'CONTRACT_OK');assert.equal(r.visual_validation,'NOT_RUN_BY_TOOL');});
 test('image missing visual review',()=>{const a=asset('prop');a.results=ids(a).map(id=>({id,evidence:'设计记录',output_ref:'PROP1'}));bad({...plan(a),delivery:'image'},'A_IMAGE',true);});
 test('declared-only image review',()=>{const a=asset('prop');a.results=ids(a).map(id=>({id,evidence:'设计记录',output_ref:'PROP1'}));a.image_review={status:'reviewed',ref:'图1',evidence:'人工核对声明'};const r=audit({...plan(a),delivery:'image'},true);assert.equal(r.status,'CONTRACT_OK');assert.equal(r.items[0].image_review_status,'DECLARED_ONLY');});
+test('explicit costume palette resolves wardrobe and color prerequisites',()=>{
+ const a=ids(asset('character','anime2d',['costume_palette']));
+ assert(a.includes('costume_palette')&&a.indexOf('costume_design')<a.indexOf('costume_palette')&&a.indexOf('color_asset')<a.indexOf('costume_palette'));
+});
+test('combined wardrobe and palette routes automatically',()=>has(asset('character','anime2d',['wardrobe','palette']),'costume_palette'));
+test('standalone costume palette routes automatically',()=>has(asset('costume','anime2d',['palette']),'costume_palette'));
+test('palette alone for face or scene does not force wardrobe',()=>{assert(!ids(asset('character','anime2d',['palette'])).includes('costume_palette'));assert(!ids(asset('environment','anime2d',['palette'])).includes('costume_palette'));});
+test('wardrobe alone does not force a formal palette sheet',()=>assert(!ids(asset('character','anime2d',['wardrobe'])).includes('costume_palette')));
+test('costume palette is not a scene signal',()=>bad(plan(asset('environment','anime2d',['costume_palette'])),'A_LABEL_SCOPE'));
 console.log('Asset design routing: '+n+'/'+n+' passed; '+D.cards.length+' cards, '+D.cards.reduce((s,c)=>s+c.terms.length,0)+' terms (no real image QA)');

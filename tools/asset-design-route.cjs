@@ -10,6 +10,8 @@ const output=(errors,pending,items)=>({status:errors.length?'BLOCKED':pending.le
 function resolve(a){
  const selected=new Set(['art_direction','asset_identity',...D.base_by_kind[a.kind]]);
  for(const c of cards.values())if(c.kinds.includes(a.kind)&&c.media.includes(a.medium)&&c.signals.some(t=>a.signals.includes(t)))selected.add(c.id);
+ // Costume color is a specific intersection, not a new default for all palettes.
+ if((a.kind==='costume'||(['character','creature'].includes(a.kind)&&a.signals.includes('wardrobe')))&&a.signals.includes('palette'))selected.add('costume_palette');
  const result=[],done=new Set(),stack=new Set();
  function visit(id){
   if(done.has(id))return;
