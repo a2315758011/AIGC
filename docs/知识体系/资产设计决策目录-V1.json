@@ -1499,6 +1499,86 @@
         "live_action",
         "mixed"
       ]
+    },
+    {
+      "id": "face_hair_casting",
+      "kinds": [
+        "character"
+      ],
+      "signals": [
+        "appeal_casting",
+        "face_redesign",
+        "hair_redesign",
+        "candidate_lineup"
+      ],
+      "depends": [
+        "character_design"
+      ],
+      "terms": [
+        {
+          "term": "面部结构参照",
+          "alias": "Facial Construction",
+          "meaning": "用头骨及五官定位设计脸，不仅写脸型标签"
+        },
+        {
+          "term": "三庭五眼",
+          "alias": "Facial Proportion Guides",
+          "meaning": "作为定位参考，非统一美型比例"
+        },
+        {
+          "term": "颧骨与下颌轮廓",
+          "alias": "Cheekbone / Jaw Contour",
+          "meaning": "控制外形体块与视觉气质，须配合头骨与五官"
+        },
+        {
+          "term": "眉眼关系",
+          "alias": "Eye-Brow Relationship",
+          "meaning": "眼型、眼距、眉形与眉眼间距共同构成识别特征"
+        },
+        {
+          "term": "发际线与发旋",
+          "alias": "Hairline / Hair Whorl",
+          "meaning": "头发根部与整体生长方向"
+        },
+        {
+          "term": "刘海与侧后发",
+          "alias": "Fringe / Side and Back Hair",
+          "meaning": "通过三个区域分组及轮廓组合形成真实不同发型"
+        },
+        {
+          "term": "主发束",
+          "alias": "Primary Hair Mass",
+          "meaning": "先明确大体积、方向和形状，细丝随后"
+        },
+        {
+          "term": "选角对照",
+          "alias": "Casting Sheet",
+          "meaning": "同条件比较多种身份候选或同脸发型变体"
+        },
+        {
+          "term": "遮发辨识测试",
+          "alias": "Hair-Masked Identity Check（本库）",
+          "meaning": "排除发型颜色或饰件后检查脸部是否真正不同"
+        }
+      ],
+      "output": "脸型、五官、发型分区与气质配对；按用户指定视角/数量独立候选对照，选定后进入母版",
+      "check": "结构差异、非配饰辨识、真实年龄、正面透视与重复绘制均需独立实图检查",
+      "exclude": "已批准角色不擅改脸；不依性别刻板印象或评论区个案判全体审美；未选不可锁母版",
+      "sources": [
+        "D1",
+        "C1",
+        "C3"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "stylized3d",
+        "live_action",
+        "mixed",
+        "other"
+      ],
+      "specialized_reference": "docs/知识体系/人物脸型发型与美型选角依赖-V1.md",
+      "specialized_research": "docs/Deepresearch/女频人物脸型与发型设计及观众反馈研究-V1.md"
     }
   ]
 }

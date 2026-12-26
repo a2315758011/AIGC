@@ -1,6 +1,7 @@
 'use strict';
 // Declared requirements -> asset design card dependencies. No image generation/vision.
 const D=require('../docs/知识体系/资产设计决策目录-V1.json');
+const casting=require('./face-hair-casting.cjs');
 const cards=new Map(D.cards.map(c=>[c.id,c])),signals=new Set(D.cards.flatMap(c=>c.signals));
 const word=x=>typeof x==='string'&&x.trim()!=='';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -38,8 +39,9 @@ function audit(plan,final=false){
    else for(const x of a.unknowns)if(x.blocking)wait(a.id,'A_UNKNOWN',x.detail);
   }
   const chosen=resolve(a);
-  const row={asset:a.id,source_ref:a.source_ref,cards:chosen.map(c=>({id:c.id,terms:c.terms,output:c.output,check:c.check,exclude:c.exclude,sources:c.sources,rating:c.rating,depends:c.depends})),read_only_source:D.source};
+  const row={asset:a.id,source_ref:a.source_ref,cards:chosen.map(c=>({id:c.id,terms:c.terms,output:c.output,check:c.check,exclude:c.exclude,sources:c.sources,rating:c.rating,depends:c.depends,specialized_reference:c.specialized_reference,specialized_research:c.specialized_research})),read_only_source:D.source};
   items.push(row);
+  if(casting.applicable(a))row.face_hair=casting.audit(a,final,fail,wait);
   if(!final)continue;
   if(!Array.isArray(a.results)){wait(a.id,'A_RESULT','missing card readback');continue;}
   const remaining=new Set(chosen.map(c=>c.id));

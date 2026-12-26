@@ -123,5 +123,7 @@ for(const p of ['AGENTS.md','剧本转分镜自动调用指令','docs/知识体�
 require('./tests/camera-choice.test.cjs')
 for(const p of ['AGENTS.md','README.md','docs/知识体系/按需能力调用与任务范围路由-V1.md','docs/知识体系/AIGC知识结构总图与跨技能调用规范-V1.md'])contains(p,['资产设计专业术语与任务依赖-V1.md'])
 require('./tests/asset-design-route.test.cjs')
+for(const p of ['AGENTS.md','docs/知识体系/资产设计专业术语与任务依赖-V1.md'])contains(p,['人物脸型发型与美型选角依赖-V1.md'])
+require('./tests/face-hair-casting.test.cjs')
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1
