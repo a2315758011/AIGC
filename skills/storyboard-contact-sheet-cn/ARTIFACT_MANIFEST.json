@@ -26,7 +26,7 @@
       "purpose": "上游技能与排版工具来源锁定",
       "required": true,
       "bytes": 3053,
-      "sha256": "7397eb22b21e002e422968684e061b9850bc636b7f0105bc7154368f08eae272",
+      "sha256": "769587f114bbc8a8c0acc214a86c1c7960703bf048ad7d0bfb584d1255b6f8aa",
       "verify": "JSON解析与来源路径检查"
     },
     {
