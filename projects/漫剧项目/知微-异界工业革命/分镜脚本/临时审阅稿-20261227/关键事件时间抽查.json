@@ -1,0 +1,1144 @@
+{
+  "note": "由审阅版镜头时间槽提取的重点事件文字账本；非实测时长，未锁空间、未验证物理、未覆盖所有事件。",
+  "episodes": [
+    {
+      "episode_id": "EP01",
+      "time_start_ms": 0,
+      "time_end_ms": 166000,
+      "shots": [
+        {
+          "id": "01",
+          "time_start_ms": 0,
+          "time_end_ms": 2000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "02",
+          "time_start_ms": 2000,
+          "time_end_ms": 7000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "03",
+          "time_start_ms": 7000,
+          "time_end_ms": 11000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "04",
+          "time_start_ms": 11000,
+          "time_end_ms": 14000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "05",
+          "time_start_ms": 14000,
+          "time_end_ms": 17000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "06",
+          "time_start_ms": 17000,
+          "time_end_ms": 20000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "07",
+          "time_start_ms": 20000,
+          "time_end_ms": 22000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "08",
+          "time_start_ms": 22000,
+          "time_end_ms": 24000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "09",
+          "time_start_ms": 24000,
+          "time_end_ms": 26000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "10",
+          "time_start_ms": 26000,
+          "time_end_ms": 29000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "11",
+          "time_start_ms": 29000,
+          "time_end_ms": 32000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "12",
+          "time_start_ms": 32000,
+          "time_end_ms": 35000,
+          "visible_event_ids": [
+            "落水"
+          ]
+        },
+        {
+          "id": "13",
+          "time_start_ms": 35000,
+          "time_end_ms": 37000,
+          "visible_event_ids": [
+            "入水"
+          ]
+        },
+        {
+          "id": "14",
+          "time_start_ms": 37000,
+          "time_end_ms": 40000,
+          "visible_event_ids": [
+            "衣领抓握"
+          ]
+        },
+        {
+          "id": "15",
+          "time_start_ms": 40000,
+          "time_end_ms": 42000,
+          "visible_event_ids": [
+            "妹妹支撑"
+          ]
+        },
+        {
+          "id": "16",
+          "time_start_ms": 42000,
+          "time_end_ms": 47000,
+          "visible_event_ids": [
+            "合力拖至岸石"
+          ]
+        },
+        {
+          "id": "17",
+          "time_start_ms": 47000,
+          "time_end_ms": 50000,
+          "visible_event_ids": [
+            "检查呼吸"
+          ]
+        },
+        {
+          "id": "18",
+          "time_start_ms": 50000,
+          "time_end_ms": 54000,
+          "visible_event_ids": [
+            "检查呼吸"
+          ]
+        },
+        {
+          "id": "19",
+          "time_start_ms": 54000,
+          "time_end_ms": 58000,
+          "visible_event_ids": [
+            "转移平地"
+          ]
+        },
+        {
+          "id": "20",
+          "time_start_ms": 58000,
+          "time_end_ms": 59000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "21",
+          "time_start_ms": 59000,
+          "time_end_ms": 61000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "22",
+          "time_start_ms": 61000,
+          "time_end_ms": 64000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "23",
+          "time_start_ms": 64000,
+          "time_end_ms": 67000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "24",
+          "time_start_ms": 67000,
+          "time_end_ms": 69000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "25",
+          "time_start_ms": 69000,
+          "time_end_ms": 72000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "26",
+          "time_start_ms": 72000,
+          "time_end_ms": 82000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "27",
+          "time_start_ms": 82000,
+          "time_end_ms": 85000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "28",
+          "time_start_ms": 85000,
+          "time_end_ms": 87000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "29",
+          "time_start_ms": 87000,
+          "time_end_ms": 92000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "30",
+          "time_start_ms": 92000,
+          "time_end_ms": 95000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "31",
+          "time_start_ms": 95000,
+          "time_end_ms": 102000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "32",
+          "time_start_ms": 102000,
+          "time_end_ms": 104000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "33",
+          "time_start_ms": 104000,
+          "time_end_ms": 107000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "34",
+          "time_start_ms": 107000,
+          "time_end_ms": 110000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "35",
+          "time_start_ms": 110000,
+          "time_end_ms": 120000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "36",
+          "time_start_ms": 120000,
+          "time_end_ms": 123000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "37",
+          "time_start_ms": 123000,
+          "time_end_ms": 128000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "38",
+          "time_start_ms": 128000,
+          "time_end_ms": 130000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "39",
+          "time_start_ms": 130000,
+          "time_end_ms": 134000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "40",
+          "time_start_ms": 134000,
+          "time_end_ms": 137000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "41",
+          "time_start_ms": 137000,
+          "time_end_ms": 140000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "42",
+          "time_start_ms": 140000,
+          "time_end_ms": 143000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "43",
+          "time_start_ms": 143000,
+          "time_end_ms": 150000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "44",
+          "time_start_ms": 150000,
+          "time_end_ms": 159000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "45",
+          "time_start_ms": 159000,
+          "time_end_ms": 166000,
+          "visible_event_ids": []
+        }
+      ],
+      "events": [
+        {
+          "event_id": "落水",
+          "actor_ids": [
+            "CHR002"
+          ],
+          "event_start_ms": 32000,
+          "event_end_ms": 35000,
+          "requires": [],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "入水",
+          "actor_ids": [
+            "CHR003",
+            "CHR004"
+          ],
+          "event_start_ms": 35000,
+          "event_end_ms": 37000,
+          "requires": [
+            "落水"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "衣领抓握",
+          "actor_ids": [
+            "CHR003"
+          ],
+          "event_start_ms": 37000,
+          "event_end_ms": 40000,
+          "requires": [
+            "入水"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "妹妹支撑",
+          "actor_ids": [
+            "CHR004"
+          ],
+          "event_start_ms": 40000,
+          "event_end_ms": 42000,
+          "requires": [
+            "衣领抓握"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "合力拖至岸石",
+          "actor_ids": [
+            "CHR003",
+            "CHR004"
+          ],
+          "event_start_ms": 42000,
+          "event_end_ms": 47000,
+          "requires": [
+            "妹妹支撑"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "检查呼吸",
+          "actor_ids": [
+            "CHR003"
+          ],
+          "event_start_ms": 47000,
+          "event_end_ms": 54000,
+          "requires": [
+            "合力拖至岸石"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "转移平地",
+          "actor_ids": [
+            "CHR003",
+            "CHR004"
+          ],
+          "event_start_ms": 54000,
+          "event_end_ms": 58000,
+          "requires": [
+            "检查呼吸"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        }
+      ]
+    },
+    {
+      "episode_id": "EP02",
+      "time_start_ms": 0,
+      "time_end_ms": 265000,
+      "shots": [
+        {
+          "id": "01",
+          "time_start_ms": 0,
+          "time_end_ms": 3000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "02",
+          "time_start_ms": 3000,
+          "time_end_ms": 7000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "03",
+          "time_start_ms": 7000,
+          "time_end_ms": 9000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "04",
+          "time_start_ms": 9000,
+          "time_end_ms": 12000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "05",
+          "time_start_ms": 12000,
+          "time_end_ms": 14000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "06",
+          "time_start_ms": 14000,
+          "time_end_ms": 18000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "07",
+          "time_start_ms": 18000,
+          "time_end_ms": 21000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "08",
+          "time_start_ms": 21000,
+          "time_end_ms": 25000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "09",
+          "time_start_ms": 25000,
+          "time_end_ms": 28000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "10",
+          "time_start_ms": 28000,
+          "time_end_ms": 35000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "11",
+          "time_start_ms": 35000,
+          "time_end_ms": 37000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "12",
+          "time_start_ms": 37000,
+          "time_end_ms": 42000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "13",
+          "time_start_ms": 42000,
+          "time_end_ms": 46000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "14",
+          "time_start_ms": 46000,
+          "time_end_ms": 52000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "15",
+          "time_start_ms": 52000,
+          "time_end_ms": 54000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "16",
+          "time_start_ms": 54000,
+          "time_end_ms": 61000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "17",
+          "time_start_ms": 61000,
+          "time_end_ms": 67000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "18",
+          "time_start_ms": 67000,
+          "time_end_ms": 72000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "19",
+          "time_start_ms": 72000,
+          "time_end_ms": 78000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "20",
+          "time_start_ms": 78000,
+          "time_end_ms": 80000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "21",
+          "time_start_ms": 80000,
+          "time_end_ms": 84000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "22",
+          "time_start_ms": 84000,
+          "time_end_ms": 86000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "23",
+          "time_start_ms": 86000,
+          "time_end_ms": 89000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "24",
+          "time_start_ms": 89000,
+          "time_end_ms": 92000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "25",
+          "time_start_ms": 92000,
+          "time_end_ms": 94000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "26",
+          "time_start_ms": 94000,
+          "time_end_ms": 96000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "27",
+          "time_start_ms": 96000,
+          "time_end_ms": 99000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "28",
+          "time_start_ms": 99000,
+          "time_end_ms": 106000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "29",
+          "time_start_ms": 106000,
+          "time_end_ms": 110000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "30",
+          "time_start_ms": 110000,
+          "time_end_ms": 117000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "31",
+          "time_start_ms": 117000,
+          "time_end_ms": 125000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "32",
+          "time_start_ms": 125000,
+          "time_end_ms": 129000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "33",
+          "time_start_ms": 129000,
+          "time_end_ms": 132000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "34",
+          "time_start_ms": 132000,
+          "time_end_ms": 134000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "35",
+          "time_start_ms": 134000,
+          "time_end_ms": 136000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "36",
+          "time_start_ms": 136000,
+          "time_end_ms": 138000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "37",
+          "time_start_ms": 138000,
+          "time_end_ms": 144000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "38",
+          "time_start_ms": 144000,
+          "time_end_ms": 152000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "39",
+          "time_start_ms": 152000,
+          "time_end_ms": 158000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "40",
+          "time_start_ms": 158000,
+          "time_end_ms": 160000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "41",
+          "time_start_ms": 160000,
+          "time_end_ms": 162000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "42",
+          "time_start_ms": 162000,
+          "time_end_ms": 165000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "43",
+          "time_start_ms": 165000,
+          "time_end_ms": 167000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "44",
+          "time_start_ms": 167000,
+          "time_end_ms": 169000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "45",
+          "time_start_ms": 169000,
+          "time_end_ms": 173000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "46",
+          "time_start_ms": 173000,
+          "time_end_ms": 176000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "47",
+          "time_start_ms": 176000,
+          "time_end_ms": 179000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "48",
+          "time_start_ms": 179000,
+          "time_end_ms": 181000,
+          "visible_event_ids": [
+            "雨点及汇水"
+          ]
+        },
+        {
+          "id": "49",
+          "time_start_ms": 181000,
+          "time_end_ms": 183000,
+          "visible_event_ids": [
+            "莉娅停步"
+          ]
+        },
+        {
+          "id": "50",
+          "time_start_ms": 183000,
+          "time_end_ms": 186000,
+          "visible_event_ids": [
+            "莉娅停步"
+          ]
+        },
+        {
+          "id": "51",
+          "time_start_ms": 186000,
+          "time_end_ms": 189000,
+          "visible_event_ids": [
+            "低处松土滑落"
+          ]
+        },
+        {
+          "id": "52",
+          "time_start_ms": 189000,
+          "time_end_ms": 194000,
+          "visible_event_ids": [
+            "改走高处"
+          ]
+        },
+        {
+          "id": "53",
+          "time_start_ms": 194000,
+          "time_end_ms": 200000,
+          "visible_event_ids": [
+            "改走高处"
+          ]
+        },
+        {
+          "id": "54",
+          "time_start_ms": 200000,
+          "time_end_ms": 204000,
+          "visible_event_ids": [
+            "改走高处"
+          ]
+        },
+        {
+          "id": "55",
+          "time_start_ms": 204000,
+          "time_end_ms": 208000,
+          "visible_event_ids": [
+            "跨浅沟"
+          ]
+        },
+        {
+          "id": "56",
+          "time_start_ms": 208000,
+          "time_end_ms": 210000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "57",
+          "time_start_ms": 210000,
+          "time_end_ms": 214000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "58",
+          "time_start_ms": 214000,
+          "time_end_ms": 216000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "59",
+          "time_start_ms": 216000,
+          "time_end_ms": 219000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "60",
+          "time_start_ms": 219000,
+          "time_end_ms": 222000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "61",
+          "time_start_ms": 222000,
+          "time_end_ms": 228000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "62",
+          "time_start_ms": 228000,
+          "time_end_ms": 233000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "63",
+          "time_start_ms": 233000,
+          "time_end_ms": 240000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "64",
+          "time_start_ms": 240000,
+          "time_end_ms": 244000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "65",
+          "time_start_ms": 244000,
+          "time_end_ms": 252000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "66",
+          "time_start_ms": 252000,
+          "time_end_ms": 255000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "67",
+          "time_start_ms": 255000,
+          "time_end_ms": 257000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "68",
+          "time_start_ms": 257000,
+          "time_end_ms": 263000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "69",
+          "time_start_ms": 263000,
+          "time_end_ms": 265000,
+          "visible_event_ids": []
+        }
+      ],
+      "events": [
+        {
+          "event_id": "雨点及汇水",
+          "actor_ids": [],
+          "event_start_ms": 179000,
+          "event_end_ms": 181000,
+          "requires": [],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "莉娅停步",
+          "actor_ids": [
+            "CHR004",
+            "CHR003"
+          ],
+          "event_start_ms": 181000,
+          "event_end_ms": 186000,
+          "requires": [
+            "雨点及汇水"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "低处松土滑落",
+          "actor_ids": [],
+          "event_start_ms": 186000,
+          "event_end_ms": 189000,
+          "requires": [
+            "莉娅停步"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "改走高处",
+          "actor_ids": [
+            "CHR002",
+            "CHR003"
+          ],
+          "event_start_ms": 189000,
+          "event_end_ms": 204000,
+          "requires": [
+            "低处松土滑落"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "跨浅沟",
+          "actor_ids": [
+            "CHR002",
+            "CHR004"
+          ],
+          "event_start_ms": 204000,
+          "event_end_ms": 208000,
+          "requires": [
+            "改走高处"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        }
+      ]
+    },
+    {
+      "episode_id": "EP09",
+      "time_start_ms": 0,
+      "time_end_ms": 139000,
+      "shots": [
+        {
+          "id": "01",
+          "time_start_ms": 0,
+          "time_end_ms": 5000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "02",
+          "time_start_ms": 5000,
+          "time_end_ms": 10000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "03",
+          "time_start_ms": 10000,
+          "time_end_ms": 16000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "04",
+          "time_start_ms": 16000,
+          "time_end_ms": 24000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "05",
+          "time_start_ms": 24000,
+          "time_end_ms": 27000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "06",
+          "time_start_ms": 27000,
+          "time_end_ms": 32000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "07",
+          "time_start_ms": 32000,
+          "time_end_ms": 37000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "08",
+          "time_start_ms": 37000,
+          "time_end_ms": 43000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "09",
+          "time_start_ms": 43000,
+          "time_end_ms": 48000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "10",
+          "time_start_ms": 48000,
+          "time_end_ms": 58000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "11",
+          "time_start_ms": 58000,
+          "time_end_ms": 65000,
+          "visible_event_ids": [
+            "检货隔离"
+          ]
+        },
+        {
+          "id": "12",
+          "time_start_ms": 65000,
+          "time_end_ms": 71000,
+          "visible_event_ids": [
+            "两类上秤"
+          ]
+        },
+        {
+          "id": "13",
+          "time_start_ms": 71000,
+          "time_end_ms": 78000,
+          "visible_event_ids": [
+            "支付16枚"
+          ]
+        },
+        {
+          "id": "14",
+          "time_start_ms": 78000,
+          "time_end_ms": 86000,
+          "visible_event_ids": [
+            "复点16枚"
+          ]
+        },
+        {
+          "id": "15",
+          "time_start_ms": 86000,
+          "time_end_ms": 91000,
+          "visible_event_ids": [
+            "分账并付3枚"
+          ]
+        },
+        {
+          "id": "16",
+          "time_start_ms": 91000,
+          "time_end_ms": 97000,
+          "visible_event_ids": [
+            "分账并付3枚"
+          ]
+        },
+        {
+          "id": "17",
+          "time_start_ms": 97000,
+          "time_end_ms": 105000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "18",
+          "time_start_ms": 105000,
+          "time_end_ms": 112000,
+          "visible_event_ids": [
+            "推2枚净余"
+          ]
+        },
+        {
+          "id": "19",
+          "time_start_ms": 112000,
+          "time_end_ms": 117000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "20",
+          "time_start_ms": 117000,
+          "time_end_ms": 121000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "21",
+          "time_start_ms": 121000,
+          "time_end_ms": 133000,
+          "visible_event_ids": []
+        },
+        {
+          "id": "22",
+          "time_start_ms": 133000,
+          "time_end_ms": 139000,
+          "visible_event_ids": []
+        }
+      ],
+      "events": [
+        {
+          "event_id": "检货隔离",
+          "actor_ids": [
+            "收购者"
+          ],
+          "event_start_ms": 58000,
+          "event_end_ms": 65000,
+          "requires": [],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "两类上秤",
+          "actor_ids": [
+            "收购者"
+          ],
+          "event_start_ms": 65000,
+          "event_end_ms": 71000,
+          "requires": [
+            "检货隔离"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "支付16枚",
+          "actor_ids": [
+            "收购者"
+          ],
+          "event_start_ms": 71000,
+          "event_end_ms": 78000,
+          "requires": [
+            "两类上秤"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "复点16枚",
+          "actor_ids": [
+            "CHR004"
+          ],
+          "event_start_ms": 78000,
+          "event_end_ms": 86000,
+          "requires": [
+            "支付16枚"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "分账并付3枚",
+          "actor_ids": [
+            "CHR002",
+            "CHR003",
+            "CHR004"
+          ],
+          "event_start_ms": 86000,
+          "event_end_ms": 97000,
+          "requires": [
+            "复点16枚"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        },
+        {
+          "event_id": "推2枚净余",
+          "actor_ids": [
+            "CHR002"
+          ],
+          "event_start_ms": 105000,
+          "event_end_ms": 112000,
+          "requires": [
+            "分账并付3枚"
+          ],
+          "requires_visible": true,
+          "exclusive": true,
+          "duration_status": "estimated"
+        }
+      ]
+    }
+  ]
+}
