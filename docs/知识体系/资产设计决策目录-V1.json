@@ -1646,6 +1646,156 @@
       ],
       "specialized_reference": "docs/知识体系/服装设计与分区色彩依赖-V1.md",
       "specialized_research": "docs/知识体系/服装设计与分区色彩依赖-V1.md"
+    },
+    {
+      "id": "age_styling_2d",
+      "kinds": [
+        "character"
+      ],
+      "signals": [
+        "age_specific_design",
+        "chibi_variant"
+      ],
+      "depends": [
+        "character_design"
+      ],
+      "terms": [
+        {
+          "term": "年龄感",
+          "alias": "Visual Age / 年齢感",
+          "meaning": "绘画中呈现的年龄观感，与故事实际年龄分开"
+        },
+        {
+          "term": "头身比",
+          "alias": "Head-to-body Ratio / 頭身",
+          "meaning": "全身高度相对于头高的比例，非真实身高或年龄"
+        },
+        {
+          "term": "颅面体量",
+          "alias": "Cranial-to-facial Mass",
+          "meaning": "头部与面部的大体块关系，用于同画风年龄比较"
+        },
+        {
+          "term": "形体分段",
+          "alias": "Three-section Construction",
+          "meaning": "头、躯干、腿的宽高组合，先大体块再细节"
+        },
+        {
+          "term": "比例地标",
+          "alias": "Proportional Landmarks",
+          "meaning": "头顶、眼线、下颌、肩、肘、膝、脚底等位置核对基准"
+        },
+        {
+          "term": "造型夸张与简化",
+          "alias": "Stylization / デフォルメ",
+          "meaning": "有意识提炼、夸张和省略形体而非失去身份"
+        },
+        {
+          "term": "Q版／超变形",
+          "alias": "Chibi / Super Deformed / SD",
+          "meaning": "缩减身体比例的派生风格，年龄事实不变"
+        },
+        {
+          "term": "主次形",
+          "alias": "Primary and Secondary Shapes",
+          "meaning": "主导形状与支持形状建立整体设计阅读顺序"
+        },
+        {
+          "term": "大中小形",
+          "alias": "Big-Medium-Small Shapes",
+          "meaning": "大小体块与细节层级，避免均匀重复"
+        },
+        {
+          "term": "直曲线对比",
+          "alias": "Straight versus Curve",
+          "meaning": "用直线和曲线的节奏组织轮廓"
+        },
+        {
+          "term": "负形",
+          "alias": "Negative Space",
+          "meaning": "轮廓之外或肢体间空隙影响姿势和识别"
+        },
+        {
+          "term": "缩略草图",
+          "alias": "Thumbnail Sketch",
+          "meaning": "低细节小图比较整体体量和形状，不先描细节"
+        },
+        {
+          "term": "动作线",
+          "alias": "Line of Action",
+          "meaning": "静态典型姿势的主要方向和力势；不等同分镜动作"
+        },
+        {
+          "term": "重量与平衡",
+          "alias": "Weight and Balance",
+          "meaning": "依据支撑关系组织可信体态，不靠过度对称"
+        },
+        {
+          "term": "眼裂",
+          "alias": "Palpebral Fissure / Eye Opening",
+          "meaning": "上下眼睑围成的可见眼睛轮廓"
+        },
+        {
+          "term": "上眼睑与下眼睑",
+          "alias": "Upper/Lower Eyelid",
+          "meaning": "眼球边界与眼睑弧度、厚度"
+        },
+        {
+          "term": "虹膜与瞳孔",
+          "alias": "Iris and Pupil",
+          "meaning": "虹膜固有色与中央瞳孔；方向及遮挡符合视线"
+        },
+        {
+          "term": "眼白",
+          "alias": "Sclera",
+          "meaning": "与虹膜的可见比例和情绪随视线、眼睑变化"
+        },
+        {
+          "term": "角膜高光",
+          "alias": "Corneal Catchlight",
+          "meaning": "反映光源及球面，不是身份固定珠光装饰"
+        },
+        {
+          "term": "线条粗细",
+          "alias": "Line Weight",
+          "meaning": "用线宽及明暗安排轮廓、转折和细节权重"
+        },
+        {
+          "term": "细节简化",
+          "alias": "Detail Simplification",
+          "meaning": "按照目标尺寸和动态重绘成本，只保留关键识别信息"
+        },
+        {
+          "term": "成长变体",
+          "alias": "Age Progression Variant（本库）",
+          "meaning": "同一身份在故事不同年龄节点的派生，不覆盖原版"
+        },
+        {
+          "term": "风格派生",
+          "alias": "Style Variant（本库）",
+          "meaning": "Q版等由母版继承稳定身份但分开管理比例和风格"
+        }
+      ],
+      "output": "年龄事实与画法分离、同版形体轮廓和眼眉年龄感、适龄服装/体态与必要尺度；Q版派生保留身份及原母版",
+      "check": "按实际图核年龄适配、独立头身与世界身高、体块、眼睛转面、同身份及真实辨识；不以比例诊断年龄",
+      "exclude": "已锁身份不重选；普通孩子不强制Q版；不自动改剧本/分镜, 不性化未成年人及儿童外观，不把固定萌系效果当审美证明",
+      "sources": [
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "AN1",
+        "C1"
+      ],
+      "rating": "中",
+      "media": [
+        "anime2d",
+        "mixed"
+      ],
+      "specialized_reference": "docs/知识体系/二维角色年龄感与可爱造型依赖-V1.md",
+      "specialized_research": "docs/Deepresearch/漫剧资产设计术语与专业生产研究-V1.md"
     }
   ]
 }
