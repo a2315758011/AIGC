@@ -187,6 +187,12 @@
       "path": "docs/知识体系/武戏机位决策目录-V1.json",
       "required_when": "在线武戏镜头的机位与构图选择及独立复审",
       "git_blob_sha": "164ab5f90b047bb9c855d674a91bf116f541ccbb"
+    },
+    {
+      "path": "docs/知识体系/剧本服装调度与跨阶段连续性-V1.md",
+      "version": "V1.0",
+      "required_when": "在线分镜编写、独立复审及镜头提示词涉及有衣着的角色，含跨场跨集换装与状态连续性",
+      "git_blob_sha": "a6f5823f096c5ec652ad0d6c2f971a6af1971dd7"
     }
   ]
 }

@@ -125,5 +125,7 @@ for(const p of ['AGENTS.md','README.md','docs/知识体系/按需能力调用与
 require('./tests/asset-design-route.test.cjs')
 for(const p of ['AGENTS.md','docs/知识体系/资产设计专业术语与任务依赖-V1.md'])contains(p,['人物脸型发型与美型选角依赖-V1.md'])
 require('./tests/face-hair-casting.test.cjs')
+for(const p of ['AGENTS.md','skills/screenplay-development-cn/SKILL.md','剧本转分镜自动调用指令','docs/知识体系/服装设计与分区色彩依赖-V1.md'])contains(p,['剧本服装调度与跨阶段连续性-V1.md'])
+require('./tests/wardrobe-continuity.test.cjs')
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

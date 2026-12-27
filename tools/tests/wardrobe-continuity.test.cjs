@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),{audit}=require('../wardrobe-continuity.cjs');
+const st=(look,state)=>({look,state}),a=st('CST-001','dry'),w=st('CST-001','wet'),b=st('CST-002','dry'),o=st('CST-003','dry');
+const e={from:a,to:w,reason:'雨',evidence:'场1落雨',beat:'雨开始'};
+const fixture=()=>JSON.parse(JSON.stringify({require_board:true,looks:[{id:a.look,owner:'A',name:'原衣'},{id:b.look,owner:'A',name:'借衣'},{id:o.look,owner:'B',name:'同行衣'}],scenes:[{id:'01/1',timeline:'main',cast:[{character:'A',entry:a,exit:w,events:[e]},{character:'B',entry:o,exit:o}],board:[{character:'A',entry:a,exit:w,source_ref:'场1',events:[{...e,shot:'02'}]},{character:'B',entry:o,exit:o,source_ref:'场1',events:[]}],shots:[{id:'01',cast:[{character:'A',entry:a,exit:a}]},{id:'02',cast:[]},{id:'03',cast:[{character:'A',entry:w,exit:w}]}]},{id:'01/2',timeline:'main',cast:[],board:[]},{id:'02/1',timeline:'main',cast:[{character:'A',entry:b,exit:b,boundary:{from:w,to:b,reason:'借干衣；原衣晾放',evidence:'场间省略，正文交代',mode:'offscreen'}}],board:[{character:'A',entry:b,exit:b,source_ref:'场3',events:[]}]}]}));
+let n=0;function test(mut,status){const p=fixture();mut(p);const r=audit(p);assert.equal(r.status,status,JSON.stringify(r));n++;}
+test(()=>{},'CONTRACT_OK');
+test(p=>delete p.scenes[0].cast[0].entry,'BLOCKED');
+test(p=>p.scenes[0].cast[0].entry=o,'BLOCKED');
+test(p=>delete p.scenes[2].cast[0].boundary,'BLOCKED');
+test(p=>p.scenes[2].cast[0].boundary.evidence='','BLOCKED');
+test(p=>p.scenes[0].cast[0].events=[],'BLOCKED');
+test(p=>p.scenes[0].board[0].entry=b,'BLOCKED');
+test(p=>p.scenes[0].board[0].events[0].shot='99','BLOCKED');
+test(p=>p.scenes[0].shots[2].cast[0].entry=a,'BLOCKED');
+test(p=>p.scenes[0].shots[2].cast[0].exit=a,'BLOCKED');
+test(p=>delete p.scenes[2].board,'REVIEW');
+test(p=>p.scenes[0].board.pop(),'BLOCKED');
+test(p=>{p.require_board=false;for(const s of p.scenes){delete s.board;delete s.shots;}},'CONTRACT_OK');
+test(p=>{p.scenes[2].timeline='flashback';delete p.scenes[2].cast[0].boundary;},'CONTRACT_OK');
+test(p=>{p.scenes[2].cast[0].entry=w;p.scenes[2].cast[0].exit=w;delete p.scenes[2].cast[0].boundary;p.scenes[2].board[0].entry=w;p.scenes[2].board[0].exit=w;},'CONTRACT_OK');
+console.log('Wardrobe continuity: '+n+'/'+n+' declared-record tests passed (real images NOT_RUN)');
