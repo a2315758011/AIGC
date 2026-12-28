@@ -136,15 +136,17 @@ require('./tests/series-review.test.cjs')
 const projectsDir=path.join(root,'projects','漫剧项目')
 if(fs.existsSync(projectsDir)) for(const proj of fs.readdirSync(projectsDir,{withFileTypes:true})){
   if(!proj.isDirectory())continue
-  const auditDir=path.join(projectsDir,proj.name,'审核与测试')
-  if(!fs.existsSync(auditDir))continue
-  for(const name of fs.readdirSync(auditDir).filter(n=>n.endsWith('跨集复核.json'))){
-    try{
-      const report=require('./series-review.cjs').run(JSON.parse(fs.readFileSync(path.join(auditDir,name),'utf8')))
-      const stale=report.issues.filter(x=>x.code==='STALE').map(x=>x.at)
-      console.log(JSON.stringify({project:proj.name,name,series_review:report.status,issues:report.issues.length,stale}))
-      if(stale.length)console.warn('::warning::Historical series review needs refresh after source changes')
-    }catch(e){ console.warn('::warning::Historical series review unavailable',JSON.stringify([proj.name,name,e.message])) }
+  for(const subdir of ['审核与测试','临时文件/剧本后台']){
+    const auditDir=path.join(projectsDir,proj.name,subdir)
+    if(!fs.existsSync(auditDir))continue
+    for(const name of fs.readdirSync(auditDir).filter(n=>n.endsWith('跨集复核.json'))){
+      try{
+        const report=require('./series-review.cjs').run(JSON.parse(fs.readFileSync(path.join(auditDir,name),'utf8')))
+        const stale=report.issues.filter(x=>x.code==='STALE').map(x=>x.at)
+        console.log(JSON.stringify({project:proj.name,subdir,name,series_review:report.status,issues:report.issues.length,stale}))
+        if(stale.length)console.warn('::warning::Historical series review needs refresh after source changes')
+      }catch(e){ console.warn('::warning::Historical series review unavailable',JSON.stringify([proj.name,name,e.message])) }
+    }
   }
 }
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
