@@ -110,7 +110,7 @@
       "git_blob_sha": "a132fa318c75a1fdb5ea9dc6b5be471080f485f2",
       "source_lock_path": "skills/storyboard-director-cn/SOURCE_LOCK.json",
       "source_lock_version": "1.3.12",
-      "source_lock_git_blob_sha": "48208bc9bf269373b60a1e45d5379f8033425e91",
+      "source_lock_git_blob_sha": "a08542b832a9d8ac7ac1dafd92c7efc04a8588b9",
       "authority": "正式分镜、人物站位/朝向/视线、根节点走位、路径时间、事件时长、跨镜面部表演与生成段落连续性"
     },
     {
@@ -207,7 +207,7 @@
       "package": "manju-director-cn",
       "version": "1.1.7",
       "source_version": "V2.10.10",
-      "source_lock_git_blob_sha": "4a249e4d8eee0d4f940de38cfb62dda9ea362280",
+      "source_lock_git_blob_sha": "0779f7a98ff35d7274e67bffea6af80c74a9e7ea",
       "reason": "离线快照已刷新到 main 的 V2.10.10 并通过源文件 SHA/字符数一致性核对；仍不加入 director-previs 默认核心路由，以避免与 storyboard-director-cn 重复承担完整分镜/自检职责。仅在用户明确需要漫剧人物/场景/道具资产与完整分镜闭环时独立调用。"
     }
   ],

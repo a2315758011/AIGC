@@ -127,5 +127,8 @@ for(const p of ['AGENTS.md','docs/知识体系/资产设计专业术语与任务
 require('./tests/face-hair-casting.test.cjs')
 for(const p of ['AGENTS.md','skills/screenplay-development-cn/SKILL.md','剧本转分镜自动调用指令','docs/知识体系/服装设计与分区色彩依赖-V1.md'])contains(p,['剧本服装调度与跨阶段连续性-V1.md'])
 require('./tests/wardrobe-continuity.test.cjs')
+contains('AGENTS.md',['环境资产四视角选取与空间互证研究-V1.md','tools/environment-view-plan.cjs'])
+contains('AIGC人物资产指令',['场景四视角资产生成规范','4张独立无人空景图','2列×2行','每次生图一个场景对象、一个机位、一张独立图'])
+require('./tests/environment-view-plan.test.cjs')
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1

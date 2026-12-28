@@ -1,6 +1,6 @@
 {
   "package": "storyboard-director-cn",
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "version": "1.3.12",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
@@ -111,8 +111,8 @@
     {
       "source_path": "AIGC人物资产指令",
       "package_path": "references/AIGC人物资产指令.md",
-      "git_blob_sha": "3127e3987169a4812dfe07c7897dabfe6f8b7f0f",
-      "characters": 13923
+      "git_blob_sha": "cc0e74f96e204570f60e082cb195bd279674d0a8",
+      "characters": 15395
     },
     {
       "package_path": "references/表演指导.md",
@@ -181,5 +181,6 @@
       "characters": 3608
     }
   ],
-  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法；色彩依赖 V1.0 / 光影专项全文"
+  "source_rule_revision": "V2.10.10 画幅确认、运镜动机、可见性与跨镜施法；色彩依赖 V1.0 / 光影专项全文",
+  "asset_rule_version": "V5.5"
 }
