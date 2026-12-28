@@ -130,5 +130,22 @@ require('./tests/wardrobe-continuity.test.cjs')
 contains('AGENTS.md',['环境资产四视角选取与空间互证研究-V1.md','tools/environment-view-plan.cjs'])
 contains('AIGC人物资产指令',['场景四视角资产生成规范','4张独立无人空景图','2列×2行','每次生图一个场景对象、一个机位、一张独立图'])
 require('./tests/environment-view-plan.test.cjs')
+contains('AGENTS.md',['跨集与旧稿复核.md','tools/series-review.cjs'])
+require('./tests/series-review.test.cjs')
+// Historical drafts may have known gaps. Report drift without failing unrelated builds.
+const projectsDir=path.join(root,'projects','漫剧项目')
+if(fs.existsSync(projectsDir)) for(const proj of fs.readdirSync(projectsDir,{withFileTypes:true})){
+  if(!proj.isDirectory())continue
+  const auditDir=path.join(projectsDir,proj.name,'审核与测试')
+  if(!fs.existsSync(auditDir))continue
+  for(const name of fs.readdirSync(auditDir).filter(n=>n.endsWith('跨集复核.json'))){
+    try{
+      const report=require('./series-review.cjs').run(JSON.parse(fs.readFileSync(path.join(auditDir,name),'utf8')))
+      const stale=report.issues.filter(x=>x.code==='STALE').map(x=>x.at)
+      console.log(JSON.stringify({project:proj.name,name,series_review:report.status,issues:report.issues.length,stale}))
+      if(stale.length)console.warn('::warning::Historical series review needs refresh after source changes')
+    }catch(e){ console.warn('::warning::Historical series review unavailable',JSON.stringify([proj.name,name,e.message])) }
+  }
+}
 console.log(JSON.stringify({skills:skills.length,templates:templates.length,checks,failures}))
 if(failures)process.exitCode=1
