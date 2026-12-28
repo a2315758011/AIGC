@@ -1,0 +1,281 @@
+{
+  "scope": "scripts",
+  "episodes": [
+    {
+      "id": 3,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第03集-一篮蘑菇-分集剧本-V1.0.md",
+      "beat": [
+        "湿菇损耗",
+        "同批试样移至风口",
+        "只确认表面差异"
+      ]
+    },
+    {
+      "id": 4,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第04集-谁的方法更值钱-分集剧本-V1.0.md",
+      "beat": [
+        "雨季压价",
+        "买方挑样",
+        "获复试机会"
+      ]
+    },
+    {
+      "id": 5,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第05集-第一次合作-分集剧本-V1.0.md",
+      "beat": [
+        "架脚不齐",
+        "样板与换向验证",
+        "邻居独立复现"
+      ]
+    },
+    {
+      "id": 6,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第06集-坏掉的一批货-分集剧本-V1.0.md",
+      "beat": [
+        "试样发霉",
+        "认错承担",
+        "艾琳争取留架"
+      ]
+    },
+    {
+      "id": 7,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第07集-不能只靠太阳-分集剧本-V1.0.md",
+      "beat": [
+        "侧雨与夜潮",
+        "同时对照不同檐长",
+        "改做当日分级"
+      ]
+    },
+    {
+      "id": 8,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第08集-木匠不肯做-分集剧本-V1.0.md",
+      "beat": [
+        "木匠拒绝",
+        "先谈条件并以架留院",
+        "借用三天"
+      ]
+    },
+    {
+      "id": 9,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第09集-第一笔钱-分集剧本-V1.0.md",
+      "beat": [
+        "成本与销路",
+        "分档称重",
+        "净余两枚与订单"
+      ]
+    },
+    {
+      "id": 10,
+      "script": "projects/漫剧项目/知微-异界工业革命/剧本/第10集-去黑石镇-分集剧本-V1.0.md",
+      "beat": [
+        "身份疑问",
+        "先问衣着",
+        "认出身体却认不得人"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "item": "两张竹网",
+      "holder": "姐妹",
+      "at": "5/S1",
+      "day": 0,
+      "action": "open",
+      "quote": "竹网借你们",
+      "from": "邻居",
+      "terms": "试完归还晒豆"
+    },
+    {
+      "item": "最后一架借木",
+      "holder": "姐妹",
+      "at": "5/S1",
+      "day": 0,
+      "action": "open",
+      "quote": "边角料能凑两架，先借给你们",
+      "from": "邻居",
+      "terms": "留一套继续验证，另一套06场3归还"
+    },
+    {
+      "item": "两张竹网",
+      "holder": "姐妹",
+      "at": "6/S3",
+      "day": 3,
+      "action": "close",
+      "quote": "邻居接过两张竹网"
+    },
+    {
+      "item": "最后一架借木",
+      "holder": "姐妹",
+      "at": "6/S3",
+      "day": 3,
+      "action": "extend",
+      "quote": "先给你留到明晚",
+      "due": 4
+    },
+    {
+      "item": "最后一架借木",
+      "holder": "姐妹",
+      "at": "7/S3",
+      "day": 4,
+      "action": "extend",
+      "quote": "抬去行",
+      "due": 5
+    },
+    {
+      "item": "最后一架借木",
+      "holder": "姐妹",
+      "at": "8/S1",
+      "day": 5,
+      "action": "use",
+      "quote": "晌午前得还"
+    },
+    {
+      "item": "最后一架借木",
+      "holder": "姐妹",
+      "at": "8/S2",
+      "day": 5,
+      "action": "close",
+      "quote": "还了。叔叔连根藤条都数了"
+    },
+    {
+      "item": "新架试用",
+      "holder": "三人",
+      "at": "8/S2",
+      "day": 5,
+      "action": "open",
+      "quote": "借地方用三天",
+      "from": "木匠",
+      "terms": "交三枚才抬走",
+      "due": 8
+    },
+    {
+      "item": "铁扣询价",
+      "holder": "莉娅",
+      "at": "8/S3",
+      "day": 5,
+      "action": "open",
+      "quote": "问问铁扣的价",
+      "from": "木匠",
+      "terms": "只问不买"
+    },
+    {
+      "item": "新架试用",
+      "holder": "三人",
+      "at": "9/S3",
+      "day": 8,
+      "action": "close",
+      "quote": "木匠拿走三枚"
+    },
+    {
+      "item": "尾款三枚",
+      "holder": "钱少峰",
+      "at": "9/S3",
+      "day": 8,
+      "action": "open",
+      "quote": "另包的三枚尾款",
+      "from": "三人货款",
+      "terms": "抬走用满十天复检修妥再付"
+    },
+    {
+      "item": "镇上交货",
+      "holder": "艾琳",
+      "at": "9/S3",
+      "day": 8,
+      "action": "open",
+      "quote": "午前交，验完才付",
+      "from": "收购者",
+      "terms": "次日午前交一篮，扣车费",
+      "due": 9
+    },
+    {
+      "item": "铁扣询价",
+      "holder": "莉娅",
+      "at": "10/S1",
+      "day": 9,
+      "action": "use",
+      "quote": "铁扣只问价"
+    },
+    {
+      "item": "一篮鲜菇",
+      "holder": "车夫",
+      "at": "10/S2",
+      "day": 9,
+      "action": "open",
+      "quote": "车夫将篮子固定在车尾",
+      "from": "艾琳",
+      "terms": "城门卸车"
+    },
+    {
+      "item": "镇上交货",
+      "holder": "艾琳",
+      "at": "10/S3",
+      "day": 9,
+      "action": "use",
+      "quote": "艾琳出示交货凭据"
+    },
+    {
+      "item": "一篮鲜菇",
+      "holder": "车夫",
+      "at": "10/S3",
+      "day": 9,
+      "action": "transfer",
+      "quote": "把货篮递还莉娅",
+      "to": "莉娅"
+    }
+  ],
+  "choices": [
+    {
+      "at": "4/S3",
+      "actor": "邻家村民",
+      "quote": "挑我的吧",
+      "goal": "减少自家压损",
+      "risk": "试样损耗",
+      "alternative": "照旧卖",
+      "reason": "成了也教教我"
+    },
+    {
+      "at": "8/S2",
+      "actor": "木匠",
+      "quote": "正缺个晾木料的架子",
+      "goal": "收工费",
+      "risk": "三天后无钱",
+      "alternative": "只修门",
+      "reason": "架子归您"
+    },
+    {
+      "at": "9/S2",
+      "actor": "收购者",
+      "quote": "整朵的十二",
+      "goal": "免去分拣",
+      "risk": "瑕疵压货",
+      "alternative": "维持统价",
+      "reason": "您上秤之前就挑"
+    },
+    {
+      "at": "10/S1",
+      "actor": "钱少峰",
+      "quote": "我自己去",
+      "goal": "回应寻人者",
+      "risk": "可能误认",
+      "alternative": "艾琳代问",
+      "reason": "要是真有人一直在找"
+    }
+  ],
+  "baseline": {
+    "@records": "c3ef6fe9cb0e5d220186febf077fa677e1d4f9c192be443824fc6fd21f22ccac",
+    "AGENTS.md": "791ffa686fc1191953e85a98870c3c713f9d62ca1720af4024a0b5705c5449ee",
+    "tools/series-review.cjs": "ed7f413c6fad554035a8ab3caee1e4b218253eb915c4b401ca136295d4ce3c06",
+    "docs/剧本研发/跨集与旧稿复核.md": "05c8d0b22484305bd9678bcdb2d128115c079d2783f2c2625f11dc3187faa004",
+    "skills/screenplay-development-cn/SKILL.md": "b482ef6520c7702c553eaf2b51208d1a84783fd5824b52a15a241f4c146b6522",
+    "docs/剧本研发/剧本质量审查标准-V1.md": "67f56171d3cbf4cfd026744b9e63e982f60cd01d4c712ec0b4d080c0451c02da",
+    "docs/知识体系/剧本服装调度与跨阶段连续性-V1.md": "c381ffa00fea124943db044836c0eca1b3122d901e56653afc31fb3d26d869ff",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第03集-一篮蘑菇-分集剧本-V1.0.md": "a19967b879dec2060157d60bb9ceae472d9c450d33b132bcd8f704641ae21c3b",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第04集-谁的方法更值钱-分集剧本-V1.0.md": "096beac91df4cc12c06bd44f27bac598a213321579a2e979c943b79b97f9c2b1",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第05集-第一次合作-分集剧本-V1.0.md": "4ee2ea6eff074bb5e1a52356a2d55c0fd46a1d101c95a16ae32793edb58294f7",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第06集-坏掉的一批货-分集剧本-V1.0.md": "3963d316d81e688e66192e8b4feb491ae9e40cf10c65473cc7e9c218ad9fc9cf",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第07集-不能只靠太阳-分集剧本-V1.0.md": "c2ee97d63af101f0f087cd8dc8291fcd605fa163f4c73d919b4a06044b954abd",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第08集-木匠不肯做-分集剧本-V1.0.md": "3b362c2ab20a714377b9f2eed0bd20df92c455c11d4c82d02980df762f9a64a5",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第09集-第一笔钱-分集剧本-V1.0.md": "af86611f92b4adfb95478c4ece6897ad2e4ff85e32e3548a9087ea03fa2500e5",
+    "projects/漫剧项目/知微-异界工业革命/剧本/第10集-去黑石镇-分集剧本-V1.0.md": "902dd2266215d564aef753c6ce1d27bd95e89e26ed6f99465d7ecc611ec722db"
+  }
+}
