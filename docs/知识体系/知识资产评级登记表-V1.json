@@ -23,6 +23,33 @@
   },
   "items": [
     {
+      "id": "AIGC-COMMERCIAL-CONTENT-001",
+      "name": "商业内容创作与门店获客按需决策",
+      "domain": "编剧/商业内容",
+      "rating": "中",
+      "evidence_level": "E1/E2（公开研究、制作方采访及平台规则报道；声明路由测试不代表内容或者转化实测）",
+      "claim": "商业目标与观看承诺独立判定，按可证实主张与不同内容形态写作；真实素材、表达层、行动承接及合规需前置。",
+      "basis": "新榜样本分析、运营研究社观察、河北日报制作方采访、平台规范报道及监管个案；不构成转化因果证据。",
+      "verified_scope": "六份源档格式及部分关键公开来源、路由声明测试。",
+      "not_verified_scope": "完整作品拉片、独立观众评审、真实门店转化、平台审核、法律合规。",
+      "sources": [
+        "docs/剧本研发/商业内容创作与门店获客依赖-V1.md",
+        "docs/Deepresearch/门店获客创作者资料定向采纳审计-20261229.md"
+      ],
+      "source_refs": [
+        {
+          "path": "docs/剧本研发/商业内容创作与门店获客依赖-V1.md",
+          "git_blob_sha": "e3fd54beb436662e279cb2e9540815a3d69709ec"
+        },
+        {
+          "path": "docs/Deepresearch/门店获客创作者资料定向采纳审计-20261229.md",
+          "git_blob_sha": "005041f2d4397daffec267cba79699f9a70843da"
+        }
+      ],
+      "usage": "仅明确商业内容/宣传需要时启用，普通影视承制跳过；视觉创意依既有条件独立触发。",
+      "status": "CANDIDATE_TARGET_WORKFLOW_NOT_RUN"
+    },
+    {
       "id": "AIGC-VISUAL-CREATIVE-001",
       "name": "商业视觉创意增强候选与隔离路由",
       "domain": "导演/视觉创意",
@@ -1057,7 +1084,7 @@
   ],
   "audit_summary": {
     "high": 2,
-    "medium": 14,
+    "medium": 15,
     "low": 9,
     "note": "等级是已登记的具体方法条目数量，不是整个仓库知识占比；新增真人安全分镜条目暂列低级，目标模型实测后再评级。"
   },

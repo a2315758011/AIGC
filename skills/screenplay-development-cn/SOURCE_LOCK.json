@@ -1,7 +1,7 @@
 {
   "package": "screenplay-development-cn",
-  "version": "1.2.5",
-  "date": "2026-12-25",
+  "version": "1.2.6",
+  "date": "2026-12-29",
   "source_repo": "a2315758011/AIGC",
   "branch": "main",
   "scope": "剧本编写与审稿核心规则。项目事实和题材模板按需从仓库读取。",
@@ -71,6 +71,12 @@
       "package_path": "references/观众情绪牵引与危机编排方法-V1.0.md",
       "git_blob_sha": "4dbc49f1ddfeb082f9366ad07b60cea003c197e1",
       "characters": 10006
+    },
+    {
+      "source_path": "docs/剧本研发/商业内容创作与门店获客依赖-V1.md",
+      "package_path": "references/商业内容创作与门店获客依赖-V1.md",
+      "git_blob_sha": "e3fd54beb436662e279cb2e9540815a3d69709ec",
+      "characters": 4899
     }
   ]
 }
