@@ -130,6 +130,8 @@ require('./tests/wardrobe-continuity.test.cjs')
 contains('AGENTS.md',['环境资产四视角选取与空间互证研究-V1.md','tools/environment-view-plan.cjs'])
 contains('AIGC人物资产指令',['场景四视角资产生成规范','4张独立无人空景图','2列×2行','每次生图一个场景对象、一个机位、一张独立图'])
 require('./tests/environment-view-plan.test.cjs')
+for(const p of ['AGENTS.md','剧本转分镜自动调用指令','docs/知识体系/分镜后镜头设计与制作依赖-V1.md','docs/知识体系/按需能力调用与任务范围路由-V1.md'])contains(p,['商业视觉创意增强与按需调用-V1.md'])
+require('./tests/visual-creative-gate.test.cjs')
 contains('AGENTS.md',['跨集与旧稿复核.md','tools/series-review.cjs'])
 require('./tests/series-review.test.cjs')
 // Historical drafts may have known gaps. Report drift without failing unrelated builds.

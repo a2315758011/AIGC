@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "a2315758011/AIGC",
-  "updated": "2026-12-20",
+  "updated": "2026-12-29",
   "purpose": "将具体知识条目按可信度评级，供AI剧本分析、导演预演和分镜创作按证据强度调用。",
   "rating_legend": {
     "高": "目标范围内已有可核验结果和复核；优先调用，但不能超出验证范围。",
@@ -22,6 +22,33 @@
     "high_scope_rule": "高等级必须绑定明确验证对象。E3可证明被实际复现的规则/程序范围；只有目标制作流程中的受控对照/回归才是E4。不得把E3静态校验写成E4视频生成验收。"
   },
   "items": [
+    {
+      "id": "AIGC-VISUAL-CREATIVE-001",
+      "name": "商业视觉创意增强候选与隔离路由",
+      "domain": "导演/视觉创意",
+      "rating": "中",
+      "evidence_level": "E1/E2（制作方公开案例、平台指引与近期创作者访谈；声明路由测试不验证视觉效果）",
+      "claim": "可按明确表达需求选择视觉隐喻、反差、转化等创意表达，且在未触发时不加载。",
+      "basis": "案例与平台指南支持作为候选，未建立创意与传播效果单因果。",
+      "verified_scope": "公开文本案例与来源；路由声明合同、反例测试。",
+      "not_verified_scope": "真实视频、视觉质量、观众效果、成本及转化 A/B。",
+      "sources": [
+        "docs/知识体系/商业视觉创意增强与按需调用-V1.md",
+        "docs/Deepresearch/商业漫剧视觉创意与近期案例研究-V1.md"
+      ],
+      "usage": "仅明确需求或有许可且发现缺口时作为候选使用；不默认调用、不替代已锁定事实或专业主链。",
+      "source_refs": [
+        {
+          "path": "docs/知识体系/商业视觉创意增强与按需调用-V1.md",
+          "git_blob_sha": "77f472d0b7201020283c2d83bbaa7b707356dcf4"
+        },
+        {
+          "path": "docs/Deepresearch/商业漫剧视觉创意与近期案例研究-V1.md",
+          "git_blob_sha": "c0649d6e43d4bef1a5d43d0f8ab59c29fabc5baf"
+        }
+      ],
+      "status": "CANDIDATE_TARGET_WORKFLOW_NOT_RUN"
+    },
     {
       "id": "AIGC-DIR-STATIC-001",
       "name": "导演统筹静态合同与自动回归",
@@ -1030,8 +1057,8 @@
   ],
   "audit_summary": {
     "high": 2,
-    "medium": 12,
-    "low": 8,
+    "medium": 14,
+    "low": 9,
     "note": "等级是已登记的具体方法条目数量，不是整个仓库知识占比；新增真人安全分镜条目暂列低级，目标模型实测后再评级。"
   },
   "version_alignment": {

@@ -135,7 +135,12 @@
     {
       "path": "docs/知识体系/分镜后镜头设计与制作依赖-V1.md",
       "required_when": "正式分镜编写、镜头深化及分镜之后的生产交接",
-      "git_blob_sha": "dcb1762e22b14f4af113afa5d1cb589b44a53a93"
+      "git_blob_sha": "08e81dc72722fca5fe7e1bd0b2e04f6edcf5bf24"
+    },
+    {
+      "path": "docs/知识体系/商业视觉创意增强与按需调用-V1.md",
+      "required_when": "默认关闭；明确视觉创意需求或已获创意深化许可且存在具体节拍表达缺口；空景/资产、纯排版、风格冲突或用户关闭时跳过",
+      "git_blob_sha": "77f472d0b7201020283c2d83bbaa7b707356dcf4"
     },
     {
       "path": "docs/知识体系/镜头导演专项决策-V1.md",
