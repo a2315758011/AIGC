@@ -1,7 +1,7 @@
 ---
 name: screenplay-development-cn
 metadata:
-  version: "1.2.6"
+  version: "1.2.7"
 description: 影视剧本（独立短片、微短剧/漫剧、电影、长剧）从创意立项、题材研究、故事 Bible、全季架构、分集大纲、分集剧本、剧本质量审查、修复、状态化连续性审核到批准 Canon 的上游总控入口。用户要求从剧本开始创作/开发/审核/续写时使用。
 ---
 
