@@ -1,0 +1,95 @@
+{
+  "package": "wenxi-director-cn",
+  "date": "2026-12-15",
+  "version": "0.1.0",
+  "status": "prototype",
+  "source_repo": "a2315758011/AIGC",
+  "branch": "feat/wenxi-director-cn-v0.1.0",
+  "authority_source": {
+    "path": "docs/文戏导演专项指令-V1.md",
+    "version": "V1.0.0",
+    "git_blob_sha": "2852b7b287394aae380b4b627aa6e45db8cb1f81",
+    "characters": 4228
+  },
+  "files": [
+    {
+      "path": "SKILL.md",
+      "git_blob_sha": "bf51a5d75a08227be626d8e05f05ce2c03a788b6",
+      "characters": 1577
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "184cb52129802fb0a9391e15fac3cd14bd9d80e7",
+      "characters": 427
+    },
+    {
+      "path": "references/文戏导演专项指令-V1.md",
+      "git_blob_sha": "2852b7b287394aae380b4b627aa6e45db8cb1f81",
+      "characters": 4228
+    },
+    {
+      "path": "scripts/validate_wenxi_plan.cjs",
+      "git_blob_sha": "06d1b54d5b7072065ed381cc2c9b295d64023982",
+      "characters": 4113
+    },
+    {
+      "path": "tests/文戏导演回归样例-V1.json",
+      "git_blob_sha": "5a47f51cd75d970af3d589cc9b35ff8dd4e2c9be",
+      "characters": 12732
+    },
+    {
+      "path": "tests/文戏五类场景压力测试-V1.md",
+      "git_blob_sha": "c809464c40601d0afe77e85db638233e3c1a078d",
+      "characters": 1435
+    },
+    {
+      "path": "scripts/verify_wenxi_package.cjs",
+      "git_blob_sha": "16e25f3f21d5bbadc6b4bf23e056e176edee67b2",
+      "characters": 2744
+    },
+    {
+      "path": "tests/文戏五类场景A-B提示词矩阵-V1.md",
+      "git_blob_sha": "742831364bdbdec226f95081031c4a17e17e1b43",
+      "characters": 4606
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "storyboard-director-cn",
+      "version": "1.3.7",
+      "authority": "正式镜头、空间、轴线、连续性、SCG、时长与独立质检；不复制其规则"
+    },
+    {
+      "package": "director-previs-cn",
+      "version": "1.4.5",
+      "authority": "仅在复杂跨专业导演统筹时调用"
+    }
+  ],
+  "verification": {
+    "source_snapshot_matches_reference": true,
+    "positive_fixtures": 7,
+    "negative_fixtures": 4,
+    "local_execution": "NOT_RUN (local AIGC path is not registered in workstation project registry)",
+    "github_actions": "SUCCESS",
+    "real_image_generation": "VISUAL_SMOKE_TEST_ONLY",
+    "real_video_generation": "NOT_RUN",
+    "blind_review": "NOT_RUN",
+    "client_installation": "NOT_RUN",
+    "github_actions_run_id": 49493495749,
+    "github_actions_url": "https://github.com/a2315758011/AIGC/actions/runs/49493495749",
+    "test_cases_expected_outcomes": "11/11",
+    "real_scene_classes": 5,
+    "package_source_lock_verifier": "PASS",
+    "formal_image_ab": "NOT_RUN",
+    "github_actions_verified_commit": "146fd8824f543cc3eb1957e44c50e98ca991f1f7",
+    "package_source_lock_verified_at": "2026-12-15T08:02:57Z",
+    "visual_pilot_record": "docs/实验记录/2026-12-15-WENXI-T01-视觉预实验.md"
+  },
+  "design_boundary": "文戏戏剧动作与表演编排层；不改剧本、不写正式镜头、不建立平行空间/SCG/事件时间账本。",
+  "evidence_refs": [
+    "02-导演专项/文戏型漫剧.md",
+    "https://zenstory.ai/drama-skills/character-performance-prompts",
+    "https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-write/references/dialogue-craft.md",
+    "https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/shot-craft.md"
+  ]
+}
